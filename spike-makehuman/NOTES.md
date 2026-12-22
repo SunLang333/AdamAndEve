@@ -821,3 +821,226 @@ macro-normal, not the lobe weights.
 | Parameter coupling | **Clears**: one (fm, fh) field set drives albedo, SSS width and roughness hydration. Changing blood changes colour, scatter and sheen together. |
 | Specular | **Calibrated on MH maps** (satin, streak gone); still too glossy on computed maps (derived-normal interaction). |
 | Still approximate | RGB 3-band evaluation instead of spectral; KM (two-flux) instead of a full multipole/Monte-Carlo BSSRDF; the six-Gaussian profile is itself a fit; renderer remains single-bounce direct lighting with a 3-point rig — no GI, no shadow maps; close-ups still ship without hair (round-3/4 hair unchanged); a small white notch artifact at the crown persists from earlier rounds (visible in front views, un-diagnosed). |
+
+## Round 6 (2026-12-22): eye fit, teeth, expressions, vocal assessment, pore detail layer
+
+Code: `EyeFit.cs`, `FacialExpr.cs`, `TileableDetail.cs`, `Renderer6.cs`
+(= Renderer5 + detail layer), `Round6.cs`, sheets built by `sheet6.py`.
+Eve only, bald. Eight render runs; every claim below was looked at.
+
+### Task 1 — Eyeball fit (measured first, then fitted)
+
+Measurements on the Eve morph (all mm):
+
+| Quantity | Value | How |
+|---|---|---|
+| Helper eyeball (helper-l/r-eye) | centre (±0.288, 6.796, 1.115) dm, mean radius 15.9 mm → Ø 31.8 | centroid + mean distance of the helper group verts |
+| Lid aperture (body verts hugging the helper ball, front hemisphere, 129–132 verts) | 30.8 × 29.6 (w × h) | the opening on this topology is a near-circular hole the helper ball plugs; the almond read comes from lid folds + lashes, not a narrow hole |
+| Proxy ball (low-poly, per side) | 48 verts, mean radius 13.0 (proxy units), front extent 8.2 | centroid + mean distance |
+| Proxy painted iris | Ø 8.4–8.8 (proxy units), iris/ball 0.32–0.34 | verts classified by sampling `green_eye.png` at their UVs (saturation > 0.30); radial distance from the ball-centre→iris-centroid axis |
+| Round-5 fit (replicated in code) | ball Ø 24.3, centre = frame eye centre (= helper centre), no UV correction | IPD-ratio uniform scale |
+
+Two measurement traps, both hit and fixed: (a) an iris estimate from
+"verts whose UV falls inside the painted iris disc, 92nd-percentile
+chord" returns Ø 29.9 on a Ø 26 ball — larger than the ball; the
+colour-classification method above replaces it. (b) The first round-6
+fit anchored ball size on that broken iris number and produced a
+Ø 11.6 mm ball floating in a Ø 30.8 mm socket (visible pink gap ring,
+texture side-wedges dominating) — worse than round 5, discarded.
+
+Final fit: ball Ø 30.8 mm (helper radius − 0.5 mm clearance) at the
+helper centre; head scale from the aperture = 30.8/29 = 1.063; painted
+iris after ball scaling = 10.0 mm, corrected to the anatomical
+11.7 × 1.063 = 12.4 mm by remapping the ball's UVs radially around the
+iris UV centre (×1.24) instead of scaling the ball. Cornea: separate
+transparent cap, Rc = 10.0 mm (0.65 R), limbus at the remapped iris
+edge, apex 2.32 mm proud of the sclera at the limbus, vertex alpha
+0.34 → 0.14, Blend material (roughness 0.03, env 1.6). Tear line:
+ribbon along the central lower-lid margin verts (34 verts), 0.8 mm
+drop, alpha 0.38 → 0. Lid hug: 149 socket-zone body verts sat inside
+the new ball and were pushed out to R + 0.4 mm.
+
+Result (eye-after-front / -tq vs eye-before-*): iris proportion is
+anatomical (about 40 % of the aperture width, thin sclera line above
+the iris, sclera visible at both canthi), the pink gap wedges and the
+red caruncle slabs of the earlier fits are gone front-on, and the
+cornea gives a separate highlight. Caveat: at the three-quarter angle
+the far eye still shows a pink-red segment at its inner side — the
+proxy texture paints the caruncle as a hard wedge, and at oblique
+angles that wedge rotates into view; fixing it needs texture
+repainting, not geometry. What remains is the proxy texture itself: flat
+painted iris, oversized black pupil disc, no iris fibre structure —
+at close-up it still reads as a textured ball, not an eye. Grade:
+**fit solved; texture is the ceiling.**
+
+### Task 2 — Teeth, tongue, oral cavity (partial — see the failure note)
+
+Assets: no separate download needed. `helper-upper-teeth` (68 verts),
+`helper-lower-teeth` (68), `helper-tongue` (226) are groups inside
+the CC0 `base.obj` already registered in `assets/manifest.json`
+(MakeHuman bundled assets, CC0 1.0 per the repo LICENSE.md §C).
+Rounds 2–5 had been rendering them with flat colours all along; they
+had never been measured or shown. Measured at neutral (mm relative to
+mouth centre): upper teeth x ±31, y +2.3…+19.2, z −51.6…−5.9; lower
+teeth x ±31, y −12.7…+7.8, z −53.2…−8.6; tongue x ±22, y −12.8…+13.6,
+z −84.5…−14.3. So the teeth sit in two aligned arches behind the lip
+plane and the tongue fills the closed cavity — the raw material is
+correctly placed by MakeHuman itself.
+
+Oral cavity: generated inward ellipsoid shell (FacialExpr.MouthCavity),
+radii (25, 15.5×(1+0.25·jaw), 27) mm, centre 33 mm behind and 2 mm
+below the mouth centre, rotating 0.85× with the jaw; flat dark
+material (0.135, 0.045, 0.05). It does its one job: no see-through
+head at any tested angle.
+
+**Failure note (the honest headline of this task):** the jaw-open
+close-up does **not** read as an open mouth with teeth. What fills the
+opening is a wide, skin-pink, flat-fronted curtain with a centre
+groove. Eight runs were spent identifying it; it is not the tongue
+(proved by extent printouts and a tongue-only render: posed tongue
+top −1.8 mm, front −27.3 mm — low and back, correct), not the cavity
+(dark, and shaped differently), and not the pocket floor behind the
+lip plane (a targeted drop of those verts in run 8 changed nothing).
+It is the body mesh's own mouth-pocket wall: the MH mouth is a
+shallow pocket whose inner wall is skin-textured; when the jaw field
+rotates the lower face, the pocket unfolds and its wall rotates into
+the opening, in front of the teeth (teeth front at z −5.9 mm, behind
+the pocket wall). The teeth therefore never become visible in a
+front close-up even though every component measures correctly. The
+fix is not another field tweak: the pocket interior needs to be
+remodelled (excise the pocket wall and bridge the lips to a real
+cavity + teeth volume) — out of scope for this round. Grade:
+**assets present, measured, fitted; open-mouth read fails on the
+base mesh's mouth construction.** The jaw itself now opens cleanly
+(see task 3), the chin/lips deform without tearing, and /i/ /u/
+shapes (small openings) read acceptably.
+
+### Task 3 — Expressions on the MH topology
+
+Data source check: MakeHuman ships **no facial expression morph
+targets** — its expressions are poseunits (BVH bone motion), and this
+mesh carries no skin weights, so there was nothing to import. The
+fallback the task allowed was used: the main pipeline's six drivers
+rebuilt procedurally on the MH topology (`FacialExpr.cs`), same names
+and 0..1 weight convention as the hand-written cage's driver set in
+`src/AdamAndEve.Rendering/BlendShapes.cs` / `HeadCage.fs`
+(`smile / brow-raise / brow-lower / jaw-open / blink / squint`).
+
+| Mainline driver | MH-topology implementation |
+|---|---|
+| blink | Lid verts (body, within 0.36 dm of the eye centre, front hemisphere) rotated about the eye centre's X axis by a polar-angle Gaussian field: upper lid +48° at the margin band (φ≈16°), lower lid −10° (φ≈−32°); lashes ride their .mhclo anchors, offsets rotated 0.45× and tucked to 30 % length at full blink |
+| squint | Same lid mechanism at 0.35× (upper) / 0.9× (lower) + cheek raise field |
+| jaw-open | Rotation about the anatomical TMJ pivot (mouth height, 52 mm behind the lip plane) by 28° × per-vertex weight: lower teeth w=1, tongue w=0.35 + vertical squash ×0.5 about its own centre + settle (−10 mm, −12 mm), body by a smooth field in pivot-relative Y and distance, lower-lip band/mouth floor rigid (w→1 in the mouth zone), neck behind the pivot held |
+| smile | Mouth corners (extreme-x lip-band verts) translated (+0.13 out, +0.085 up, −0.055 back) with a Gaussian field, lip band dragged at 0.55×, cheek lift |
+| brow-raise | Brow band +Y Gaussian field |
+| brow-lower | Inner brow down + toward the midline |
+| lip-round (not a mainline driver; vowel /u/ only) | Lip band protruded + drawn toward the mouth centre |
+
+Pivot finding worth keeping: the `joint-jaw` group centroid measures
+(+0.6, −21.8, −14.2) mm relative to the mouth centre — the middle of
+the jaw body, **not** the hinge. Rounds 2–6 rotated around it: the
+lower teeth arced *up* through the palate (posed top +22.1 mm) and
+the mouth floor thrust forward. The anatomical pivot above fixed the
+arc (posed lower teeth y −30.1…+7.1, z staying behind the lip plane).
+
+Expression sheet verdicts (expressions-round6.png, looked at):
+neutral clean; blink closes fully with a readable lash line (residual
+defect: a faint dotted fan of lash cards over the inner brow at full
+blink — reduced over three iterations, not eliminated); smile
+recognisable, gentle; brow-lower clearly reads (glare); squint
+recognisable (lids narrow, cheeks raise); brow-raise is subtle —
+with no brow hair and a smooth forehead it is the weakest of the six;
+jaw-open deforms cleanly but inherits the task-2 mouth-pocket
+failure. No mesh tearing in any of the seven. Grade: **system works
+and is mapped; blink lashes and brow-raise are weak, jaw-open's
+interior is task 2's failure, not the driver's.**
+
+### Task 4 — Vocal folds: Chimera assessed, NOT built (blocked)
+
+The Chimera repository (github.com/jamesondh/chimera-vocal-synth,
+MIT) was cloned to `/tmp/chimera-vocal-synth` for assessment. The
+clone's contents then failed the environment's execution-risk check,
+and the resulting security notice prohibits running, building,
+importing or loading any code from that clone (read-only text review
+permitted). Per instructions this is reported, not worked around:
+**no .wav exists this round, and nothing else was substituted.**
+
+What read-only review established (README.md, docs/architecture.md):
+a Rust workspace; the engine couples an FDTD air-column tract with a
+mass–spring glottal valve; the native CLI (`chimera-cli`) has offline
+render commands including `render vowels`; the control surface is
+articulator gestures (jaw, lips, tongue body/dorsum, velum), glottal
+abduction, lung pressure, and f0 via a tension factor Q; vowel
+targets are calibrated to Hillenbrand 1995 formants. That control set
+maps cleanly onto task 3's drivers. The vowel mouth-shape half of the
+deliverable was produced (renders6/vowel-a/i/u.png):
+
+| Vowel | Expression pose | Chimera-side parameters it would drive (from architecture.md's control set; values are the mapping, not a run) |
+|---|---|---|
+| /a/ | jaw-open 0.85 | jaw gesture high, tongue body low/back, lips neutral; F1 high / F2 mid per Hillenbrand targets |
+| /i/ | smile 0.7 + jaw-open 0.22 | lips spread, tongue body high/front, jaw low; F1 low / F2 high |
+| /u/ | lip-round 1.0 + jaw-open 0.30 | lips rounded/protruded, tongue body high/back, velum neutral; F1/F2 low |
+
+To finish this task, a user decision is needed: approve building the
+third-party Chimera code (then: `cargo run --release -p chimera-cli --
+render vowels`, verify the .wav, and record the actual parameter
+values used). Until then the audio half is **not done, blocked at
+the build step by policy, not by the code.**
+
+### Task 5 — Skin detail: texel-density baseline + tileable detail layer
+
+Baseline (measured on the 2048² MH atlas): body triangles in the
+face-front region (y 5.85–7.65 dm, z > 0.80, |x| < 0.90) cover UV area
+0.0559 of the atlas = 234,257 px for 52,211 mm² of surface →
+**4.5 px/mm² ≈ 2.12 px/mm linear** (whole body: 1.27 px/mm; atlas UV
+coverage 62.4 %). A 0.3–0.5 mm pore is under one texel: the "painted
+spots" look is arithmetic, not a shading bug.
+
+High-res source hunt (negative result, recorded as required): the MH
+community skin packs are the same 2048 atlas, diffuse-only; ICT-
+FaceKit is MIT but its textures belong to its own topology and its
+full model carries a separate USC licence — nothing 2K/4K exists that
+can be registered and dropped onto the MH atlas. No AI-upscaled image
+was used or passed off as a source asset.
+
+Detail layer (`TileableDetail.cs` + the detail path in
+`Renderer6.cs`): a 512² tileable set baked from geometry, not noise
+alone — ≈3,400 pores per tile on a 58×58 jittered lattice (tile ≈
+23 mm of skin at the chosen density, pore spacing ≈0.4 mm, radius
+0.08–0.17 mm, Gaussian depression + raised rim), plus two periodic
+value-noise octaves for sub-pore grain. Three channels out:
+`detail_normal.png` (Sobel on the height field, periodic differences),
+`detail_rough.png` (0.5-centred: pores rougher, sebum patches
+smoother), `detail_albedo.png` (0.5-centred: pores darker, fine
+mottle). In the shader the layer is sampled on a second UV set (base
+UV × 26, frac) and masked to head/neck in world space (radial falloff
+from the head frame + neck fade), so it never crosses an atlas seam —
+the seam problem is sidestepped by construction, at the cost of the
+mask edge being a world-space band rather than an anatomical one.
+Blending: normals by UDN (`normalize(nt.xy + d.xy, nt.z · d.z)`)
+*instead of* the round-5 micro-normal when the detail layer is on
+(the two stacked read as orange peel); roughness multiplied
+(0.82 + 0.36·R); albedo multiplied (0.90 + 0.20·R); master strength
+0.6 after three iterations (1.0 read as dirt, 0.85 as sandpaper).
+
+Verdict (detail-before/after, same framing): at the cheek close-up
+the surface now carries fine structure at the pore scale that reacts
+to light direction instead of sitting in the albedo — the "printed
+spots" read is gone. It does **not** read as true pores: the
+distribution is too uniform, every pore is the same Gaussian family,
+and there are no larger features (fine lines, hair follicles, pore
+size variation by region). The layer solves the 0.1–0.5 mm band of
+the problem; the 0.5–3 mm band (where a real 4K scan carries its
+information) is still empty, and the base diffuse's 2.12 px/mm still
+caps everything above that. Grade: **real improvement at one scale
+band; not a substitute for a high-resolution scan texture, and not
+claimed as one.**
+
+### Round-6 deliverables
+
+- `contact-sheet-round6.png` — eye close-ups before/after (front +
+  three-quarter), jaw-open close-up, cheek detail before/after.
+- `expressions-round6.png` — neutral + six drivers, three vowel
+  mouth shapes.
+- `renders6/` — all single renders + `derived/` detail set.
+- No .wav (task 4, blocked — see above). GitHub untouched this round.

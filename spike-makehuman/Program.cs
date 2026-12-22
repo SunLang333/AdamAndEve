@@ -28,6 +28,69 @@ if (args.Length > 0 && args[0] == "round4")
     Round4.Run(root, Path.Combine(repoRoot, "assets", "makehuman"));
     return;
 }
+if (args.Length > 0 && args[0] == "diag6")
+{
+    var m = MhMesh.LoadObj(Path.Combine(repoRoot, "assets", "makehuman", "mesh", "base.obj"));
+    var pp = OurParams.BuildPositions(m, OurParams.Eve());
+    var ff = HeadFrame.Compute(m, pp);
+    Console.WriteLine($"frame EyeL {ff.EyeL} EyeR {ff.EyeR} EyeY {ff.EyeY:F3} Mouth {ff.Mouth}");
+    var body = EyeFit.GroupVerts(m, "body");
+    foreach (var grp in new[] { "helper-l-eye", "helper-r-eye" })
+    {
+        var hv = EyeFit.GroupVerts(m, grp);
+        var c = EyeFit.Centroid(pp, hv);
+        double rMean = hv.Average(v => Math.Sqrt((pp[v*3]-c.X)*(pp[v*3]-c.X) + (pp[v*3+1]-c.Y)*(pp[v*3+1]-c.Y) + (pp[v*3+2]-c.Z)*(pp[v*3+2]-c.Z)));
+        Console.WriteLine($"{grp}: centre {c}, mean radius {rMean * 100:F1} mm");
+        // lid-margin verts: body verts hugging the helper ball, front hemisphere
+        var marg = body.Where(v =>
+        {
+            double d = Math.Sqrt((pp[v*3]-c.X)*(pp[v*3]-c.X) + (pp[v*3+1]-c.Y)*(pp[v*3+1]-c.Y) + (pp[v*3+2]-c.Z)*(pp[v*3+2]-c.Z));
+            return Math.Abs(d - rMean) < 0.015 && pp[v * 3 + 2] > c.Z + 0.02;
+        }).ToList();
+        if (marg.Count > 0)
+        {
+            double x0 = marg.Min(v => pp[v * 3]), x1 = marg.Max(v => pp[v * 3]);
+            double y0 = marg.Min(v => pp[v * 3 + 1]), y1 = marg.Max(v => pp[v * 3 + 1]);
+            double z1 = marg.Max(v => pp[v * 3 + 2]);
+            Console.WriteLine($"  margin verts {marg.Count}: fissure {(x1 - x0) * 100:F1} x {(y1 - y0) * 100:F1} mm, front z {z1:F3} (centre z {c.Z:F3}, apex of helper {c.Z + rMean:F3})");
+        }
+    }
+    // colour-classified iris size on the proxy
+    var pr = MhMesh.LoadObj(Path.Combine(repoRoot, "assets", "makehuman", "eyes", "low-poly", "low-poly.obj"));
+    var tex = PngTexture.Load(Path.Combine(repoRoot, "assets", "makehuman", "eyes", "materials", "green_eye.png"));
+    foreach (bool plus in new[] { true, false })
+    {
+        var side = Enumerable.Range(0, pr.VertexCount).Where(v => (pr.Positions[v * 3] > 0) == plus).ToList();
+        var cc = EyeFit.Centroid(pr.Positions, side);
+        var iris = side.Where(v =>
+        {
+            var t = tex.SampleRaw(pr.Uvs[v * 2], pr.Uvs[v * 2 + 1]);
+            double mx = Math.Max(t.R, Math.Max(t.G, t.B)), mn = Math.Min(t.R, Math.Min(t.G, t.B));
+            return mx > 0.05 && (mx - mn) / mx > 0.30;
+        }).ToList();
+        var ic = EyeFit.Centroid(pr.Positions, iris);
+        var n = (X: ic.X - cc.X, Y: ic.Y - cc.Y, Z: ic.Z - cc.Z);
+        double nl = Math.Sqrt(n.X * n.X + n.Y * n.Y + n.Z * n.Z); n = (n.X / nl, n.Y / nl, n.Z / nl);
+        double rad = iris.Average(v =>
+        {
+            double dx = pr.Positions[v * 3] - cc.X, dy = pr.Positions[v * 3 + 1] - cc.Y, dz = pr.Positions[v * 3 + 2] - cc.Z;
+            double ax = dx * n.X + dy * n.Y + dz * n.Z;
+            return Math.Sqrt(Math.Max(0, dx * dx + dy * dy + dz * dz - ax * ax));
+        });
+        Console.WriteLine($"proxy {(plus ? "L" : "R")}: iris verts {iris.Count}/{side.Count}, iris centre {ic}, iris radius {rad * 100:F1} mm (proxy units), ball centre {cc}");
+    }
+    return;
+}
+if (args.Length > 0 && args[0] == "dbg6")
+{
+    Debug6.Run(root, Path.Combine(repoRoot, "assets", "makehuman"));
+    return;
+}
+if (args.Length > 0 && args[0] == "round6")
+{
+    Round6.Run(root, Path.Combine(repoRoot, "assets", "makehuman"));
+    return;
+}
 if (args.Length > 0 && args[0] == "round5")
 {
     Round5.Run(root, Path.Combine(repoRoot, "assets", "makehuman"));
@@ -37,7 +100,7 @@ string assets = Path.Combine(repoRoot, "assets", "makehuman");
 string outDir = Path.Combine(root, "renders");
 Directory.CreateDirectory(outDir);
 
-var mesh = MhMesh.LoadObj(Path.Combine(assets, "mesh", "base.obj"));
+var mesh = MhMesh.LoadObj(Path.Combine(repoRoot, "assets", "makehuman", "mesh", "base.obj"));
 Console.WriteLine($"base.obj: {mesh.VertexCount} vertices, {mesh.QuadCount} quads");
 var groupCounts = mesh.QuadGroups.GroupBy(g => g).OrderByDescending(g => g.Count());
 foreach (var g in groupCounts.Take(8)) Console.WriteLine($"  group {g.Key}: {g.Count()} quads");
