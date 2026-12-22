@@ -86,6 +86,76 @@ if (args.Length > 0 && args[0] == "dbg6")
     Debug6.Run(root, Path.Combine(repoRoot, "assets", "makehuman"));
     return;
 }
+if (args.Length > 0 && args[0] == "diag7d")
+{
+    Diag7d.Run(root, Path.Combine(repoRoot, "assets", "makehuman"));
+    return;
+}
+if (args.Length > 0 && args[0] == "diag7c")
+{
+    Diag7c.Run(root, Path.Combine(repoRoot, "assets", "makehuman"));
+    return;
+}
+if (args.Length > 0 && args[0] == "diag7b")
+{
+    Diag7b.Run(root, Path.Combine(repoRoot, "assets", "makehuman"));
+    return;
+}
+if (args.Length > 0 && args[0] == "diag7m")
+{
+    Diag7m.Run(root, Path.Combine(repoRoot, "assets", "makehuman"));
+    return;
+}
+if (args.Length > 0 && args[0] == "diag7l")
+{
+    Diag7l.Run(root, Path.Combine(repoRoot, "assets", "makehuman"));
+    return;
+}
+if (args.Length > 0 && args[0] == "diag7k")
+{
+    Diag7k.Run(root, Path.Combine(repoRoot, "assets", "makehuman"));
+    return;
+}
+if (args.Length > 0 && args[0] == "diag7j")
+{
+    Diag7j.Run(root, Path.Combine(repoRoot, "assets", "makehuman"));
+    return;
+}
+if (args.Length > 0 && args[0] == "diag7i")
+{
+    Diag7i.Run(root, Path.Combine(repoRoot, "assets", "makehuman"));
+    return;
+}
+if (args.Length > 0 && args[0] == "diag7h")
+{
+    Diag7h.Run(root, Path.Combine(repoRoot, "assets", "makehuman"));
+    return;
+}
+if (args.Length > 0 && args[0] == "diag7g")
+{
+    Diag7g.Run(root, Path.Combine(repoRoot, "assets", "makehuman"));
+    return;
+}
+if (args.Length > 0 && args[0] == "diag7f")
+{
+    Diag7f.Run(root, Path.Combine(repoRoot, "assets", "makehuman"));
+    return;
+}
+if (args.Length > 0 && args[0] == "diag7e")
+{
+    Diag7e.Run(root, Path.Combine(repoRoot, "assets", "makehuman"));
+    return;
+}
+if (args.Length > 0 && args[0] == "round7")
+{
+    Round7.Run(root, Path.Combine(repoRoot, "assets", "makehuman"));
+    return;
+}
+if (args.Length > 0 && args[0] == "diag7")
+{
+    Diag7.Run(root, Path.Combine(repoRoot, "assets", "makehuman"));
+    return;
+}
 if (args.Length > 0 && args[0] == "round6")
 {
     Round6.Run(root, Path.Combine(repoRoot, "assets", "makehuman"));

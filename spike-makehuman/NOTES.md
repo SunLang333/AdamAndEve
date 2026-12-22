@@ -987,6 +987,147 @@ render vowels`, verify the .wav, and record the actual parameter
 values used). Until then the audio half is **not done, blocked at
 the build step by policy, not by the code.**
 
+#### Task 4 addendum (2026-12-22, later the same day): approved, built, rendered
+
+The user approved building and running Chimera explicitly
+(2026-12-22 14:05 JST, after the block above was reported to him).
+The /tmp clone was gone, so the repo was re-cloned to
+`~/workspace/chimera-vocal-synth` (kept outside this repo). No Rust
+toolchain existed on the box: rustup minimal stable was installed
+(the first install silently corrupted — component rename error,
+`rustc -vV` failed — fixed by a clean uninstall/reinstall;
+rustc/cargo 1.100.1 verified before building).
+
+Commands that ran:
+
+- `cargo run --release -p chimera-cli -- render vowels` — built in
+  1m52s, rendered the male vowel set: 6.0 s, peak 0.325, engine's own
+  YIN f0 109.1–110.5 Hz across all ten vowels.
+- `chimera render notes glide-a.json …/pitch-glide-a male` — a
+  13-note melisma staircase on /ɑ/, MIDI 45→57 (110→220 Hz),
+  0.25 s per semitone at 240 bpm, vibrato 0, final note held 2 beats.
+
+Deliverables in `renders6/audio/` (48 kHz, 16-bit mono PCM):
+
+| File | Duration | Peak | RMS | Check |
+|---|---|---|---|---|
+| vowel-a.wav (/ɑ/) | 0.44 s | 0.260 | 0.113 | sustained f0 110.3 Hz (autocorr.) |
+| vowel-i.wav | 0.44 s | 0.212 | 0.078 | sustained f0 110.1 Hz |
+| vowel-u.wav | 0.44 s | 0.184 | 0.067 | sustained f0 109.8 Hz |
+| pitch-glide-a.wav | 4.20 s | 0.750 | 0.263 | f0 117.6 → 161.1 → 218.2 Hz across the file |
+| vowels-full-male.wav | 6.00 s | 0.325 | 0.095 | the un-sliced `render vowels` output |
+
+The three vowel files are steady-state slices of the full render
+(each vowel occupies a 0.6 s segment, gate open for its first
+0.48 s; slices start 0.06 s in). The CLI's own LPC formant readout
+for the three: /i/ 338/2266/2940, /ɑ/ 698/1322/2560, /u/
+354/964/2279 Hz — the expected high-F2 /i/, low-F1/F2 /u/ pattern.
+
+Deviations from the mapping table above, stated plainly:
+
+1. The table's "/a/" is Chimera's /ɑ/: the engine's vowel set has no
+   plain /a/. Same vowel the round-6 mouth-shape row described.
+2. Nobody hand-dialled lung pressure or tension for the vowel
+   renders: `render vowels` drives the engine's embedded,
+   Hillenbrand-1995-calibrated articulation table at a fixed source
+   (f0 110 Hz, male body). The CLI exposes no per-render pressure /
+   tension knobs for this command; the table above therefore maps
+   onto the engine's calibrated gestures, not onto values set here.
+   (The notes path does set a source patch internally — pressure
+   9.0, tension 0.55, per `crates/chimera-cli/src/render.rs`.)
+3. The "glide" is a melisma semitone staircase planned by the song
+   planner, not a continuous portamento curve; at 0.25 s/step it
+   reads as steps under analysis (f0 plateaus), however smooth it
+   may sound.
+
+**Task 4 status: done, with the three deviations above.** The audio
+is a physical-model phonation sample set (FDTD tract + mass–spring
+glottal valve), not a recording and not another synth substituted
+in.
+
+#### Task 4 addendum 2 (2026-12-22): lung pressure and tension are now dials
+
+The user asked for deviation 2 above to be fixed: "肺压和张力你给他
+整进去呗" — make lung pressure and tension settable and render
+samples where the difference is audible.
+
+What changed (in the Chimera clone at `~/workspace/chimera-vocal-synth`,
+outside this repo; engine crate untouched, no physics forked):
+`render vowels` gained `--pressure <cmH2O>` and `--tension <0..1>`
+flags (`vowel_args` in `crates/chimera-cli/src/render.rs`, usage line
+in `main.rs`). The flags feed `SourcePatch { pressure, tension }`
+alongside the existing f0. With no flags the render is unchanged —
+verified sample-identical to the addendum-1 `vowels-full-male.wav`
+(max abs diff 0). New unit test `vowel_cli_tests` passes.
+
+The parameters, from the engine source (`crates/chimera/src/voice/
+human_voice.rs`):
+
+- `pressure` — lung pressure while breathing out, **cmH₂O**
+  (`VoiceSource.pressure`). Engine default 7.2. Vocal effort is
+  derived as `clamp((|p| − 2.2)/10, 0, 1)`, so ≈2.2 cmH₂O is the
+  model's phonation threshold and effort saturates at 12.2.
+- `tension` — dimensionless **0 lax … 1 pressed** (`VoiceSource.tension`,
+  default 0.5). In `apply_source` it sets the glottal pulse shape:
+  open quotient `0.78 − 0.36·T + body.open_phase`, closure sharpness
+  `clamp(0.4·T + 1.375·max(0, T−0.6) + 0.8·bright, 0, 1)`, skew
+  `0.56 + 0.16·T + 0.2·bright`.
+
+Grid (baseline = the notes path's internal patch, 9.0 / 0.55;
+low pressure 4.5 → effort 0.23; high pressure 15 → effort clamped
+1.0; tension 0.20 / 0.85, inside the documented 0..1). Each set is a
+full `render vowels male` run; the three vowels are steady-state
+slices cut exactly as in addendum 1 (0.44 s from segment start
++0.06 s). Deliverables in `renders6/audio/params/`, all 48 kHz /
+16-bit mono, measured with the same autocorrelation/FFT pass:
+
+| File | Peak | RMS | f0 (Hz) | H1−H2 (dB) | >2 kHz (dB) |
+|---|---|---|---|---|---|
+| i-p09-t055 (base) | 0.335 | 0.104 | 110.0 | −1.7 | −19.5 |
+| a-p09-t055 (base) | 0.436 | 0.171 | 110.3 | −0.1 | −23.7 |
+| u-p09-t055 (base) | 0.264 | 0.092 | 109.8 | −0.8 | −26.3 |
+| i-p045-t055 | 0.122 | 0.046 | 110.0 | +0.2 | −22.1 |
+| a-p045-t055 | 0.151 | 0.064 | 110.3 | +1.9 | −24.5 |
+| u-p045-t055 | 0.110 | 0.040 | 109.8 | +1.3 | −29.0 |
+| i-p15-t055 | 0.511 | 0.179 | 110.0 | −3.0 | −18.5 |
+| a-p15-t055 | 0.750 | 0.295 | 110.3 | −1.5 | −24.9 |
+| u-p15-t055 | 0.432 | 0.154 | 109.8 | −2.4 | −26.3 |
+| i-p09-t020 | 0.244 | 0.091 | 110.0 | +1.7 | −22.2 |
+| a-p09-t020 | 0.290 | 0.103 | 110.3 | +3.4 | −21.0 |
+| u-p09-t020 | 0.182 | 0.073 | 109.8 | +3.0 | −26.3 |
+| i-p09-t085 | 0.436 | 0.124 | 110.0 | −3.7 | −8.9 |
+| a-p09-t085 | 0.750 | 0.247 | 110.3 | −2.3 | −18.6 |
+| u-p09-t085 | 0.385 | 0.112 | 109.7 | −3.2 | −18.3 |
+
+Findings, measured not asserted:
+
+1. **Pressure works as physics says.** Peak and RMS rise strictly
+   monotonically with pressure in all three vowels (RMS /ɑ/:
+   0.064 → 0.171 → 0.295 for 4.5 → 9 → 15 cmH₂O). Louder and more
+   effortful, f0 untouched.
+2. **Tension does not move f0 in this engine — the round-6 mapping
+   table's "f0 via a tension factor Q" is wrong for the code path
+   actually used, and is corrected here.** Measured f0 is
+   109.7–110.3 Hz at tension 0.20, 0.55 and 0.85 alike. Source:
+   `ParametricGlottis` advances its phase at `params.f0`
+   (`crates/chimera/src/sources/glottis.rs`), which `HumanVoice`
+   sets from `source.f0` only; tension never enters the pitch path.
+   The tension-Q feedback controller in `docs/architecture.md` §2
+   belongs to the two-mass fold source, which the human voice does
+   not use. What tension audibly does instead is voice quality,
+   and it measures cleanly: H1−H2 falls monotonically with tension
+   in every vowel (e.g. /ɑ/ +3.4 → −0.1 → −2.3 dB — the falling
+   open quotient weakening H1 against H2), and >2 kHz energy jumps
+   at T = 0.85 (sharper closure; /i/ −22.2 → −8.9 dB across the
+   range). One non-monotonic point, recorded as-is: /ɑ/'s >2 kHz
+   figure dips at T = 0.55 (−21.0 → −23.7 → −18.6 dB). If
+   pitch-from-tension is wanted later it has to be a control-layer
+   coupling (drive f0 alongside tension), not an engine parameter;
+   not done here.
+3. Tension also raises RMS at fixed pressure (T 0.20 → 0.85, /ɑ/
+   0.103 → 0.247): a pressed voice is louder per unit lung
+   pressure in this model, via the sharper-closing pulse.
+
 ### Task 5 — Skin detail: texel-density baseline + tileable detail layer
 
 Baseline (measured on the 2048² MH atlas): body triangles in the
@@ -1044,3 +1185,175 @@ claimed as one.**
   mouth shapes.
 - `renders6/` — all single renders + `derived/` detail set.
 - No .wav (task 4, blocked — see above). GitHub untouched this round.
+
+## Round 7 (2026-12-22): expression smoothness + mouth pocket surgery
+
+Two targets from the user's round-6 review: (1) expression changes
+were "not smooth at all" on the round-6 expression sheet; (2) the
+round-6 task-2 failure — jaw-open showed a pink membrane instead of
+teeth/tongue/cavity. Both fixed in `FacialExpr.cs` (round-6 file
+`FacialExpr6.cs` is a frozen copy, untouched), `MouthSurgery.cs`,
+and the new driver `Round7.cs` (renders to `renders7/`).
+
+### Task 1 — Smoothness: what the mechanism actually was
+
+The brief's three suspected causes were only partly the real ones.
+Measured against the code:
+
+1. **Not the falloffs (mostly).** The radial falloffs were already
+   smoothstep; the genuinely hard discontinuities were *gates*:
+   `LidAngle`'s hard clamp, a hard box gate on the brows, hard
+   z-gates on the neck/jaw deltas, hard box gates in smile and
+   lip-round, and a `Max()` in the jaw boost.
+2. **The real step source: delta-field diffusion.** Round 6 smoothed
+   each driver's *displacement vectors* with 4 umbrella rounds
+   (λ=0.35). For the rotational drivers (jaw, blink, squint) the
+   vector average of two rotations about the same centre is a
+   shorter, off-path vector — the field shrinks toward the rotation
+   centre's chord, and the shrink varies per-vertex, which is
+   exactly the crease/banding the user pointed at.
+3. **A bug hiding in the boost:** `JawParts`' top fade was meant to
+   run from full boost at the lower-lip margin (+0.5 mm) to zero at
+   +1.6 mm, but the constants were written 10× too small
+   (0.0016/0.0011 instead of 0.016/0.011 in dm) — the "fade" was a
+   0.11 mm cliff at the mouth centre. This class of error (dm vs
+   mm, factor 10) recurred four times in this round's own new code
+   before being caught by measurement each time; every constant
+   below is stated with its unit.
+
+**Fix (parameter-field diffusion):** rotational drivers now diffuse
+their *parameters*, not their deltas — a scalar weight field for
+the jaw (`JawW`), and per-eye lid angle fields θ (upper/lower ×
+left/right) for blink/squint — and the rotation is applied exactly
+afterwards, so no chord shrink exists anywhere. Translational
+drivers keep delta diffusion. All diffusion: umbrella λ=0.5,
+8 rounds, support = verts above 2 % of peak dilated by 6 rings,
+peak re-normalisation capped at ×1.15 (the cap matters: uncapped
+24-round diffusion pushed ballooned-edge counts from the 85
+baseline to 156; the chosen setting measures 97). All falloffs and
+gates are now C2 quintic (`smootherstep`); the jaw boost's `Max()`
+is a smooth max (sqrt form, k=0.04). Cross-driver combination:
+drivers are still summed, but every field is C2 and
+support-overlapping, so overlaps blend through the fields
+themselves rather than through a hard sum of truncated deltas;
+no separate cross-term pass was needed once the fields stopped
+being truncated — recorded as a finding, not assumed.
+
+**Acceptance (new protocol, as briefed):** interpolation bands at
+weights 0 / 0.25 / 0.5 / 0.75 / 1.0 for smile, blink, jaw-open,
+inspected frame by frame. Blink: lid margin travels continuously,
+no crease band (round 6's artefact). Smile: continuous. Jaw: lip
+and chin motion continuous; interior *visibility* steps between
+the 0.5 and 0.75 frames — that is task 2's per-pose cull threshold
+crossing, not a deformation discontinuity (see below).
+
+### Task 2 — The membrane: round 6's diagnosis was the minor half
+
+Round 6 blamed the pocket's inner wall unfolding in front of the
+teeth. Band-coloured diagnostics (Diag7j: faces coloured by
+*neutral* y) showed the membrane is mostly **the lip fold band
+itself** (neutral y ∈ [−3, +3] mm): the mouth is one continuous
+surface folded at the contact line, and opening the jaw requires
+that band to *part along the contact line*. Three stacked causes:
+
+1. The jaw boost's y-gate (`y < Mouth.Y`) never reached the lip
+   margin verts (margin at +0..+2.5 mm); measured margin delta was
+   −6..−10 mm against −19..−25 mm just below it.
+2. Delta diffusion averaged the margin's delta away (−19 → −8 mm).
+   The parameter-field rewrite (task 1) removed this.
+3. The fold band is a **single shared vertex row**: the mouth-line
+   row (vert 494 in the Eve build) is one vertex row serving both
+   lips (neighbours: upper row 493, lower row 513). Any per-vertex
+   weight leaves the band's quads stretched across the opening —
+   measured worst quad 24 mm tall posed (Diag7k face 449: top vert
+   jawW 0.14, bottom row 0.87–0.94). Hard topological splits were
+   tried twice (hop-count BFS, then euclidean Dijkstra watershed);
+   both just relocated the stretched row to the boundary. A single
+   row of quads *must* span the opening geometrically — it can
+   only be blended open or culled.
+
+**Final mechanism, three layers:**
+
+- **JawParts split + measured row fade.** `JawParts` returns
+  (Base, Boost) separately. Boost top fade now uses the measured
+  row positions (Diag7h): full at the lower margin row (+0.5 mm),
+  zero at the upper margin row (+1.6 mm):
+  `Quintic((My + 0.016 − p.Y) / 0.011)` (dm).
+- **Fold blend in the jaw weight field.** Front lip surface
+  (z > Mz + 1.5 mm): the row fade decides (on the front surface, y
+  separates the rows cleanly). Inner fold lining: a 4 mm ramp on
+  the difference of two euclidean-edge Dijkstra distance fields
+  (skull seeds y > +3 mm, jaw seeds y < −3 mm). Result on probes:
+  margin rows jawW = 1.00, fold row 0.64, upper row 0.99→skull
+  side as designed; 137 band verts re-set.
+- **Per-pose stretched-face cull** (`Round7.DropStretched`):
+  quads with ≥3 verts inside the fold box (|x−Mx| < 29 mm,
+  y ∈ [My−6, My+4] mm, z > Mz−10 mm) and centroid |x−Mx| < 25 mm
+  are dropped when their posed height exceeds 11 mm *and* 2.8×
+  their neutral height. Counts: 19 / 33 / 44 quads at jaw
+  0.25 / 0.5 / 1.0. The centroid gate exists because an earlier
+  version culled cheek-wall quads and punched see-through holes
+  at the mouth corners (that failure is in the iteration record).
+
+Supporting changes: tongue jaw weight 0.35 → 0.8 and its posed
+drop deepened (−0.16 dm squash offset) so the tongue body sits at
+y −23.5..−5.7 mm, front tip 20 mm behind the mouth plane at full
+open; cavity shell moved back/down (centre z −0.58, y −0.06 dm;
+radii (0.27, 0.16, 0.26)) and darkened in Round7's materials
+(albedo (0.07, 0.02, 0.025), roughness 0.95) — it is a backdrop,
+not a visible surface. Teeth material is double-sided (no visual
+change; the upper arch's black zigzag is its own back-lit
+underside geometry, not culling).
+
+**Surgery regression, found and fixed:** the pocket component's
+mucosa tint (round 6) leaked onto the neutral face — large
+red-brown blotches under both mouth corners. A/B renders bisected
+it: wall tint off → blotches stay; component tint off → clean.
+The tinted verts were the submandibular surface (inside every
+positional guard — it sits within the mouth's bounding box),
+reached by the component flood exiting through the mouth corner.
+Fix: flood ring limit 8 → 3 (pocket interior is 2–3 rings from
+the wall; the exterior path needs ≥5), tint x-guard tightened to
+|x−Mx| < 0.24 dm, boundary verts (shared with non-component
+faces) no longer tinted at all. Tinted verts 563 → 118. Neutral
+front now matches round 6.
+
+### Honest grading
+
+- **Target 1: achieved.** Bands are continuous for smile and
+  blink with no crease artefacts; jaw deformation is continuous,
+  with a documented visibility step from the cull between 0.5 and
+  0.75. Brow-raise remains the weakest driver (as in round 6):
+  the forehead has no wrinkle mechanism, so the raise reads
+  mostly at the brow ridge.
+- **Target 2: structurally achieved, visually coarse.** The
+  briefed sight path holds at 0.5 and 1.0 — lip → teeth → tongue
+  low behind the teeth → dark cavity — no membrane, no
+  see-through. But: the teeth read as a coarse low-poly arch
+  (the MH teeth helpers carry 68 verts per arch; the visible band
+  is mostly the back-lit underside), the lower arch reads as a
+  white bowl, at jaw 0.5 the tongue's front-top point pokes up
+  mid-opening, a few sub-threshold stretched strips remain at
+  0.75, and the three-quarter view shows a small grey gap at the
+  far mouth corner. These are asset-resolution and single-row
+  topology limits, not tuning misses; the next real step is a
+  purpose-built mouth (modelled teeth at arch resolution, a
+  separate lip-margin loop), which is mainline work, not spike
+  work.
+- The four factor-10 constant errors this round (seed threshold,
+  override band, lift cap, top fade) were all caught by numeric
+  probes against renders, none by reading the code. The probes
+  (Diag7h–m) are kept in the tree as the record.
+
+### Round-7 deliverables
+
+- `contact-sheet-round7.png` — smile / blink / jaw interpolation
+  bands (5 frames each) + jaw-open 0.5 / 1.0 close-ups + front.
+- `expressions-round7.png` — neutral + six drivers + round-7
+  neutral front (surgery regression check).
+- `renders7/` — all single renders (bands, expressions, mouth
+  close-ups, neutral front).
+- Code: `FacialExpr.cs` (parameter fields, fold blend),
+  `Round7.cs` (driver + per-pose cull), `MouthSurgery.cs` (tint
+  containment), `Diag7h–m` (diagnostics). `FacialExpr6.cs`
+  untouched. GitHub untouched this round.
