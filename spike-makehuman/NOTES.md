@@ -497,3 +497,157 @@ claim in the old notes was wrong — it was Gouraud).
 7. **Population**: pull the remaining macro/detail target sets
    (african/asian, other ages) through the same per-file downloader;
    mapping code already handles arbitrary target names.
+
+## Round 4 — lashes fixed, full PBR skin, groomed hair (2026-12-22)
+
+Driven by three specific criticisms of the round-3 sheet: lashes looked
+upside-down, the skin material was not "next-gen", and the hairstyles
+had no design. Three visual iterations were run this round; grades at
+the end of each section are what the renders actually show.
+
+### 1. Eyelashes: root cause, measured
+
+The user was right, and the mechanism is now pinned down with numbers:
+
+* In `base.obj` (left eye centre Y = 7.284, eye Y range 7.146–7.422)
+  the two helper lash layers are separate bands: `helper-l-eyelashes-1`
+  — all 44 quads have centroid angles in −180°..0° around the eye
+  centre, Y 7.203–7.275 — is the **lower** band; `helper-l-eyelashes-2`
+  (angles 0..180°, Y 7.279–7.362) is the **upper** band.
+* Rounds 2–3 kept **only layer 1** and dropped layer 2, then rendered it
+  as an opaque near-black solid (0.012 grey). Net effect: a thick black
+  band under each eye and nothing on the upper lid — literally the
+  upside-down look in `renders4/eye-before.png`.
+* The helper layers could never have carried a texture anyway: their
+  UVs sample a region of the skin diffuse that is plain skin (the
+  diffuse is RGB, no alpha; ~0% dark pixels in the sampled region).
+  They are placeholder geometry. The real lashes are the separate CC0
+  proxy assets `eyelashes01`–`04` (`.obj` + alpha `.png` + `.mhclo`).
+* Fix: helpers are hidden; `eyelashes01` is fitted per character with
+  our own `.mhclo` parser (`MhClo.cs`). The format verified numerically:
+  its 250-vertex map is exactly the base mesh's 250 lash-helper
+  vertices in order (offsets ≤ 0.005), and its x/y/z scale bases
+  (1.4800 / 2.3298 / 1.9221) match the base mesh extents to 4 decimals,
+  so fitting is `morphed[map[k]] + (proxy − base) · (axis scale)`.
+  Rendered on the renderer's cutout alpha path (cutoff 0.32) with the
+  asset's own 512×512 RGBA texture (90% transparent, four arc bands).
+* `eyelashes02` and `eyelashes04` were also fetched (registry now 376
+  assets) and inspected: both are heavier glam styles than 01, so 01
+  stays for both characters.
+* Eyeball: the low-poly proxy's UVs land correctly on `green_eye.png`
+  (iris + dark limbal ring + veined sclera); the eye material now runs
+  roughness 0.08 with the environment term, giving a cornea highlight.
+  The old "black frame / red eye" read was the black lower band plus
+  the texture's painted inner-corner vessels dominating at grazing
+  angles; with real lashes the eyes read green and centred.
+
+**Grade: fixed, verified in the close-up pair.** Residual: 01 is a
+dramatic false-lash style (long, flared at the outer corners) — that is
+the asset's design, not a fitting error; on Adam it reads heavier than
+ideal for the same reason. The red-white patch at the inner corner is
+painted into the eye texture itself.
+
+### 2. Skin: full PBR pipeline (Renderer4.cs, SkinMaps.cs)
+
+Asset hunt first, per the task: **no CC0 skin set with authored
+normal/specular maps exists in the channels checked** — (a) the 1.2.0
+release package contains diffuse-only skins (its skin `.mhmat` even
+declares `shaderConfig normal False`; the package's 15 normal maps all
+belong to clothes/hair), (b) the official community skin pack
+(skins01) is diffuse-only `.mhmat` skins, (c) MPFB's enhanced/layered
+skins are Blender shader logic, not downloadable maps. So the maps are
+derived, but the derivation is now a real pipeline instead of round 3's
+single high-pass trick:
+
+* **Roughness map** from the diffuse (`SkinMaps.RoughnessFromDiffuse`):
+  base 0.58 + pore-scale frequency term + patchiness term, clamped
+  0.36–0.82 — then multiplied per fragment by a **region factor**
+  (T-zone ×0.80 forehead / ×0.78 nose / ×0.84 chin, cheeks ×1.13, lips
+  ×0.88, Gaussians in head-frame space). Spatial variation is therefore
+  both textural and anatomical.
+* **Micro normal**: a tiling 512² map built from a jittered 24×24 pore
+  grid plus two octaves of periodic value noise (strength 0.85),
+  sampled at 9× tiling and blended over the macro derived normal, with
+  **region strength** (cheeks/nose up to ~0.8, base 0.45, lips quiet,
+  eye band ≤0.32).
+* **Dual-lobe GGX**: broad sebum lobe (roughness ×1.5, weight 0.60) +
+  tight surface lobe (roughness ×0.55, weight 0.55), Schlick Fresnel,
+  F0 = 0.028.
+* **SSS profile**: the wrap diffuse is a smoothstep profile curve; the
+  "travelled" fraction past the terminator is red-shifted and
+  attenuated by `exp(−thickness · 2.2)` against the measured thickness
+  map (near/thin glows, far/thick fades), on top of round 3's
+  Beer–Lambert back-light transmission.
+* **Environment**: a procedural gradient environment (sky / warm
+  horizon / dark ground + a soft sun blob toward the key) feeds both
+  the diffuse ambient (0.38, replacing the flat constant) and a
+  roughness-blurred specular term — skin now responds to an
+  environment, not only to the key lamp.
+
+**Grade: a visible step, not a finished material.** In the close-up
+pair, pore structure, freckle detail, lip/skin differentiation and the
+forehead-vs-cheek sheen difference are all measurably present, and the
+ear/nose transmission reads. But the result still renders glossier
+than dry skin — "moisturised skin under studio light" — after three
+calibration passes (roughness base up, micro strength down, lobe
+weights rebalanced, wrap 0.5→0.38). The remaining gap is specular
+intensity calibration against a reference, not missing components.
+
+### 3. Hair: the design layer (HairGroom.cs + groomed HairSim path)
+
+Diagnosis before design: with the groomed rest shapes built, a 0-step
+probe shows **0 face blockers in the rest shape** — the design was
+already keeping hair off the face. The full sim then created 107
+blockers (round 3: 96). The mechanism is rigid rotation of locks
+around their root pins under gravity, and round 3's shape-memory
+profile `(1−t)²` is exactly wrong against rotation: it pins the root
+region (which barely moves in a rotation) and frees the tips (which
+move most). Groomed mode therefore uses a flat, strong pose memory
+`0.16 · (1 − 0.55t) · (0.35 + 0.65·frontness)`, plus clump cohesion.
+Raw blockers fell 107 → **3**, and a documented flyaway cleanup
+(strands still crossing the face zone, plus crown floaters) removed
+those 3 → **final 0 / 2397**. Adam: 19 raw (fringe tips in the zone's
+top edge) → 0 / 1681 after the same cleanup.
+
+The designs themselves (`GroomSpec` presets):
+
+* **Eve — side part, layered**: part line +0.26 dm off centre, decided
+  per clump so locks never split at the part; a **descent gate** on
+  front strands (downward flow ×0.10 and lateral flow boosted until
+  the strand clears |dx| > 0.55 or passes the ear plane — no rest
+  strand points at the face); face-framing front layer ×0.62, front-top
+  ×0.78, length 2.30 dm; strands grouped into 0.15 dm scalp clumps
+  sharing length/tint/flow with a 0.12 cohesion pull, so the mass
+  reads as locks. In the 3/4 view the part and the backward flow are
+  legible; both eyes are fully clear in front view.
+* **Adam — directional crop**: length graded by root height (fade
+  ×0.45 low → full at the crown), top flow forward (0.55) with a slight
+  +0.10 part, hairline length jitter tightened to ±5% so the fringe
+  reads as one shaped line. The fringe is visibly more even than round
+  3's torn edge and the top has a direction.
+
+**Grade: the acceptance metric is met (0 blockers, part + flow
+readable), the look is improved but not finished.** Residuals, stated
+plainly: Eve's held pose consumes length in the arc, so 2.30 dm still
+reads as a chin-length bob rather than long hair; one small crown
+flyaway tuft survives the cleanup thresholds; strand tips curl into
+wispy hooks (a card-rendering artefact); coverage beside one ear is
+thin. Adam still reads helmet-dark — flat dark cards are the ceiling
+of this renderer, not of the groom. Eve's sim also ends with ~1.3k
+particles still inside their collision offset (ear/neck fighting) and
+settle Δ ≈ 0.11 — it does not fully settle; the visible cost is
+limited to the wispy ends.
+
+### Deliverables this round
+
+`contact-sheet-round4.png` (rows Eve front / Eve 3-4 / Adam front,
+columns round 3 / round 4), `eye-comparison-round4.png`,
+`material-comparison-round4.png`, raw renders in `renders4/`. New
+code: `Renderer4.cs`, `SkinMaps.cs`, `HairGroom.cs`, `MhClo.cs`,
+`Round4.cs`, `sheet4.py`; `HairSim.Simulate` gained the groomed path
+(legacy path unchanged), `Renderer3` gained an optional close-up
+target (default = round-3 behaviour). The promotion roadmap above
+stands, with items 1–3 now partially superseded by this round: lashes
+are real, skin is a full PBR model, and hair has a groom layer — the
+open work is calibration and the card renderer's ceiling, not missing
+pipeline stages.

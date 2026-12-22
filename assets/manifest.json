@@ -3281,6 +3281,114 @@
       "attribution": "",
       "size": 1474,
       "sha256": "6b3ebf4f10b7503db15556c4bde1857e7c4cd201d5679b75c0db82f660cde9d6"
+    },
+    {
+      "path": "makehuman/eyelashes/eyelashes01/eyelashes01.obj",
+      "source_kind": "release-zip",
+      "source": "https://download.tuxfamily.org/makehuman/releases/makehuman-community-1.2.0-macos.zip :: MakeHuman.app/Contents/Resources/makehuman/data/eyelashes/eyelashes01/eyelashes01.obj",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 18832,
+      "sha256": "f78f5b93fea1946fcae103d32c4f082dd9612a1ec2e7e2f90b03ebe59b0baf20"
+    },
+    {
+      "path": "makehuman/eyelashes/eyelashes01/eyelashes01.png",
+      "source_kind": "release-zip",
+      "source": "https://download.tuxfamily.org/makehuman/releases/makehuman-community-1.2.0-macos.zip :: MakeHuman.app/Contents/Resources/makehuman/data/eyelashes/eyelashes01/eyelashes01.png",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 91600,
+      "sha256": "4b69c0fff2648874460e9caf80c31413c444218a5c50afebc425aeaa65484a35"
+    },
+    {
+      "path": "makehuman/eyelashes/eyelashes01/eyelashes01.mhclo",
+      "source_kind": "release-zip",
+      "source": "https://download.tuxfamily.org/makehuman/releases/makehuman-community-1.2.0-macos.zip :: MakeHuman.app/Contents/Resources/makehuman/data/eyelashes/eyelashes01/eyelashes01.mhclo",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 2265,
+      "sha256": "5a86b29c15649273d723084954b7fa7bf199112571d4f58539b46734d397ee6b"
+    },
+    {
+      "path": "makehuman/eyelashes/eyelashes01/eyelashes01.mhmat",
+      "source_kind": "release-zip",
+      "source": "https://download.tuxfamily.org/makehuman/releases/makehuman-community-1.2.0-macos.zip :: MakeHuman.app/Contents/Resources/makehuman/data/eyelashes/eyelashes01/eyelashes01.mhmat",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 1074,
+      "sha256": "8029c99d94f3d87a1e81825fad6b90eec773ae6955a5b2592222ef237377e190"
+    },
+    {
+      "path": "makehuman/eyelashes/eyelashes02/eyelashes02.obj",
+      "source_kind": "release-zip",
+      "source": "https://download.tuxfamily.org/makehuman/releases/makehuman-community-1.2.0-macos.zip :: MakeHuman.app/Contents/Resources/makehuman/data/eyelashes/eyelashes02/eyelashes02.obj",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 18832,
+      "sha256": "331595b4e19a179be1fe603edc58ba6d088ab7898007b7e8321428efcbaf2eba"
+    },
+    {
+      "path": "makehuman/eyelashes/eyelashes02/eyelashes02.png",
+      "source_kind": "release-zip",
+      "source": "https://download.tuxfamily.org/makehuman/releases/makehuman-community-1.2.0-macos.zip :: MakeHuman.app/Contents/Resources/makehuman/data/eyelashes/eyelashes02/eyelashes02.png",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 132278,
+      "sha256": "6375eb8934d86d49eb2a37589e179614fb557dd92a772ced11e269ad6d72d79d"
+    },
+    {
+      "path": "makehuman/eyelashes/eyelashes02/eyelashes02.mhclo",
+      "source_kind": "release-zip",
+      "source": "https://download.tuxfamily.org/makehuman/releases/makehuman-community-1.2.0-macos.zip :: MakeHuman.app/Contents/Resources/makehuman/data/eyelashes/eyelashes02/eyelashes02.mhclo",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 6717,
+      "sha256": "51b858de6005bf9476035a739a695726b2227b853daf60cbf0f6b5eb9f70628e"
+    },
+    {
+      "path": "makehuman/eyelashes/eyelashes02/eyelashes02.mhmat",
+      "source_kind": "release-zip",
+      "source": "https://download.tuxfamily.org/makehuman/releases/makehuman-community-1.2.0-macos.zip :: MakeHuman.app/Contents/Resources/makehuman/data/eyelashes/eyelashes02/eyelashes02.mhmat",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 1074,
+      "sha256": "b4866317918a984e4a20a1ce67b56e7186da6dc5d5436fe0c36f1f058d7dcc6f"
+    },
+    {
+      "path": "makehuman/eyelashes/eyelashes04/eyelashes04.obj",
+      "source_kind": "release-zip",
+      "source": "https://download.tuxfamily.org/makehuman/releases/makehuman-community-1.2.0-macos.zip :: MakeHuman.app/Contents/Resources/makehuman/data/eyelashes/eyelashes04/eyelashes04.obj",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 16389,
+      "sha256": "2a9737362e993cf027be88fffbbf531dab42699682c571cda3e7e6f914be17da"
+    },
+    {
+      "path": "makehuman/eyelashes/eyelashes04/eyelashes04.png",
+      "source_kind": "release-zip",
+      "source": "https://download.tuxfamily.org/makehuman/releases/makehuman-community-1.2.0-macos.zip :: MakeHuman.app/Contents/Resources/makehuman/data/eyelashes/eyelashes04/eyelashes04.png",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 93914,
+      "sha256": "e08c934091e227b38239f993427062f9006c7cf8f2f62cbef10076bd345dcb4a"
+    },
+    {
+      "path": "makehuman/eyelashes/eyelashes04/eyelashes04.mhclo",
+      "source_kind": "release-zip",
+      "source": "https://download.tuxfamily.org/makehuman/releases/makehuman-community-1.2.0-macos.zip :: MakeHuman.app/Contents/Resources/makehuman/data/eyelashes/eyelashes04/eyelashes04.mhclo",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 8271,
+      "sha256": "d63a2449072ce96a5d074ed8490970cd1476d4f4773b47c4523ae0c6a00a4aeb"
+    },
+    {
+      "path": "makehuman/eyelashes/eyelashes04/eyelashes04.mhmat",
+      "source_kind": "release-zip",
+      "source": "https://download.tuxfamily.org/makehuman/releases/makehuman-community-1.2.0-macos.zip :: MakeHuman.app/Contents/Resources/makehuman/data/eyelashes/eyelashes04/eyelashes04.mhmat",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 1072,
+      "sha256": "5948de950f129d79891a20f579fa6d2ec31b0278566cf0e63b49b0383a63d3f3"
     }
   ]
 }

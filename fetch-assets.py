@@ -426,6 +426,18 @@ ITEMS = [
     {"path": "makehuman/skins/textures/young_lightskinned_male_diffuse.png", "kind": "release-zip", "source": "data/skins/textures/young_lightskinned_male_diffuse.png", "license": "CC0 1.0", "attribution": ""},
     {"path": "makehuman/skins/young_caucasian_female.mhmat", "kind": "release-zip", "source": "data/skins/young_caucasian_female/young_caucasian_female.mhmat", "license": "CC0 1.0", "attribution": ""},
     {"path": "makehuman/skins/young_caucasian_male.mhmat", "kind": "release-zip", "source": "data/skins/young_caucasian_male/young_caucasian_male.mhmat", "license": "CC0 1.0", "attribution": ""},
+    {"path": "makehuman/eyelashes/eyelashes01/eyelashes01.obj", "kind": "release-zip", "source": "data/eyelashes/eyelashes01/eyelashes01.obj", "license": "CC0 1.0", "attribution": ""},
+    {"path": "makehuman/eyelashes/eyelashes01/eyelashes01.png", "kind": "release-zip", "source": "data/eyelashes/eyelashes01/eyelashes01.png", "license": "CC0 1.0", "attribution": ""},
+    {"path": "makehuman/eyelashes/eyelashes01/eyelashes01.mhclo", "kind": "release-zip", "source": "data/eyelashes/eyelashes01/eyelashes01.mhclo", "license": "CC0 1.0", "attribution": ""},
+    {"path": "makehuman/eyelashes/eyelashes01/eyelashes01.mhmat", "kind": "release-zip", "source": "data/eyelashes/eyelashes01/eyelashes01.mhmat", "license": "CC0 1.0", "attribution": ""},
+    {"path": "makehuman/eyelashes/eyelashes02/eyelashes02.obj", "kind": "release-zip", "source": "data/eyelashes/eyelashes02/eyelashes02.obj", "license": "CC0 1.0", "attribution": ""},
+    {"path": "makehuman/eyelashes/eyelashes02/eyelashes02.png", "kind": "release-zip", "source": "data/eyelashes/eyelashes02/eyelashes02.png", "license": "CC0 1.0", "attribution": ""},
+    {"path": "makehuman/eyelashes/eyelashes02/eyelashes02.mhclo", "kind": "release-zip", "source": "data/eyelashes/eyelashes02/eyelashes02.mhclo", "license": "CC0 1.0", "attribution": ""},
+    {"path": "makehuman/eyelashes/eyelashes02/eyelashes02.mhmat", "kind": "release-zip", "source": "data/eyelashes/eyelashes02/eyelashes02.mhmat", "license": "CC0 1.0", "attribution": ""},
+    {"path": "makehuman/eyelashes/eyelashes04/eyelashes04.obj", "kind": "release-zip", "source": "data/eyelashes/eyelashes04/eyelashes04.obj", "license": "CC0 1.0", "attribution": ""},
+    {"path": "makehuman/eyelashes/eyelashes04/eyelashes04.png", "kind": "release-zip", "source": "data/eyelashes/eyelashes04/eyelashes04.png", "license": "CC0 1.0", "attribution": ""},
+    {"path": "makehuman/eyelashes/eyelashes04/eyelashes04.mhclo", "kind": "release-zip", "source": "data/eyelashes/eyelashes04/eyelashes04.mhclo", "license": "CC0 1.0", "attribution": ""},
+    {"path": "makehuman/eyelashes/eyelashes04/eyelashes04.mhmat", "kind": "release-zip", "source": "data/eyelashes/eyelashes04/eyelashes04.mhmat", "license": "CC0 1.0", "attribution": ""},
 ]
 
 
@@ -523,6 +535,7 @@ def fetch(item):
     if item["kind"] == "release-zip":
         return zip_member(item["source"])
     raise SystemExit(f"unknown kind: {item['kind']}")
+
 
 
 def main():

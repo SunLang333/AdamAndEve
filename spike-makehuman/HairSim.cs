@@ -30,6 +30,7 @@ public sealed class Strand
     public double Tint = 1.0;
     public bool Hairline;
     public double Layer;
+    public int Clump = -1;             // round 4: groom clump id (-1 = ungroomed legacy path)
 }
 
 public sealed class HairSim
@@ -40,7 +41,7 @@ public sealed class HairSim
     public int CollisionViolations;    // particles still inside their offset at the end (should be ~0 with collision on)
 
     public static HairSim Simulate(MhMesh mesh, float[] pos, HeadFrame frame, HeadSdf sdf,
-        HairParams hp, int guideCount, bool collide)
+        HairParams hp, int guideCount, bool collide, GroomSpec? groom = null, int stepsOverride = -1)
     {
         var normals = HeadFrame.VertexNormals(mesh, pos, bodyOnly: true);
         var (isScalp, boundary, bodyQuads) = OurHair.ScalpMask(mesh, pos, frame);
@@ -81,9 +82,168 @@ public sealed class HairSim
         var partOff = new List<double>();   // per particle collision offset target
         var partFront = new List<double>(); // per particle root "frontness" (styling-force weight)
         var partLat = new List<double>();   // per particle signed lateral styling force weight
+        var partClumpKey = new List<int>(); // per particle clump*16 + t-bucket (round 4 cohesion); -1 = ungroomed
         double layerDepth = 0.185 * Math.Min(1.0, hp.Length / 1.2);
 
-        for (int s = 0; s < guideCount; s++)
+        // ---- Round 4 groomed build (design layer in HairGroom.cs). ----
+        // Same root sampler and the same downstream lists as the legacy
+        // path; what differs is WHERE the design comes from: a part line,
+        // a descent gate, a length map, and clumps that share flow/length/
+        // tint and cohere in the sim.
+        void BuildGroomed()
+        {
+            var g = groom!;
+            // Phase A: sample roots (identical sampler to the legacy path).
+            var roots = new List<(double X, double Y, double Z, double NX, double NY, double NZ, bool Hairline, double Layer)>();
+            for (int s = 0; s < guideCount; s++)
+            {
+                double pick = rng.Unit() * totalArea;
+                int ti = Array.BinarySearch(cum, pick); if (ti < 0) ti = ~ti; if (ti >= tris.Count) ti = tris.Count - 1;
+                var tri = tris[ti];
+                double r1 = Math.Sqrt(rng.Unit()), r2 = rng.Unit();
+                double wa = 1 - r1, wb = r1 * (1 - r2), wc = r1 * r2;
+                var A = P(tri.A); var B = P(tri.B); var C = P(tri.C);
+                var root = (X: wa * A.X + wb * B.X + wc * C.X, Y: wa * A.Y + wb * B.Y + wc * C.Y, Z: wa * A.Z + wb * B.Z + wc * C.Z);
+                var na = N(tri.A); var nb = N(tri.B); var nc = N(tri.C);
+                var nrm = Norm((wa * na.X + wb * nb.X + wc * nc.X, wa * na.Y + wb * nb.Y + wc * nc.Y, wa * na.Z + wb * nb.Z + wc * nc.Z));
+                if (nrm.X == 0 && nrm.Y == 0 && nrm.Z == 0) continue;
+                double layer = (Noise.Hash(s, 31, 7, hp.Seed) & 0xFFFF) / 65535.0;
+                roots.Add((root.X, root.Y, root.Z, nrm.X, nrm.Y, nrm.Z, tri.Hairline, layer));
+            }
+            // Phase B: clumps by quantised root position; per-clump centres.
+            var clumpIds = new Dictionary<(int, int, int), int>();
+            var clumpCentre = new List<(double X, double Y, double Z)>();
+            var clumpCount = new List<int>();
+            var strandClump = new int[roots.Count];
+            for (int i = 0; i < roots.Count; i++)
+            {
+                var r = roots[i];
+                var key = ((int)Math.Round(r.X / g.ClumpCell), (int)Math.Round(r.Y / g.ClumpCell), (int)Math.Round(r.Z / g.ClumpCell));
+                if (!clumpIds.TryGetValue(key, out int cid))
+                {
+                    cid = clumpCentre.Count;
+                    clumpIds[key] = cid;
+                    clumpCentre.Add((0, 0, 0));
+                    clumpCount.Add(0);
+                }
+                strandClump[i] = cid;
+                var c = clumpCentre[cid];
+                clumpCentre[cid] = (c.X + r.X, c.Y + r.Y, c.Z + r.Z);
+                clumpCount[cid]++;
+            }
+            for (int cid = 0; cid < clumpCentre.Count; cid++)
+            {
+                var c = clumpCentre[cid]; int cnt = clumpCount[cid];
+                clumpCentre[cid] = (c.X / cnt, c.Y / cnt, c.Z / cnt);
+            }
+            double partX = frame.Centre.X + g.PartOffset;
+
+            // Phase C: chains, groomed flow.
+            for (int i = 0; i < roots.Count; i++)
+            {
+                var r = roots[i];
+                int cid = strandClump[i];
+                var cc = clumpCentre[cid];
+                double relZ = r.Z - frame.Centre.Z, relY = r.Y - frame.Centre.Y;
+                double sweep = Math.Clamp((relZ / frame.Radius - 0.02) / 0.55, 0, 1)
+                             * Math.Clamp((relY / frame.Radius + 0.55) / 0.8, 0, 1);
+                double frontness = Math.Clamp((relZ / frame.Radius + 0.15) / 0.75, 0, 1);
+                // Side is decided by the CLUMP centre (a lock does not split
+                // at the part line); the root only breaks near-part ties.
+                double sideRef = Math.Abs(cc.X - partX) > 0.04 ? cc.X : r.X;
+                double sideSign = sideRef >= partX ? 1 : -1;
+                double partDist = Math.Abs(r.X - partX);
+                double latWeight = frontness * Math.Clamp(partDist / 0.5 + 0.35, 0, 1);
+                double latForce = sideSign * frontness * Math.Clamp(1 - partDist / 0.75, 0, 1) * 1.15;
+                double temple = Math.Clamp((Math.Abs(r.X - frame.Centre.X) - 0.42) / 0.30, 0, 1) * frontness;
+
+                // Length design (see HairGroom.cs).
+                double clumpJitter = 0.90 + 0.20 * ((Noise.Hash(cid, 3, 91, hp.Seed) & 0xFFFF) / 65535.0);
+                double ownJitter = 0.82 + 0.36 * ((Noise.Hash(i, 3, 91, hp.Seed) & 0xFFFF) / 65535.0);
+                double lenJitter = 0.35 * ownJitter + 0.65 * clumpJitter;
+                if (g.TightHairlineJitter && r.Hairline)
+                    lenJitter = 0.95 + 0.10 * ((Noise.Hash(i, 3, 91, hp.Seed) & 0xFFFF) / 65535.0);
+                double lenMul = 1.0;
+                if (r.Hairline) lenMul = frontness > 0.5 ? Math.Max(0.45, g.FrontLenMul) : 0.45;
+                else if (frontness > 0.55) lenMul = g.FrontTopLenMul;
+                if (g.FadeLow < 1.0)
+                {
+                    double hf = Math.Clamp((relY / frame.Radius + 0.35) / 0.75, 0, 1);
+                    hf = hf * hf * (3 - 2 * hf);
+                    lenMul *= g.FadeLow + (1 - g.FadeLow) * hf;
+                }
+                double len = hp.Length * lenJitter * lenMul;
+                int nSeg = Math.Clamp((int)Math.Round(len / 0.17), 4, 14);
+                double segLen = len / nSeg;
+                double topness = Math.Clamp(relY / frame.Radius, 0, 1);
+
+                var dir = Norm((
+                    r.NX * (0.55 - 0.22 * sweep) + sideSign * 0.18 * frontness + (rng.Unit() - 0.5) * 0.06,
+                    r.NY * (0.55 - 0.30 * sweep) + 0.16 * sweep - (0.62 - 0.40 * sweep),
+                    r.NZ * (0.55 - 0.22 * sweep) - 0.85 * sweep + g.TopForward * topness * 0.45));
+
+                int start = px.Count;
+                var pts = new double[(nSeg + 1) * 3];
+                var cur = (X: r.X + r.NX * 0.03, Y: r.Y + r.NY * 0.03, Z: r.Z + r.NZ * 0.03);
+                var d = dir;
+                for (int k = 0; k <= nSeg; k++)
+                {
+                    px.Add(cur.X); py.Add(cur.Y); pz.Add(cur.Z);
+                    pts[k * 3] = cur.X; pts[k * 3 + 1] = cur.Y; pts[k * 3 + 2] = cur.Z;
+                    restSeg.Add(k == 0 ? 0 : segLen);
+                    restBend.Add(0);
+                    double t = k / (double)nSeg;
+                    partT.Add(t);
+                    partOff.Add(OffsetAt(t, r.Layer, layerDepth));
+                    partFront.Add(frontness);
+                    partLat.Add(latForce);
+                    partClumpKey.Add(cid * 16 + (int)Math.Round(t * 10));
+                    if (k < nSeg)
+                    {
+                        var pn = Norm((cur.X - frame.Centre.X, (cur.Y - frame.Centre.Y) / 0.95, cur.Z - frame.Centre.Z));
+                        // Descent gate: a front strand may not descend
+                        // until it has cleared the face width laterally or
+                        // moved behind the ear plane. While gated, downward
+                        // flow is 10% and lateral flow is boosted — the
+                        // strand travels the forehead arc and out past the
+                        // temple first.
+                        double dxCur = Math.Abs(cur.X - frame.Centre.X);
+                        double clearLat = Math.Clamp((dxCur - g.GateWidth) / 0.22, 0, 1);
+                        double behind = Math.Clamp(-(cur.Z - frame.Centre.Z) / 0.25, 0, 1);
+                        double gate = frontness > 0.35 ? Math.Max(clearLat, behind) : 1.0;
+                        double downW = 0.10 + 0.90 * gate;
+                        double latBoost = 1.0 + 1.1 * (1 - gate) * frontness;
+                        var f = (X: sideSign * latWeight * 0.95 * latBoost,
+                                 Y: -0.62 * downW,
+                                 Z: -(0.80 * (0.35 + 0.65 * frontness) + 0.15) - 0.45 * temple + g.TopForward * topness);
+                        double fn = f.X * pn.X + f.Y * pn.Y + f.Z * pn.Z;
+                        var ft = Norm((f.X - pn.X * fn, f.Y - pn.Y * fn, f.Z - pn.Z * fn));
+                        if (ft.X == 0 && ft.Y == 0 && ft.Z == 0) ft = (0, -1, 0);
+                        d = Norm((d.X + (ft.X - d.X) * 0.32, d.Y + (ft.Y - d.Y) * 0.32, d.Z + (ft.Z - d.Z) * 0.32));
+                        cur = (cur.X + d.X * segLen, cur.Y + d.Y * segLen, cur.Z + d.Z * segLen);
+                    }
+                }
+                for (int k = 2; k <= nSeg; k++)
+                {
+                    double dx = pts[k * 3] - pts[(k - 2) * 3], dy = pts[k * 3 + 1] - pts[(k - 2) * 3 + 1], dz = pts[k * 3 + 2] - pts[(k - 2) * 3 + 2];
+                    restBend[start + k] = Math.Sqrt(dx * dx + dy * dy + dz * dz);
+                }
+                chains.Add((start, nSeg + 1, strands.Count));
+                double tintH = 0.5 * ((Noise.Hash(i, 7, 3, hp.Seed) & 0xFFFF) / 65535.0)
+                             + 0.5 * ((Noise.Hash(cid, 7, 3, hp.Seed) & 0xFFFF) / 65535.0);
+                strands.Add(new Strand
+                {
+                    Pts = pts,
+                    Tint = 0.82 + 0.34 * tintH,
+                    Hairline = r.Hairline,
+                    Layer = r.Layer,
+                    Clump = cid,
+                });
+            }
+        }
+
+        if (groom is not null) BuildGroomed();
+        else for (int s = 0; s < guideCount; s++)
         {
             double pick = rng.Unit() * totalArea;
             int ti = Array.BinarySearch(cum, pick); if (ti < 0) ti = ~ti; if (ti >= tris.Count) ti = tris.Count - 1;
@@ -151,6 +311,7 @@ public sealed class HairSim
                 partOff.Add(OffsetAt(t, layer, layerDepth));
                 partFront.Add(frontness);
                 partLat.Add(latForce);
+                partClumpKey.Add(-1);
                 if (k < nSeg)
                 {
                     // Follow the comb field: the flow at the current point
@@ -195,6 +356,7 @@ public sealed class HairSim
         var vX = new double[n]; var vY = new double[n]; var vZ = new double[n];
         var seg = restSeg.ToArray(); var bend = restBend.ToArray();
         var tArr = partT.ToArray(); var offArr = partOff.ToArray();
+        var clumpKeyArr = partClumpKey.ToArray();
         // Bend stiffness ramps up toward the root: near-root segments are
         // nearly rigid in the combed direction. Without this (iterations
         // 1–4) gravity torques each chain down around its root pin — the
@@ -215,7 +377,8 @@ public sealed class HairSim
 
         // --- Simulate: Verlet + PBD projections, XPBD-style substeps. ---
         const double dt = 1.0 / 60.0;
-        const int steps = 150, iters = 2;
+        int steps = stepsOverride >= 0 ? stepsOverride : 150;
+        const int iters = 2;
         double settle = 0;
         for (int step = 0; step < steps; step++)
         {
@@ -275,10 +438,50 @@ public sealed class HairSim
             for (int i = 0; i < n; i++)
             {
                 if (isRoot[i]) continue;
-                double w = 0.085 * (1 - tArr[i]) * (1 - tArr[i]) * (0.35 + 0.65 * frontArr[i]);
+                // Round 4 measured the failure precisely: the groomed REST
+                // shape has 0 face blockers; the sim creates all 107. The
+                // mechanism is rigid rotation of locks around their root
+                // pins — and the legacy (1-t)^2 memory profile is exactly
+                // wrong against rotation: it pins the root region (which
+                // barely moves in a rotation) and frees the tips (which
+                // move most). Groomed mode therefore uses a much flatter,
+                // stronger profile that holds the whole lock's pose; the
+                // legacy profile is kept for the round 1-3 path.
+                double w = groom is not null
+                    ? 0.16 * (1 - 0.55 * tArr[i]) * (0.35 + 0.65 * frontArr[i])
+                    : 0.085 * (1 - tArr[i]) * (1 - tArr[i]) * (0.35 + 0.65 * frontArr[i]);
                 X[i] += (restX[i] - X[i]) * w;
                 Y[i] += (restY[i] - Y[i]) * w;
                 Z[i] += (restZ[i] - Z[i]) * w;
+            }
+            // Clump cohesion (round 4, groomed mode only): pull each
+            // particle toward the centroid of its clump at the same
+            // t-bucket. This is the inter-strand support a single strand
+            // lacks — locks hold together and hold their groomed shape
+            // instead of every strand negotiating gravity alone.
+            if (groom is not null)
+            {
+                var sums = new Dictionary<int, (double X, double Y, double Z, int N)>();
+                for (int i = 0; i < n; i++)
+                {
+                    int key = clumpKeyArr[i];
+                    if (key < 0) continue;
+                    sums.TryGetValue(key, out var sv);
+                    sums[key] = (sv.X + X[i], sv.Y + Y[i], sv.Z + Z[i], sv.N + 1);
+                }
+                double coh = groom.Cohesion;
+                for (int i = 0; i < n; i++)
+                {
+                    if (isRoot[i]) continue;
+                    int key = clumpKeyArr[i];
+                    if (key < 0) continue;
+                    var sv = sums[key];
+                    if (sv.N < 2) continue;
+                    double wgt = coh * (1 - 0.4 * tArr[i]);
+                    X[i] += (sv.X / sv.N - X[i]) * wgt;
+                    Y[i] += (sv.Y / sv.N - Y[i]) * wgt;
+                    Z[i] += (sv.Z / sv.N - Z[i]) * wgt;
+                }
             }
             for (int i = 0; i < n; i++)
             {

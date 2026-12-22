@@ -53,11 +53,12 @@ public sealed record FragMat3(
 /// </summary>
 public static class Renderer3
 {
-    public static (double X, double Y, double Z) CameraEye(HeadFrame frame, double azimuthDeg, double frameHeight)
+    public static (double X, double Y, double Z) CameraEye(HeadFrame frame, double azimuthDeg, double frameHeight,
+        (double X, double Y, double Z)? target = null)
     {
         double az = azimuthDeg * Math.PI / 180.0;
         double dist = frameHeight * 1.9;
-        var c = frame.Centre;
+        var c = target ?? frame.Centre;
         return (c.X + Math.Sin(az) * dist, c.Y + frameHeight * 0.06, c.Z + Math.Cos(az) * dist);
     }
 
@@ -65,7 +66,8 @@ public static class Renderer3
         IReadOnlyList<(RenderMesh Mesh, Func<string, FragMat3> Mat)> layers,
         HeadFrame frame, DetailParams detail,
         double azimuthDeg, int width, int height, double frameHeight = 2.9,
-        (double X, double Y, double Z)? backLight = null)
+        (double X, double Y, double Z)? backLight = null,
+        (double X, double Y, double Z)? target = null)
     {
         int ss = 2;
         int W = width * ss, H = height * ss;
@@ -74,8 +76,8 @@ public static class Renderer3
         Array.Fill(depth, double.PositiveInfinity);
         for (int i = 0; i < W * H; i++) { img[i * 3] = 0.16f; img[i * 3 + 1] = 0.17f; img[i * 3 + 2] = 0.19f; }
 
-        var centre = frame.Centre;
-        var eye = CameraEye(frame, azimuthDeg, frameHeight);
+        var centre = target ?? frame.Centre;
+        var eye = CameraEye(frame, azimuthDeg, frameHeight, target);
         var fwd = Norm(Sub(centre, eye));
         var right = Norm(Cross(fwd, (0, 1, 0)));
         var up = Cross(right, fwd);
