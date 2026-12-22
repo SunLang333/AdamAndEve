@@ -95,3 +95,119 @@ repository root) may now be used; CC BY-NC assets remain excluded because
 the non-commercial boundary is unclear for this project. This note records
 the policy change only — the findings and conclusions above are unchanged
 and stand as written on 2026-12-21.
+
+---
+
+## Round-2 addendum, 2026-12-22: the December simulation projects
+
+Verified first-hand on 2026-12-22 from each repository's own licence/readme
+files (fetched raw), because several of these went viral that week and the
+licence split between code and assets is exactly where they differ. Nothing
+from any AGPL/GPL project was downloaded; only licence texts and readmes
+were read.
+
+### Humanoit (github.com/azakhary/humanoit, created 2026-12-15)
+
+Browser 3D character editor: parametric body/face, hair grooming, 2D-pattern
+cloth (NVIDIA Warp), muscle/contact soft-body dynamics, Speech2Face,
+procedural iris/teeth, MCP tooling. Its `LICENSES.md` is unusually careful,
+and the split matters:
+
+- **MIT (usable)**: Humanoit's own code and documentation, and exactly three
+  texture files — Soft Porcelain v1 `color.png`, `gray.png`, `normal.png`
+  (skin maps authored by its developer; MIT including commercial use and use
+  outside Humanoit).
+- **Not MIT (not usable as assets)**: the character models, rig, materials
+  beyond those three maps, and most bundled assets. Character data ships
+  under the publisher's Unreal Engine terms plus the OpenRigLogic licence.
+- **Base character provenance**: the rig layer is OpenRigLogic — Epic's
+  open-sourced RigLogic (the MetaHuman DNA solver) — and the asset terms
+  point at MetaHuman-style DNA characters. Consequence: Humanoit's base
+  character is a MetaHuman-DNA-derived asset, **not** a clean-room mesh we
+  can adopt as an export target or asset source. Treat it as a reference
+  implementation to study, not a foundation.
+- Also in its ledger: Meta's Momentum Human Rig is Apache 2.0 (usable with
+  attribution); AnyHair's solver and GroomLab's curl math are Apache 2.0
+  (code-level reusable); SAFE-Hair is internal non-commercial research only;
+  BodyParts3D is CC BY 4.0; one stockings pack is under review for
+  distribution and an "After Hours" textile pack has **no redistribution
+  licence** — both excluded.
+
+**Soft Porcelain vs our MakeHuman UVs — checked, NOT compatible.** Two
+independent reasons. (1) The three maps are not actually in the public repo:
+a full recursive tree listing (2,521 entries) contains no porcelain paths,
+so they currently ship only with the hosted app. (2) Layout: the maps are
+authored for Humanoit's own (MetaHuman-DNA-derived) head UVs, while
+MakeHuman packs the whole body into a single atlas with the face unwrapped
+in pieces along one side — in MH's atlas the nose tip samples UV
+(0.873, 0.483) and the lips span u 0.90–0.98 / v 0.44–0.97, nothing like a
+face-shaped full-frame head texture. A drop-in swap would smear features
+across the face. Using them would require a geometry-mediated re-bake
+(project both UV sets through a shared head shape) — future work, not a
+texture swap.
+
+**What we borrow (designs, not assets)**: the module boundaries — a soft-body
+layer that runs as post-skeletal mesh deformation; cloth authored as 2D
+patterns rather than sculpted shells; a groom data flow (guide curves →
+interpolated strands → render groom) separate from the body pipeline; and
+the MCP self-check loop (the editor exposes its own state to an agent for
+verification — the same discipline as our render-and-look QA loop).
+
+### PoseStudio (github.com/PoseStudio/PoseStudio)
+
+AGPL-3.0 (releases up to 0.4.4 were GPLv3). Browser pose/character tool
+whose soft-body system (breast/buttock gravity sag, lying flattening,
+landing bounce, shape-scaled) is the part that went viral. **Ideas only —
+no code, no assets.** The idea worth taking: soft tissue as a bounded,
+paint-able post-process on top of a skinned mesh, parameterised by a few
+physical knobs (gravity response, volume preservation, jiggle damping)
+rather than per-vertex animation.
+
+### VNyan SoftBody Suite (github.com/alienware377/VNyan-SoftBody-Suite)
+
+MIT (licence file verified first-hand). A C# plugin for the VNyan VTuber
+runtime implementing mesh-level XPBD soft bodies: paint-able regions, a
+per-region remeshed simulation cage with its own solver, and effect
+families (Squish, Ripple, Fat Jiggle, Scale Sway, Chain Physics) chosen per
+region. **Code licence permits reuse with attribution**; the architecture
+is the valuable part for us regardless.
+
+**Feasibility for our MH foundation**: adding an XPBD soft layer
+(breast/buttock/thigh) as post-skeletal mesh deformation is realistic and
+matches how both PoseStudio and VNyan structure it. Work estimate is
+dominated not by the solver (XPBD distance/volume constraints are standard)
+but by (a) region definition — painting weights on the MH topology and
+generating a coarse simulation cage per region, and (b) the Godot-side
+integration (running the solver on CPU per frame for a few thousand cage
+vertices is fine; writing results back into the skinned mesh is the fiddly
+part). Order of magnitude: a focused spike of days, a production version
+weeks. Not this round.
+
+### TressFX-Godot (github.com/ismailivanov/TressFX-Godot)
+
+MIT (licence file verified first-hand). A GDExtension port of AMD TressFX
+4.1 to Godot 4.7+: GPU strand simulation, SDF collision, skinned groom
+following. Groom data is TressFX's own format — a `.tfx` binary (strand
+vertices) plus a `.tfxbone` text file (per-strand skinning); a scene adds a
+`TressFXHair` node pointing at the `.tfx`. Constraints: Forward+/Mobile
+renderer required, no order-independent transparency or self-shadowing in
+the port, and cost scales hard (≈20k strands × 16 vertices ≈ 600k
+triangles). **This is the candidate end-state for hair simulation** on our
+Godot export path: our parametric cap/curtain system stays the low-cost
+default, and a TressFX groom (authored by converting guide curves to `.tfx`)
+is the high-end option. Writing a `.tfx` exporter from our own guide curves
+is the integration task when we get there.
+
+### Chimera vocal synth (github.com/jamesondh/chimera-vocal-synth)
+
+MIT (licence file verified first-hand). Rust/WASM physical-modelling voice
+synthesis: lungs + vocal folds (or avian syrinx) + branching vocal tract +
+lips/nose radiation — sound is simulated, not sampled. Ships as a browser
+AudioWorklet demo, a native CLI, and CLAP/VST3/AU plugins; text front-ends
+for several languages plus raw IPA; body size/gender/age blend
+continuously. **Far-future voice layer**: it synthesises the *voice itself*
+(laryngeal source + tract), which is a different problem from lip sync —
+the two compose (Chimera for phonation, a viseme system for the face).
+Integration shape when wanted: drive the WASM/native synth from the same
+dialogue events that drive facial blendshapes. Not this round, no code
+taken; licence would permit embedding with attribution.
