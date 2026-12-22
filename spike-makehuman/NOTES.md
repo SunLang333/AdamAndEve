@@ -314,6 +314,163 @@ differentiation-per-effort this round: **parameter mapping > skin detail
 > wrap SSS > hair**. Hair is where the MH-ness leaks back in, because a
 bald-or-helmet silhouette dominates first impressions.
 
+---
+
+# Round 3 (2026-12-22): strand physics with volume collision, full material model
+
+Mandate for this round, in the user's words: the hair must be *physics* —
+it has to collide with the head's volume and be held open by it, not be a
+static cap ("纯头盔"); and the material layer must actually contain the
+diffuse/specular/SSS terms, not a wrap term standing in for all three.
+Both were fair: round 2's hair was a fitted solid, and round 2's specular
+was per-vertex and its "SSS" was one wrap parameter. Everything below is
+new code in `HeadSdf.cs`, `HairSim.cs`, `ThicknessMap.cs`,
+`DerivedTextures.cs`, `Renderer3.cs`, driven by `Round3.cs` (argument
+`round3`); outputs in `renders3/`, sheets `contact-sheet-round3.png`,
+`sss-pair-round3.png`, `normal-pair-round3.png` (composed by `sheet3.py`).
+
+## Hair: simulated strands + SDF volume collision
+
+**Strands.** Guide strands are rooted by area-weighted sampling of the
+scalp triangles (the same `OurHair.ScalpMask` the cap uses — extracted
+and shared this round): Eve 2,400 strands / 29,040 particles, Adam 1,700
+/ 8,500. Hairline-ring strands grow at 0.45× length with a stronger
+alpha ramp (baby hair). Each strand is a particle chain (segment
+≈0.17 dm, 4–14 segments) integrated with Verlet + PBD projection at
+60 Hz × 150 steps, 2 iterations: distance constraints rigid, bend
+constraints (i, i+2) with stiffness ramping 0.50 → 0.98 toward the root.
+
+**Collision — the hard requirement.** `HeadSdf` builds a signed distance
+field over the morphed body mesh in the head/neck/shoulder region:
+grid 56×68×56 at 0.065 dm cells, narrow band 0.38 dm of exact
+point–triangle distances (Ericson closest point) around 9,473 region
+triangles. Every particle is projected to a per-strand *layer offset* —
+offset(t) = 0.030 + (0.028 + 0.185·layer)·smoothstep(t/0.3), layer ∈
+[0,1] hashed per strand, depth scaled down for short styles — so
+strands stack into a shell of real thickness around the skull instead
+of sharing one surface. The resting silhouette is the skull dilated by
+the offset field; neck and shoulders are in the same grid, so long
+strands land on them. Push per iteration is capped at 0.12 dm.
+
+**Proof it works**: the third column of the round-3 sheet is the same
+seed/parameters with collision switched off. Off: the mass collapses to
+a flat slab on the skull line, strands clip through the cheeks, and the
+ear pokes through the curtain in three-quarter view. On: none of that,
+and the silhouette is visibly larger than the head in every view. End
+state diagnostics (collision on): Eve settle Δ 0.132 dm in the last
+step, 221/29,040 particles (0.8%) still >0.02 dm inside their offset;
+Adam settle Δ 0.0003, 0 violations.
+
+**Rendering.** Strands become camera-facing ribbon cards per view
+(width 0.070→0.018 dm root→tip on Eve), with a procedural streak texture
+(`DerivedTextures.HairCardTexture`, our noise), per-strand texture
+phase, hairline alpha ramp, and a thin alpha-faded under-cap
+(`OurHair.GenerateCap`, blend layer) so skin never shows between cards.
+Shading is Kajiya-Kay from the per-vertex strand tangent.
+
+## Materials: what is actually in the model now (`Renderer3`)
+
+Round 2 shaded per-vertex; Renderer3 shades **per fragment** (normals,
+world position and UV interpolated; the round-2 "per-fragment specular"
+claim in the old notes was wrong — it was Gouraud).
+
+- **Diffuse**: Lambert; on skin, wrapped Lambert (w = 0.35 main renders)
+  plus a red bleed term where wrap exceeds Lambert.
+- **Specular — GGX, explicitly**: Trowbridge-Reitz D, Schlick-GGX Smith
+  G, Schlick F, skin roughness 0.42, F0 0.028. The T-zone oil sheen
+  transition is visible on Adam's forehead/nose in the sheet; eyes at
+  roughness 0.10 read glossy. This term simply did not exist on skin
+  before.
+- **SSS, two terms**: (1) the wrap + bleed above; (2) **transmission**:
+  a dedicated back light through the geometry,
+  pow(saturate(dot(V, −L′)), 3) · exp(−thickness·3.2), L′ distorted by
+  the normal, tinted (0.85, 0.22, 0.10). Thickness is *measured*, not
+  painted: `ThicknessMap` raycasts from each of ~4,300 head vertices
+  along −normal against ~8,600 head triangles (nearest hit, MaxT 1.7 dm)
+  — ear shells and nostril wings come out thin, cheeks/skull thick.
+  Attenuation is Beer–Lambert in that thickness (see iteration 2 for
+  what happens when it isn't).
+- **Normal mapping — with a premise correction.** The round-3 brief
+  said to wire in "the release package's normal maps". **There are
+  none for skin**: the 1.2.0 release's skin .mhmat files set
+  `shaderConfig normal False`, and the package's textures folder holds
+  only diffuse variants (normal maps ship only for clothes/hair
+  assets). So the tangent-space path is real (cotangent frame from
+  screen-space derivatives, raw sampling), but the map is **derived by
+  us from the CC0 diffuse**: height = high-pass of luminance
+  (blur-subtracted, then softened), Sobel → tangent-space normal,
+  strength 0.5. It lives in `renders3/derived/`, named
+  `*_normal_derived.png` — our product, not an MH asset. At 0.5 it
+  gives pore-scale relief (pair sheet); it is not a sculpted normal
+  map and doesn't pretend to be.
+
+## Visual iteration log (7 rounds of looking, as required)
+
+1. **Sign catastrophe.** First run: hair exploded into a starburst
+   (settle Δ 2.09, 22,908 violations). Cause: SDF signs came from a
+   flood fill that leaked in through the open bottom of the region
+   (the torso exits the grid uncapped) and marked the head's interior
+   "outside", so collision pushed strands *into* the skull. Fix: band
+   signs from the closest triangle's face normal, flood fill only for
+   the far field, and a probe test (centre must sample negative,
+   above-crown positive) that auto-flips the field — a sign error can
+   never pass silently again. Also: front hairline strands fell as a
+   veil (comb keyed off normal Y; hairline normals point forward).
+2. **Materials overshoot.** Collision fixed (violations 31), volume
+   real — but transmission multiplied *by* thickness (backwards: the
+   whole back of the head glowed orange), the derived normal map at
+   strength 1.15 turned cheeks into hammered leather, and untinted
+   Kajiya specular made Adam's sides look frost-grey.
+3. **Physics of the corrections.** Beer–Lambert attenuation, bleed
+   0.30→0.16, normal strength 0.5 + height blur, specular tinted by
+   albedo and tightened (pow 110, ×0.32), per-strand texture phase
+   (kills the barcode repetition). SSS and normal pairs became
+   believable; Adam presentable. Eve's face still ~75% covered.
+4. **Comb flow field.** Rest chains follow a scalp flow field
+   (lateral parting + back + down, projected on an ellipsoid
+   pseudo-tangent) plus lateral styling force. Blockers barely moved.
+   Side effect found and fixed: ribbon side-vector flips twisted one
+   strand into a braid down the nose — side continuity enforced.
+5. **Diagnosis before more tuning.** Counted "face blocker" strands
+   (eye height, in front of the face plane): 278, rooted *all over*
+   the front scalp (rootRelZ 0.2–0.6) — not one bad population.
+   Added tangential friction (μ 0.55) on SDF contact → 268. Friction
+   was not the missing piece.
+6. **Shape memory.** The real mechanism: a chain pinned at a point
+   with sub-unity bend stiffness creeps under gravity until it hangs
+   from the pin, whatever the rest shape said; real groomed hair is
+   held by inter-strand support we don't simulate. Added a weak pull
+   toward the combed rest pose (root-weighted) + bend base 0.50.
+   Blockers 268 → 128. Biggest single improvement of the round.
+7. **Frontness-weighted memory + temple flow** (temple roots routed
+   behind the ear): blockers → 96 (−65% from iteration 4). Accepted
+   as this round's state.
+
+## Round-3 verdict, graded honestly
+
+- **Volume collision: works, and the control column proves it.** This
+  was the user's hard requirement and it is met — the hair is held
+  open by the head, rests on the shoulders, and does not clip.
+- **Hair styling: partial.** The mass has real volume, a centre part,
+  a Kajiya sheen band, and no stepped hairline. But Eve's eyes are
+  still covered from straight-on by strands lying in front of the
+  cheeks; the read is "long hair worn forward", not a clean frame.
+  96 blocker strands remain. Clearing them needs what the model still
+  lacks — strand–strand support/clumping, or a shorter front length —
+  not another comb parameter; seven iterations established that.
+  Adam's short style is the better result: strands hug with a slight
+  lift, fringe reads as fringe.
+- **Materials: the full model is in and visible.** GGX sheen and the
+  transmission ear-warmth are real but tasteful rather than dramatic;
+  SSS shows most under the back light it was built for. The derived
+  normal map is the weakest of the three additions — pore relief, no
+  more.
+- **Not done / still weak**: no strand self-collision or clumping;
+  eyelash shells still the round-2 cheat (alpha path exists now via
+  cards, so real lash textures are unblocked); hair is still one
+  colour with tint jitter — no root-to-tip gradient beyond the
+  texture's fades.
+
 ## Updated promotion roadmap
 
 1. **Skin**: add the release package's normal maps (CC0, same source)

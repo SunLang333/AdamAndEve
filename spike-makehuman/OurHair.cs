@@ -20,12 +20,16 @@ public sealed record HairParams(double Length, double Thickness, (double R, doub
 
 public static class OurHair
 {
-    public static RenderMesh Generate(MhMesh mesh, float[] pos, HeadFrame frame, HairParams hp)
+    /// <summary>
+    /// The scalp region test, extracted (round 3) so the strand simulator
+    /// roots its guide hairs on exactly the same scalp the cap is built
+    /// from. Returns the per-vertex scalp mask (after the two dilation
+    /// passes) and the boundary vertex set (scalp verts sharing a quad with
+    /// a non-scalp vert — the hairline ring).
+    /// </summary>
+    public static (bool[] IsScalp, HashSet<int> Boundary, List<int> BodyQuads) ScalpMask(MhMesh mesh, float[] pos, HeadFrame frame)
     {
-        var normals = HeadFrame.VertexNormals(mesh, pos, bodyOnly: true);
         int nv = mesh.VertexCount;
-
-        // Which body vertices belong to each body quad (for region tests).
         var bodyQuads = new List<int>();
         for (int q = 0; q < mesh.QuadCount; q++)
             if (mesh.QuadGroups[q] == "body") bodyQuads.Add(q);
@@ -41,12 +45,11 @@ public static class OurHair
         }
 
         var isScalp = new bool[nv];
-        var scalpVerts = new HashSet<int>();
         foreach (int q in bodyQuads)
             for (int k = 0; k < 4; k++)
             {
                 int v = mesh.QuadIndices[q * 4 + k];
-                if (!isScalp[v] && Scalp(v)) { isScalp[v] = true; scalpVerts.Add(v); }
+                if (!isScalp[v] && Scalp(v)) isScalp[v] = true;
             }
         // Dilate the region by one quad ring (a quad with >=3 scalp vertices
         // becomes fully scalp). Without this the cap edge follows the raw
@@ -56,7 +59,7 @@ public static class OurHair
             {
                 var vs = new[] { mesh.QuadIndices[q * 4], mesh.QuadIndices[q * 4 + 1], mesh.QuadIndices[q * 4 + 2], mesh.QuadIndices[q * 4 + 3] };
                 if (vs.Count(v => isScalp[v]) >= 3)
-                    foreach (int v in vs) { isScalp[v] = true; scalpVerts.Add(v); }
+                    foreach (int v in vs) isScalp[v] = true;
             }
 
         // Boundary: scalp vertex sharing a body quad with a non-scalp vertex.
@@ -67,6 +70,67 @@ public static class OurHair
             if (vs.Any(v => isScalp[v]) && vs.Any(v => !isScalp[v]))
                 foreach (int v in vs) if (isScalp[v]) boundary.Add(v);
         }
+        return (isScalp, boundary, bodyQuads);
+    }
+
+    /// <summary>
+    /// Round 3: cap-only under-layer for the simulated strands — the scalp
+    /// quads offset along normals at a SMALLER offset than the round-2 cap,
+    /// with a per-vertex alpha that fades to ~0.2 on the hairline boundary
+    /// ring so the edge dissolves instead of stepping. No curtain: the
+    /// silhouette and the volume are the strands' job now; this only stops
+    /// skin showing through between cards. Rendered as a blend layer.
+    /// </summary>
+    public static RenderMesh GenerateCap(MhMesh mesh, float[] pos, HeadFrame frame, HairParams hp)
+    {
+        var normals = HeadFrame.VertexNormals(mesh, pos, bodyOnly: true);
+        var (isScalp, boundary, bodyQuads) = ScalpMask(mesh, pos, frame);
+        double t = hp.Thickness * 0.5;
+        var outPos = new List<float>();
+        var outAlpha = new List<float>();
+        var outQuads = new List<int>();
+        var outGroups = new List<string>();
+        var capIndex = new Dictionary<int, int>();
+        foreach (int q in bodyQuads)
+        {
+            var vs = new[] { mesh.QuadIndices[q * 4], mesh.QuadIndices[q * 4 + 1], mesh.QuadIndices[q * 4 + 2], mesh.QuadIndices[q * 4 + 3] };
+            if (!vs.All(v => isScalp[v])) continue;
+            var idx = new int[4];
+            for (int k = 0; k < 4; k++)
+            {
+                int v = vs[k];
+                if (!capIndex.TryGetValue(v, out int ei))
+                {
+                    ei = outPos.Count / 3;
+                    outPos.Add(pos[v * 3] + (float)(normals[v * 3] * t));
+                    outPos.Add(pos[v * 3 + 1] + (float)(normals[v * 3 + 1] * t));
+                    outPos.Add(pos[v * 3 + 2] + (float)(normals[v * 3 + 2] * t));
+                    outAlpha.Add(boundary.Contains(v) ? 0.18f : 1.0f);
+                    capIndex[v] = ei;
+                }
+                idx[k] = ei;
+            }
+            outQuads.AddRange(idx); outGroups.Add("our-hair-cap");
+        }
+        int nVerts = outPos.Count / 3;
+        return new RenderMesh
+        {
+            Positions = outPos.ToArray(),
+            Uvs = new float[nVerts * 2],
+            Quads = outQuads.ToArray(),
+            Groups = outGroups.ToArray(),
+            VertexAlpha = outAlpha.ToArray(),
+        };
+    }
+
+    public static RenderMesh Generate(MhMesh mesh, float[] pos, HeadFrame frame, HairParams hp)
+    {
+        var normals = HeadFrame.VertexNormals(mesh, pos, bodyOnly: true);
+        int nv = mesh.VertexCount;
+
+        var (isScalp, boundary, bodyQuads) = ScalpMask(mesh, pos, frame);
+        var scalpVerts = new HashSet<int>();
+        for (int v = 0; v < nv; v++) if (isScalp[v]) scalpVerts.Add(v);
 
         var outPos = new List<float>();
         var outTint = new List<float>();
