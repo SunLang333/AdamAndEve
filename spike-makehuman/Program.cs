@@ -11,12 +11,18 @@ string FindUp(string marker)
     while (dir is not null && !File.Exists(Path.Combine(dir.FullName, marker))) dir = dir.Parent;
     return dir?.FullName ?? throw new FileNotFoundException(marker);
 }
-string root = FindUp(Path.Combine("assets", "3dobjs", "base.obj"));
-string assets = Path.Combine(root, "assets");
+string root = FindUp("Spike.csproj");
+string repoRoot = FindUp(Path.Combine("assets", "makehuman", "mesh", "base.obj"));
+if (args.Length > 0 && args[0] == "round2")
+{
+    Round2.Run(root, Path.Combine(repoRoot, "assets", "makehuman"));
+    return;
+}
+string assets = Path.Combine(repoRoot, "assets", "makehuman");
 string outDir = Path.Combine(root, "renders");
 Directory.CreateDirectory(outDir);
 
-var mesh = MhMesh.LoadObj(Path.Combine(assets, "3dobjs", "base.obj"));
+var mesh = MhMesh.LoadObj(Path.Combine(assets, "mesh", "base.obj"));
 Console.WriteLine($"base.obj: {mesh.VertexCount} vertices, {mesh.QuadCount} quads");
 var groupCounts = mesh.QuadGroups.GroupBy(g => g).OrderByDescending(g => g.Count());
 foreach (var g in groupCounts.Take(8)) Console.WriteLine($"  group {g.Key}: {g.Count()} quads");

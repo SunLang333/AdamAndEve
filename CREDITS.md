@@ -22,15 +22,19 @@ taken from it.
   (branch `master`, HEAD a8bc2d54ff0ac92e78ff71431b1023eda42bf482 at fetch
   time), and official MakeHuman release packages.
 - Used in `spike-makehuman/`: the base mesh (`data/3dobjs/base.obj`),
-  macro-detail morph targets (`data/targets/macrodetails/`), and skin/eye
+  macro-detail and detail morph targets (`data/targets/`), and skin/eye
   material and texture data from the release packages.
 - Licence: the bundled assets — base mesh, targets, textures, clothes,
   poses and expressions — are released under **CC0 1.0 Universal**, per
   section C of the repository's `LICENSE.md`. MakeHuman's source code is
   AGPL and was **not** downloaded, read, or used; the spike's OBJ importer
   and `.target` parser are original code written against the file formats.
-- The asset files themselves are not redistributed in this repository;
-  per-file provenance is recorded in `spike-makehuman/assets/SOURCE.md`.
+- The asset files themselves **are** redistributed in this repository
+  under `assets/makehuman/`, as CC0 permits. The single entry point for
+  acquiring, verifying and registering every asset is
+  **`fetch-assets.py`** (repository root); the machine-readable registry
+  it maintains is **`assets/manifest.json`** (per-file source URL,
+  licence, size and SHA-256).
 
 ## Studied (design knowledge only — no code or assets taken)
 

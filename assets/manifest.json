@@ -1,0 +1,3286 @@
+{
+  "generated_by": "fetch-assets.py - do not edit by hand; re-run the script",
+  "upstream": {
+    "project": "MakeHuman (bundled assets, CC0 1.0)",
+    "git_commit": "a8bc2d54ff0ac92e78ff71431b1023eda42bf482",
+    "release_package": "https://download.tuxfamily.org/makehuman/releases/makehuman-community-1.2.0-macos.zip"
+  },
+  "assets": [
+    {
+      "path": "makehuman/licenses/makehuman-license.md",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/LICENSE.md",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 3598,
+      "sha256": "edd99571ca62698f78c943fd4fffb159a413c315fa0d4819d3cec5cadaf8b4f1"
+    },
+    {
+      "path": "makehuman/mesh/base.obj",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/3dobjs/base.obj",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 1749303,
+      "sha256": "8e761e6624b8f54536409135d1636da63b32486a90d4897f84e121d144f6fb4c"
+    },
+    {
+      "path": "makehuman/skins/default.mhmat",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/skins/default.mhmat",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 1139,
+      "sha256": "3df4dece5e9293f36a02a2e1fdb6d0f6f33d31584abc9219937b1cbbd8d9a377"
+    },
+    {
+      "path": "makehuman/targets/asym/asym-brown-1-l.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/asym/asym-brown-1-l.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 5589,
+      "sha256": "1d30894d6db8b0ecb0fde3466e461e1e8d44c0ba129e26b4e0d58f65409aa2be"
+    },
+    {
+      "path": "makehuman/targets/asym/asym-brown-1-r.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/asym/asym-brown-1-r.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 8294,
+      "sha256": "15f1632502243b9171848ca06cd13d1f8fb31529f68124de31edaa6a9fb97a15"
+    },
+    {
+      "path": "makehuman/targets/asym/asym-brown-2-l.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/asym/asym-brown-2-l.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 2338,
+      "sha256": "83e46b322d754539f3bee047f7e29cf5eb4248c370d6a5b2abfef49c85a6d52b"
+    },
+    {
+      "path": "makehuman/targets/asym/asym-brown-2-r.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/asym/asym-brown-2-r.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 2468,
+      "sha256": "412279f7afe36be4ce37568d8be43e32c212c74bcc121298c9ee0e9be3f3be65"
+    },
+    {
+      "path": "makehuman/targets/asym/asym-cheek-1-l.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/asym/asym-cheek-1-l.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 3988,
+      "sha256": "9b66764a954119158a8b25a840ab01269f4602394fee40eb33e80bb77da32a57"
+    },
+    {
+      "path": "makehuman/targets/asym/asym-cheek-1-r.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/asym/asym-cheek-1-r.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 6984,
+      "sha256": "e6762fd926dc11f70b480a59970e1e8ab8978fd95197fad20d41cc2405f1b7ba"
+    },
+    {
+      "path": "makehuman/targets/asym/asym-cheek-2-l.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/asym/asym-cheek-2-l.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 6117,
+      "sha256": "242d5ee4088629ecff1bc28c427985a017d4c1f0a61ff2973eb07797be6b7f70"
+    },
+    {
+      "path": "makehuman/targets/asym/asym-cheek-2-r.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/asym/asym-cheek-2-r.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 7209,
+      "sha256": "9f93d0e9d610f304b757293b7e55354907ab64c972369abc3788c8123181ef02"
+    },
+    {
+      "path": "makehuman/targets/asym/asym-ear-1-l.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/asym/asym-ear-1-l.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 10796,
+      "sha256": "981434e644c4f81678184b7a9cba8a39ffbc633114ea1693adf651c8778e68e6"
+    },
+    {
+      "path": "makehuman/targets/asym/asym-ear-1-r.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/asym/asym-ear-1-r.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 11706,
+      "sha256": "ff0100c4228b474d924f5776e79a6a97c3fa644d7cbf23a54f55b0b0f217bd13"
+    },
+    {
+      "path": "makehuman/targets/asym/asym-ear-2-l.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/asym/asym-ear-2-l.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 10614,
+      "sha256": "8c2a8ddb62b8d482796394ca83574017202b801f0be03e92cd423391082bf06f"
+    },
+    {
+      "path": "makehuman/targets/asym/asym-ear-2-r.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/asym/asym-ear-2-r.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 8511,
+      "sha256": "c867b1e18fde3b6395d9b75ee21df2ac9510a385c0e1914cb8577c6ea11c7872"
+    },
+    {
+      "path": "makehuman/targets/asym/asym-ear-3-l.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/asym/asym-ear-3-l.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 2436,
+      "sha256": "b34b64f31eef5500f7ddf04c684ef684db286988b3c72451db8c707b6f9b5062"
+    },
+    {
+      "path": "makehuman/targets/asym/asym-ear-3-r.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/asym/asym-ear-3-r.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 2178,
+      "sha256": "bb8d6066faa58056790bad032414ed07c3c97f50eec0ca8da3e7419da7840a28"
+    },
+    {
+      "path": "makehuman/targets/asym/asym-ear-4-l.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/asym/asym-ear-4-l.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 5458,
+      "sha256": "bdccb48bc6a80e2cdd9a09e9500d3eebc9023a81a56902807f8c6a8d348e6412"
+    },
+    {
+      "path": "makehuman/targets/asym/asym-ear-4-r.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/asym/asym-ear-4-r.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 6918,
+      "sha256": "d560ac5b3858327a3d3f75856765fc26d8ff8c8e2aa4bcb2b9a4618609970842"
+    },
+    {
+      "path": "makehuman/targets/asym/asym-eye-1-l.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/asym/asym-eye-1-l.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 29029,
+      "sha256": "524aed9eda6acfc0047a13c3b891394843e0f7cb6b2efd53438b58a0427679d1"
+    },
+    {
+      "path": "makehuman/targets/asym/asym-eye-1-r.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/asym/asym-eye-1-r.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 31025,
+      "sha256": "4850d5755dc519489a3d743b0e54df40f8b80afe095cdbeac3cd296aea491ec3"
+    },
+    {
+      "path": "makehuman/targets/asym/asym-eye-2-l.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/asym/asym-eye-2-l.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 29938,
+      "sha256": "612e9f53c58d2ad520eba52137ef8867d51a5d60bea0f87f1cd711f261412172"
+    },
+    {
+      "path": "makehuman/targets/asym/asym-eye-2-r.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/asym/asym-eye-2-r.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 28790,
+      "sha256": "ef557eeb0c635d0fca8154501c30ee91ccf2fd21128b4185c02ff2a944f1465b"
+    },
+    {
+      "path": "makehuman/targets/asym/asym-eye-3-l.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/asym/asym-eye-3-l.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 8226,
+      "sha256": "f12127391c15e8e8ded8050e7fd6194e806c817fb5fb0896e55defdc7d3a1512"
+    },
+    {
+      "path": "makehuman/targets/asym/asym-eye-3-r.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/asym/asym-eye-3-r.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 10198,
+      "sha256": "d632fbfc57c77215099a3a63bc4d713ad280eca21ffa6ba7114b3482664147bb"
+    },
+    {
+      "path": "makehuman/targets/asym/asym-eye-4-l.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/asym/asym-eye-4-l.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 8752,
+      "sha256": "b82a0bfb5c05a88aa2524a001434174f38304b86a65b13af5d89d389ff74756e"
+    },
+    {
+      "path": "makehuman/targets/asym/asym-eye-4-r.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/asym/asym-eye-4-r.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 10823,
+      "sha256": "e51fda792263b6d5c50723d55aeac5e8e3824c34373e2a78a8b8aad3e8bc4781"
+    },
+    {
+      "path": "makehuman/targets/asym/asym-eye-5-l.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/asym/asym-eye-5-l.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 10399,
+      "sha256": "27a423c415fe23c8abf7374c003a90eb639c1f26d7cb228167687bf8121ecc5e"
+    },
+    {
+      "path": "makehuman/targets/asym/asym-eye-5-r.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/asym/asym-eye-5-r.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 10463,
+      "sha256": "163167ff5e5a1e1430ed03ef0ad9e9f54dbee74a744461beb536b824e10fecd2"
+    },
+    {
+      "path": "makehuman/targets/asym/asym-eye-6-l.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/asym/asym-eye-6-l.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 4795,
+      "sha256": "0c629fa66adfea5c34fba4caa69cedb276ea9c8640c8fb05602f88874fb92dfd"
+    },
+    {
+      "path": "makehuman/targets/asym/asym-eye-6-r.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/asym/asym-eye-6-r.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 4093,
+      "sha256": "682c3af7c1b60f6fcdc25f4ffa002a917b31f08eac13a1ee100b22133373e411"
+    },
+    {
+      "path": "makehuman/targets/asym/asym-eye-7-l.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/asym/asym-eye-7-l.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 7259,
+      "sha256": "55a7ddc71883d358a77e1cb8adaabc644aa205e9939193fa9c430916b8c09dd5"
+    },
+    {
+      "path": "makehuman/targets/asym/asym-eye-7-r.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/asym/asym-eye-7-r.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 6740,
+      "sha256": "53232be5b34677f45c7fd56ab7f0eccca386ba85b6fef2d0db4343b294e6e946"
+    },
+    {
+      "path": "makehuman/targets/asym/asym-eye-8-l.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/asym/asym-eye-8-l.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 5473,
+      "sha256": "61d96711441581facc1c075fd08368d1cb561bd618efea1f1cf54f90d52dd455"
+    },
+    {
+      "path": "makehuman/targets/asym/asym-eye-8-r.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/asym/asym-eye-8-r.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 6100,
+      "sha256": "33c0ad14e09c24c6b7630f56ae1271fe0a27a15f6db8784809a259b992044368"
+    },
+    {
+      "path": "makehuman/targets/asym/asym-jaw-1-l.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/asym/asym-jaw-1-l.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 5068,
+      "sha256": "425c211e0ac80d96e3de9682a60b8f65167fa0e8ed00a499f01acd7496c323f0"
+    },
+    {
+      "path": "makehuman/targets/asym/asym-jaw-1-r.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/asym/asym-jaw-1-r.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 4804,
+      "sha256": "f0cb9b5e9e33da9cc9106f31b9e54bef12c6895bedbfc7de965d37c2cd3a9acb"
+    },
+    {
+      "path": "makehuman/targets/asym/asym-jaw-2-l.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/asym/asym-jaw-2-l.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 3466,
+      "sha256": "6c75f845775888ed9ce05d12eaaaaaa73d012604ec395e2496d9c3dc34219885"
+    },
+    {
+      "path": "makehuman/targets/asym/asym-jaw-2-r.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/asym/asym-jaw-2-r.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 3477,
+      "sha256": "fa9f270714d3176781175160a673d96d7bdcf9419003cf81bbf8789596a5c20c"
+    },
+    {
+      "path": "makehuman/targets/asym/asym-jaw-3-l.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/asym/asym-jaw-3-l.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 6360,
+      "sha256": "ce6e64cb94419d392417f5d37f080094da4b0a581d6cc6ed080a8c0afa89d1e8"
+    },
+    {
+      "path": "makehuman/targets/asym/asym-jaw-3-r.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/asym/asym-jaw-3-r.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 6745,
+      "sha256": "1388854b1c425af062f755d2951bdbb6866d2b9fa0b9ae79d04594c5762a89d8"
+    },
+    {
+      "path": "makehuman/targets/asym/asym-mouth-1-l.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/asym/asym-mouth-1-l.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 16850,
+      "sha256": "c1d9e96131abb8bdaa98e6ec7583b9903926656a8d544206cb95ed67324d6dbc"
+    },
+    {
+      "path": "makehuman/targets/asym/asym-mouth-1-r.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/asym/asym-mouth-1-r.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 17178,
+      "sha256": "7910002a8025e75a34996c8e604a29bf134177cfe3fdc5f587819e89397ea736"
+    },
+    {
+      "path": "makehuman/targets/asym/asym-mouth-2-l.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/asym/asym-mouth-2-l.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 9511,
+      "sha256": "b7705490f83aa9b867fd0435fecab37bd139719c12ffdc8e5bc45bdda88d19a9"
+    },
+    {
+      "path": "makehuman/targets/asym/asym-mouth-2-r.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/asym/asym-mouth-2-r.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 10109,
+      "sha256": "348fb39bf7e8247eda0e3f0a288135f11e1be69155441eff89e0449cba1b7250"
+    },
+    {
+      "path": "makehuman/targets/asym/asym-nose-1-l.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/asym/asym-nose-1-l.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 4863,
+      "sha256": "d55ddab568b13e1653d08e421e18dce5a8338716e8b46d12a326f5a5c53400cc"
+    },
+    {
+      "path": "makehuman/targets/asym/asym-nose-1-r.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/asym/asym-nose-1-r.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 5169,
+      "sha256": "17d9d2d5b9adb1d420394f3c453a5160925a18e78366fd35151a4be43f603f06"
+    },
+    {
+      "path": "makehuman/targets/asym/asym-nose-2-l.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/asym/asym-nose-2-l.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 5159,
+      "sha256": "bf6d9eaa29ca6c1710f4b428f494c7e9dae53246ac8f1326314b33a5cdf8c470"
+    },
+    {
+      "path": "makehuman/targets/asym/asym-nose-2-r.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/asym/asym-nose-2-r.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 5205,
+      "sha256": "81bed7711b11229db54364304dd1fbcc1c1b5e47c0ffce0452688b4c24f17abb"
+    },
+    {
+      "path": "makehuman/targets/asym/asym-nose-3-l.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/asym/asym-nose-3-l.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 2762,
+      "sha256": "4993a573687c9c7377b4f91a5d30b4cb575ac60ec8801c401c8824449ab7bf8b"
+    },
+    {
+      "path": "makehuman/targets/asym/asym-nose-3-r.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/asym/asym-nose-3-r.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 2911,
+      "sha256": "8837034d32a6148c4ca0d82c9f10451bc993ff8124b193ddfcbc7119ef12a765"
+    },
+    {
+      "path": "makehuman/targets/asym/asym-nose-4-l.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/asym/asym-nose-4-l.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 1940,
+      "sha256": "641795a4180ac061a74c24bf6eff858c5e0918c7da1964dddef800a8b7d9e76a"
+    },
+    {
+      "path": "makehuman/targets/asym/asym-nose-4-r.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/asym/asym-nose-4-r.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 2024,
+      "sha256": "7eee5b5d8d3b9f23b707a55fc4c3eb707f3e6f63fe27a4f5be5992bcd596a5b7"
+    },
+    {
+      "path": "makehuman/targets/asym/asym-temple-1-l.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/asym/asym-temple-1-l.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 15050,
+      "sha256": "3680d5fa9ded4d8e98c346f4b220a95954afc5bb853b63f58054d8ad18753a1b"
+    },
+    {
+      "path": "makehuman/targets/asym/asym-temple-1-r.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/asym/asym-temple-1-r.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 16072,
+      "sha256": "0babd60aad9111496595f83159eb4b0664bb60afa8d25a239330c4bed2fa76ad"
+    },
+    {
+      "path": "makehuman/targets/asym/asym-temple-2-l.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/asym/asym-temple-2-l.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 19604,
+      "sha256": "eb91f5cc4f95a7ac013e7e52fb6104172cc0b15d24f4e5add8a5205623528177"
+    },
+    {
+      "path": "makehuman/targets/asym/asym-temple-2-r.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/asym/asym-temple-2-r.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 19643,
+      "sha256": "70227bfef51138c08a2b048d1541b029c74a708fecf45a2bf71107a299016535"
+    },
+    {
+      "path": "makehuman/targets/asym/asym-top-1-l.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/asym/asym-top-1-l.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 7998,
+      "sha256": "1eef621855bf0952a99968ba123382150de06717a41653471f03f3ae2888d265"
+    },
+    {
+      "path": "makehuman/targets/asym/asym-top-1-r.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/asym/asym-top-1-r.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 8664,
+      "sha256": "defe4b55d13c7802a5820884d2da3f9f0dfd7c18209fcdc7194f8c8648fb0faf"
+    },
+    {
+      "path": "makehuman/targets/asym/asym-top-2-l.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/asym/asym-top-2-l.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 15887,
+      "sha256": "2caf18aae9279ca6650616ef8ea2f73f7739c315beeb6c04ec08e7970797fe39"
+    },
+    {
+      "path": "makehuman/targets/asym/asym-top-2-r.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/asym/asym-top-2-r.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 15868,
+      "sha256": "d562e34108a41bb871de327642baa7237c639cf50e479c48aebdf330e842d6f0"
+    },
+    {
+      "path": "makehuman/targets/asym/asymm-breast-1-l.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/asym/asymm-breast-1-l.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 11229,
+      "sha256": "2f81f4075b7034ee98dad5ebd2a7baaeef55558026bdc12652bddea8651592fd"
+    },
+    {
+      "path": "makehuman/targets/asym/asymm-breast-1-r.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/asym/asymm-breast-1-r.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 11081,
+      "sha256": "34d013a753b5ebe017b2f28d105349e8d1963945e7e83e9ca263b49ea605dfb6"
+    },
+    {
+      "path": "makehuman/targets/asym/asymm-trunk-1-l.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/asym/asymm-trunk-1-l.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 77142,
+      "sha256": "007e71ee1d27880e704c46de9c66b0a903b70e603cc933ae5b3fbf2317bb89ce"
+    },
+    {
+      "path": "makehuman/targets/asym/asymm-trunk-1-r.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/asym/asymm-trunk-1-r.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 77359,
+      "sha256": "8fabb89c2a1a1e0bacd6a4854c2c91cabc0db072eab374524ae148eee0a9b9e9"
+    },
+    {
+      "path": "makehuman/targets/cheek/l-cheek-bones-decr.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/cheek/l-cheek-bones-decr.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 2290,
+      "sha256": "0da776725aabc2cbc602d805e50d0dfbc98b0519a0d65f21b7e6f133562e56f9"
+    },
+    {
+      "path": "makehuman/targets/cheek/l-cheek-bones-incr.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/cheek/l-cheek-bones-incr.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 1519,
+      "sha256": "244ffa39d2d2db94ff15130719346b4cae2236bf2a309c5682eac352da06be50"
+    },
+    {
+      "path": "makehuman/targets/cheek/l-cheek-inner-decr.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/cheek/l-cheek-inner-decr.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 1480,
+      "sha256": "db665941e27c700ca6ccb514efcdf108d4100efcae6e68b0abf3f95333924dd1"
+    },
+    {
+      "path": "makehuman/targets/cheek/l-cheek-inner-incr.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/cheek/l-cheek-inner-incr.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 2373,
+      "sha256": "ab5aa2087e0e384f8ca7cc5abe9c03755ed1db1679a59651f8c65aa2788e622f"
+    },
+    {
+      "path": "makehuman/targets/cheek/l-cheek-trans-down.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/cheek/l-cheek-trans-down.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 3599,
+      "sha256": "66210ebfcb05056429dcce2c34ee366be25e316ea5c26bf4813b87e6d3b9f974"
+    },
+    {
+      "path": "makehuman/targets/cheek/l-cheek-trans-up.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/cheek/l-cheek-trans-up.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 2277,
+      "sha256": "a538a79637616b18f0ba6b0ec749d7b8548791fcb0f9352b37fa82ef4840df39"
+    },
+    {
+      "path": "makehuman/targets/cheek/l-cheek-volume-decr.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/cheek/l-cheek-volume-decr.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 3619,
+      "sha256": "527d19395f33c02caf3b32254e78702156cdf63c17e4c0e3dd79cca004fa27be"
+    },
+    {
+      "path": "makehuman/targets/cheek/l-cheek-volume-incr.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/cheek/l-cheek-volume-incr.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 4754,
+      "sha256": "edb0bf9389aa7fd00f9d735603729b687b3899e9a6df0934ca14aa4d44574e27"
+    },
+    {
+      "path": "makehuman/targets/cheek/r-cheek-bones-decr.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/cheek/r-cheek-bones-decr.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 2123,
+      "sha256": "a336b46fe613d85763fb01ca79758039b15daef1930600e36dc420e799b683d4"
+    },
+    {
+      "path": "makehuman/targets/cheek/r-cheek-bones-incr.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/cheek/r-cheek-bones-incr.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 1514,
+      "sha256": "a393f67acce21568ab832091daadab267685d464492647cb0c4e8cb5af58c4c9"
+    },
+    {
+      "path": "makehuman/targets/cheek/r-cheek-inner-decr.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/cheek/r-cheek-inner-decr.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 1275,
+      "sha256": "931435368577ebb410f2179e7e1ed121f741e6ad18fd7eb92ec96c679db1608f"
+    },
+    {
+      "path": "makehuman/targets/cheek/r-cheek-inner-incr.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/cheek/r-cheek-inner-incr.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 2974,
+      "sha256": "83fd5033cca2fcedc470050d87ac75c037ffc2403bb7ea85ae31eb81de62f0c5"
+    },
+    {
+      "path": "makehuman/targets/cheek/r-cheek-trans-down.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/cheek/r-cheek-trans-down.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 3382,
+      "sha256": "27921a4e0920e419f6848a4f08b29a29adc76ce3bae76a44fa5dc5fd1302cddc"
+    },
+    {
+      "path": "makehuman/targets/cheek/r-cheek-trans-up.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/cheek/r-cheek-trans-up.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 2122,
+      "sha256": "c776254ff7fc00dc8cae1fb957605291042cbe1b30c519c2079a75a1ca409231"
+    },
+    {
+      "path": "makehuman/targets/cheek/r-cheek-volume-decr.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/cheek/r-cheek-volume-decr.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 3274,
+      "sha256": "3a356f2f6434ccefa633981dff1b7866ce1feb8427918f35f81b6adffa4599b5"
+    },
+    {
+      "path": "makehuman/targets/cheek/r-cheek-volume-incr.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/cheek/r-cheek-volume-incr.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 4690,
+      "sha256": "dfdde51eb34b3e2c70a4c0c9fe876339dd80ee6ec0fbb3f798e630af556f9695"
+    },
+    {
+      "path": "makehuman/targets/chin/chin-bones-decr.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/chin/chin-bones-decr.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 150753,
+      "sha256": "be9213bbee24621b8d18d88d3a9d5de036714378b08d1e6a9b27703b578c5ee7"
+    },
+    {
+      "path": "makehuman/targets/chin/chin-bones-incr.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/chin/chin-bones-incr.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 14448,
+      "sha256": "d93fa3c6a3e57a11f5c3701d12abaaec6b75a97e7ad894fa9ae9a3aa387d5aa3"
+    },
+    {
+      "path": "makehuman/targets/chin/chin-cleft-decr.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/chin/chin-cleft-decr.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 1001,
+      "sha256": "1ef80a998633e3905b098c546198ffdc14dd4d8171b93bd337b2e058dcffce1a"
+    },
+    {
+      "path": "makehuman/targets/chin/chin-cleft-incr.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/chin/chin-cleft-incr.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 1447,
+      "sha256": "8b8dd72684bd934bc1f212e4e378f5401109b923c9cc4457c1099b878f0f0d81"
+    },
+    {
+      "path": "makehuman/targets/chin/chin-height-decr.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/chin/chin-height-decr.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 4754,
+      "sha256": "a6504ca5702a1cc2c8586a8dbe4f48af17009b3b3ac3f65ad8c35f615e8a8fd1"
+    },
+    {
+      "path": "makehuman/targets/chin/chin-height-incr.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/chin/chin-height-incr.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 9196,
+      "sha256": "abe7f1264b01d2b90ebeb68fd7dd5c00bd82f29d33e3d32f0f00394408ca9981"
+    },
+    {
+      "path": "makehuman/targets/chin/chin-jaw-drop-decr.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/chin/chin-jaw-drop-decr.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 1676,
+      "sha256": "017e071b29e78bfe17004b65902847cc47c33ad23d33fbf8b6f9343c1602fa81"
+    },
+    {
+      "path": "makehuman/targets/chin/chin-jaw-drop-incr.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/chin/chin-jaw-drop-incr.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 1461,
+      "sha256": "0dfe70553d9b48238fbde6e85f345aa4838f19d3c53e8489351ede52e8b03937"
+    },
+    {
+      "path": "makehuman/targets/chin/chin-prognathism-decr.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/chin/chin-prognathism-decr.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 7788,
+      "sha256": "4dd20d7912e9baf38d5b92e4e3a9f03a7bc0b59578db9d9a80288729ded88885"
+    },
+    {
+      "path": "makehuman/targets/chin/chin-prognathism-incr.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/chin/chin-prognathism-incr.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 5360,
+      "sha256": "81d086ad10c3e210d9a6ddb69ca0aaf2b3f91c2bcd5c7b49173f1303d017bf66"
+    },
+    {
+      "path": "makehuman/targets/chin/chin-prominent-decr.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/chin/chin-prominent-decr.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 3644,
+      "sha256": "c1e97868a7cfaf6403a88dd7e605a09914422b47f1cef7979a13f0623be3e437"
+    },
+    {
+      "path": "makehuman/targets/chin/chin-prominent-incr.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/chin/chin-prominent-incr.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 2495,
+      "sha256": "5b6a2d6e1907b9731d09495654feb6011ffd386f1f09119e6373726d69e2c1c3"
+    },
+    {
+      "path": "makehuman/targets/chin/chin-triangle.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/chin/chin-triangle.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 7024,
+      "sha256": "bd4f02068b8ea3a35cbbdd38554246d686e3f0fbb3ba395f5432dbac76ed3df5"
+    },
+    {
+      "path": "makehuman/targets/chin/chin-width-decr.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/chin/chin-width-decr.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 3253,
+      "sha256": "c80fdc1e2f24b47b7beed7e15c5bbcb413ac00c77219e61984549e725107d9f6"
+    },
+    {
+      "path": "makehuman/targets/chin/chin-width-incr.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/chin/chin-width-incr.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 4437,
+      "sha256": "9e34a2e8e5b2a48130e569fca1a5f1edb5d4a9fd61f12cbd0336cc53723f6420"
+    },
+    {
+      "path": "makehuman/targets/ears/l-ear-flap-decr.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/ears/l-ear-flap-decr.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 5494,
+      "sha256": "f45356aa2b841811641d12c45f7d89bc1e778cb2f0abd04010100e1826e862e5"
+    },
+    {
+      "path": "makehuman/targets/ears/l-ear-flap-incr.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/ears/l-ear-flap-incr.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 5850,
+      "sha256": "65f3cde97c13b7cdc88114c701a1cfe4a0e7f9b44c36134fd9cddad9fa266513"
+    },
+    {
+      "path": "makehuman/targets/ears/l-ear-lobe-decr.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/ears/l-ear-lobe-decr.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 1254,
+      "sha256": "2d4d34aae12fc052b62f2e5aa1d49b0dde62f83d01389419216a89612bce3b9e"
+    },
+    {
+      "path": "makehuman/targets/ears/l-ear-lobe-incr.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/ears/l-ear-lobe-incr.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 1064,
+      "sha256": "e4bd014dbcf89fc32c095e7827ad72415e78a985e7a26757a95d78c0e8336298"
+    },
+    {
+      "path": "makehuman/targets/ears/l-ear-rot-backward.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/ears/l-ear-rot-backward.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 8440,
+      "sha256": "6009f9c29551bef24bccba597650759e14bbfcad9f3de413d7525f452a8088b7"
+    },
+    {
+      "path": "makehuman/targets/ears/l-ear-rot-forward.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/ears/l-ear-rot-forward.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 8689,
+      "sha256": "2ba108f5d4a11296b18a12adf28c0a461f7d484a34fb699fb7d2aa38c6dc4bbb"
+    },
+    {
+      "path": "makehuman/targets/ears/l-ear-scale-decr.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/ears/l-ear-scale-decr.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 11395,
+      "sha256": "dbe6da6a32a278887bd851c1ce8a3cc8be36e2c833d033afc043a865f171583c"
+    },
+    {
+      "path": "makehuman/targets/ears/l-ear-scale-depth-decr.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/ears/l-ear-scale-depth-decr.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 6750,
+      "sha256": "838561daa96d138c8dd39cfa2b653ca4fa4c0b254ddf0859a34dd68b7c0ee11c"
+    },
+    {
+      "path": "makehuman/targets/ears/l-ear-scale-depth-incr.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/ears/l-ear-scale-depth-incr.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 6732,
+      "sha256": "c452990c28b6ebba8e255264242da414050de9b18f57ba533ae594392391b8e7"
+    },
+    {
+      "path": "makehuman/targets/ears/l-ear-scale-incr.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/ears/l-ear-scale-incr.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 11526,
+      "sha256": "8112e638fb6ecc46569c527494f5b20acd0c5544d891dbf09c7876402eac384c"
+    },
+    {
+      "path": "makehuman/targets/ears/l-ear-scale-vert-decr.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/ears/l-ear-scale-vert-decr.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 6771,
+      "sha256": "674e7c3c877bbdb4b88af3b51ada33907485383ee1fa2ce0adbc402cf0647580"
+    },
+    {
+      "path": "makehuman/targets/ears/l-ear-scale-vert-incr.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/ears/l-ear-scale-vert-incr.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 6761,
+      "sha256": "8938d2885af1de71e4ba43911c8410e08c4c4488b40ec1950f1c0b2fca213fa0"
+    },
+    {
+      "path": "makehuman/targets/ears/l-ear-shape-pointed.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/ears/l-ear-shape-pointed.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 2860,
+      "sha256": "fb69b849f07de8297473f070f1fbddbc0c821f96770634ecb2af54691ac54414"
+    },
+    {
+      "path": "makehuman/targets/ears/l-ear-shape-round.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/ears/l-ear-shape-round.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 7729,
+      "sha256": "813cb1832d81a454a406a072ffec1ed5db721b373d74cd05ea70d469ff1eef20"
+    },
+    {
+      "path": "makehuman/targets/ears/l-ear-shape-square.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/ears/l-ear-shape-square.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 4104,
+      "sha256": "9d45081356a88792dd09a08f6df9f008d0e5c67add8d029f86ff883ccc1cceb7"
+    },
+    {
+      "path": "makehuman/targets/ears/l-ear-shape-triangle.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/ears/l-ear-shape-triangle.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 5615,
+      "sha256": "2a7b8547c4e2e141e8338e8e386fdd1970bfbde03b02e9bc0a8687e4e7434ca2"
+    },
+    {
+      "path": "makehuman/targets/ears/l-ear-trans-backward.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/ears/l-ear-trans-backward.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 7839,
+      "sha256": "02e302490707dce8ff8248f8cd5e7600978ae0f0c1a1decb3e55ff970b79da85"
+    },
+    {
+      "path": "makehuman/targets/ears/l-ear-trans-down.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/ears/l-ear-trans-down.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 7611,
+      "sha256": "dd790628ee1b25abd39bec929f083f7a86d87792a43b5b7a11860243abd712e3"
+    },
+    {
+      "path": "makehuman/targets/ears/l-ear-trans-forward.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/ears/l-ear-trans-forward.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 8167,
+      "sha256": "e3bab170b063a39bf69e5a94d5bd54aeced0cf9a9222e223ae067161e3667a3b"
+    },
+    {
+      "path": "makehuman/targets/ears/l-ear-trans-up.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/ears/l-ear-trans-up.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 7126,
+      "sha256": "08acb404abca9c4ed4104baac9a55accd378a4a7268df07ab62f7b4f8f5865da"
+    },
+    {
+      "path": "makehuman/targets/ears/l-ear-wing-decr.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/ears/l-ear-wing-decr.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 7567,
+      "sha256": "1075c326f7e841e7f1681300f6b1e864d90f40ee94fb2ff7dc612a8b8f1d27c7"
+    },
+    {
+      "path": "makehuman/targets/ears/l-ear-wing-incr.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/ears/l-ear-wing-incr.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 6488,
+      "sha256": "0db8c028668131078eaa2d8e38b3062389626ffda0be4273f8e7c5ae68ef7b70"
+    },
+    {
+      "path": "makehuman/targets/ears/r-ear-flap-decr.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/ears/r-ear-flap-decr.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 5021,
+      "sha256": "38552ada19aa4d0b3b23075db35ffdf621f4eb82a2f5929a0b6e48bfa0d0d60f"
+    },
+    {
+      "path": "makehuman/targets/ears/r-ear-flap-incr.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/ears/r-ear-flap-incr.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 5735,
+      "sha256": "0fc3a78e95c0a8125923fe68873f2ecf3a9a3a80fb14bad11dc0e78bd05944df"
+    },
+    {
+      "path": "makehuman/targets/ears/r-ear-lobe-decr.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/ears/r-ear-lobe-decr.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 1215,
+      "sha256": "42191c7331a17a2b5cb1d614bf43893f70fcb9a20ae5e09c0c656f4f8bd2f56d"
+    },
+    {
+      "path": "makehuman/targets/ears/r-ear-lobe-incr.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/ears/r-ear-lobe-incr.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 1038,
+      "sha256": "884b026675b3a4f387348f3c74ff7d5cc4d325a697be3bd25cf2bb2d8c2ed58f"
+    },
+    {
+      "path": "makehuman/targets/ears/r-ear-rot-backward.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/ears/r-ear-rot-backward.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 8026,
+      "sha256": "fc43aa242102a08c0079635ec3c090225a43763775d9ec87eddaf272ab80b502"
+    },
+    {
+      "path": "makehuman/targets/ears/r-ear-rot-forward.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/ears/r-ear-rot-forward.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 8255,
+      "sha256": "6fb7314b74ddd652255942c0f848e317d1503bfaddae980605ff0d0cf7e28bf6"
+    },
+    {
+      "path": "makehuman/targets/ears/r-ear-scale-decr.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/ears/r-ear-scale-decr.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 11095,
+      "sha256": "aae4f2455ace56046d1e58fff9a83fea220cd722e24727af352fbaf376a2bb35"
+    },
+    {
+      "path": "makehuman/targets/ears/r-ear-scale-depth-decr.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/ears/r-ear-scale-depth-decr.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 6356,
+      "sha256": "8cfb642f7800351e52f175a170df2dbe263f9490630f475c012e6abb4aa718a6"
+    },
+    {
+      "path": "makehuman/targets/ears/r-ear-scale-depth-incr.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/ears/r-ear-scale-depth-incr.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 6339,
+      "sha256": "f795f5f5693dccbe1ab07f06863cda5c7b7d629bab4c0f95c187e0fd64156ba2"
+    },
+    {
+      "path": "makehuman/targets/ears/r-ear-scale-incr.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/ears/r-ear-scale-incr.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 10827,
+      "sha256": "4fa34a2a4d7254fdb5ac514b85b755b8ed0d73ed21450778b2dcb64275a3619d"
+    },
+    {
+      "path": "makehuman/targets/ears/r-ear-scale-vert-decr.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/ears/r-ear-scale-vert-decr.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 6373,
+      "sha256": "21f9d96508eb0048b16bbec070cc7c2532d3b1109d4341de3358f6a9eac30c72"
+    },
+    {
+      "path": "makehuman/targets/ears/r-ear-scale-vert-incr.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/ears/r-ear-scale-vert-incr.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 6363,
+      "sha256": "3b7ca63a6a16ffc2f044476ceaf352e8d5b1bbd09e6181292a06335293a486c5"
+    },
+    {
+      "path": "makehuman/targets/ears/r-ear-shape-pointed.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/ears/r-ear-shape-pointed.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 2733,
+      "sha256": "32598e38492c6b1d34d0e700a61d9710b73d7be4070b4c5597125f53d0fab5e3"
+    },
+    {
+      "path": "makehuman/targets/ears/r-ear-shape-round.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/ears/r-ear-shape-round.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 7348,
+      "sha256": "eda8ed17cb3c732d3482081ac91723e6bf80d0e1deb654346aa1a13b09ba839c"
+    },
+    {
+      "path": "makehuman/targets/ears/r-ear-shape-square.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/ears/r-ear-shape-square.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 3906,
+      "sha256": "bcad063a48f041f5a82bc73638ece0a73bd7e0c3f2b0ffb90cbeec892ab3d776"
+    },
+    {
+      "path": "makehuman/targets/ears/r-ear-shape-triangle.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/ears/r-ear-shape-triangle.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 5345,
+      "sha256": "250ed8117fe652e12d7cdfcf10f677dc9bbde02f1477a0b763e8ae5ce4055e19"
+    },
+    {
+      "path": "makehuman/targets/ears/r-ear-trans-backward.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/ears/r-ear-trans-backward.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 7347,
+      "sha256": "ae0d12984160beea75cde7e507b3e33223fcf3f53236e2fbcde327798b0a6d9f"
+    },
+    {
+      "path": "makehuman/targets/ears/r-ear-trans-down.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/ears/r-ear-trans-down.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 7134,
+      "sha256": "2b646a8b7d6738b0f84088562f985c9b8a760d707074c834018ee4582e1b50bc"
+    },
+    {
+      "path": "makehuman/targets/ears/r-ear-trans-forward.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/ears/r-ear-trans-forward.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 7664,
+      "sha256": "e8faae90649156def817b39e854ce9e96a379671992924720de446ac4cc5ec65"
+    },
+    {
+      "path": "makehuman/targets/ears/r-ear-trans-up.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/ears/r-ear-trans-up.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 6649,
+      "sha256": "9331eaeed4689d1504aa62a07435658060f3920dd24e79a55b66da416db1beab"
+    },
+    {
+      "path": "makehuman/targets/ears/r-ear-wing-decr.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/ears/r-ear-wing-decr.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 6898,
+      "sha256": "796e5cb0448084d4bf03a1584ffed3edfe82241391ba1a63b5855775454171af"
+    },
+    {
+      "path": "makehuman/targets/ears/r-ear-wing-incr.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/ears/r-ear-wing-incr.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 6481,
+      "sha256": "392f18098b531cbf62c15ea68e647b918a9d88f730ac34c2a260bbe1a282ba4d"
+    },
+    {
+      "path": "makehuman/targets/eyebrows/eyebrows-angle-down.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/eyebrows/eyebrows-angle-down.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 8604,
+      "sha256": "ec30979a4b998f4054f0d72c8e7e3b204ca12417f07e02669f4f8c8566f8e4f6"
+    },
+    {
+      "path": "makehuman/targets/eyebrows/eyebrows-angle-up.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/eyebrows/eyebrows-angle-up.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 5809,
+      "sha256": "a4b1ff8c5cd7df8d08bba55ccc5de773c120719c7f6c4791e78ade3651f1c2aa"
+    },
+    {
+      "path": "makehuman/targets/eyebrows/eyebrows-trans-backward.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/eyebrows/eyebrows-trans-backward.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 3863,
+      "sha256": "0ad186047e809629f169c72502b12d95ad64597294ba6553aaafe9b880e19f11"
+    },
+    {
+      "path": "makehuman/targets/eyebrows/eyebrows-trans-down.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/eyebrows/eyebrows-trans-down.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 6641,
+      "sha256": "38f7de378d535d51f2e50dc2568121a8769445f9a62423bd0a5e688c47ea3225"
+    },
+    {
+      "path": "makehuman/targets/eyebrows/eyebrows-trans-forward.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/eyebrows/eyebrows-trans-forward.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 6053,
+      "sha256": "b02d5416bf663e3b77d3ccb44348f735a3a046f5c7df7dd4160b88485a02e7bd"
+    },
+    {
+      "path": "makehuman/targets/eyebrows/eyebrows-trans-up.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/eyebrows/eyebrows-trans-up.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 7877,
+      "sha256": "b685788eecc7629bda0b68a414b2277afbd8636fd7605b3acbd0dabc5d46abda"
+    },
+    {
+      "path": "makehuman/targets/eyes/l-eye-bag-decr.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/eyes/l-eye-bag-decr.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 1721,
+      "sha256": "68a0cd34a6849c6614cbdd2fbb8aa6065ab3fbe7c01078277510e206fb8a6259"
+    },
+    {
+      "path": "makehuman/targets/eyes/l-eye-bag-height-decr.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/eyes/l-eye-bag-height-decr.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 2726,
+      "sha256": "bd902077c3e487c45860b99e3f9da891f4f621b8f6865007b99061cfcf3fd992"
+    },
+    {
+      "path": "makehuman/targets/eyes/l-eye-bag-height-incr.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/eyes/l-eye-bag-height-incr.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 2762,
+      "sha256": "8d22f0818abcd616b63b9976ad6f543c2887bedde62716e4d9e67828b9ec6d1e"
+    },
+    {
+      "path": "makehuman/targets/eyes/l-eye-bag-in.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/eyes/l-eye-bag-in.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 1128,
+      "sha256": "9df218d8f4ee1b6f3a14f52be267b522cab2c52669b3d18ee71bb46699534f98"
+    },
+    {
+      "path": "makehuman/targets/eyes/l-eye-bag-incr.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/eyes/l-eye-bag-incr.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 1584,
+      "sha256": "fd3fc50d640d510ffee64862bac239d81495e6f57eae1a5772375f4973ca04cb"
+    },
+    {
+      "path": "makehuman/targets/eyes/l-eye-bag-out.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/eyes/l-eye-bag-out.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 1934,
+      "sha256": "7b6d394a09c02e4557638196f7b9e50b53f854fa12e5146cd02e34bd703c3465"
+    },
+    {
+      "path": "makehuman/targets/eyes/l-eye-corner1-down.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/eyes/l-eye-corner1-down.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 4141,
+      "sha256": "7f4faca93cab0e8ed4d09b899e5450a176eb9c49604bef4944f4c11f46deaf26"
+    },
+    {
+      "path": "makehuman/targets/eyes/l-eye-corner1-up.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/eyes/l-eye-corner1-up.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 3934,
+      "sha256": "bfb3b7440addb68bbbb825b8de709db58900bf9ea7b3a93e60ab36c774f4cb55"
+    },
+    {
+      "path": "makehuman/targets/eyes/l-eye-corner2-down.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/eyes/l-eye-corner2-down.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 4100,
+      "sha256": "16944395e9723983dd2d381a0c92d8a6fc4efafbfa2b027cd3dc50f9451f9fc3"
+    },
+    {
+      "path": "makehuman/targets/eyes/l-eye-corner2-up.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/eyes/l-eye-corner2-up.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 3884,
+      "sha256": "e31bbedfb1d451459a6ebf510a055e4af94eb8f146079fe9a5e7722b0e4aa661"
+    },
+    {
+      "path": "makehuman/targets/eyes/l-eye-epicanthus-in.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/eyes/l-eye-epicanthus-in.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 1919,
+      "sha256": "2f4be6e52cae5e48453d5b3d596972f305fbda07fccd652ba7c1459376231abf"
+    },
+    {
+      "path": "makehuman/targets/eyes/l-eye-epicanthus-out.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/eyes/l-eye-epicanthus-out.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 2125,
+      "sha256": "5abba734c59087c7cea91e3a25d12a73b668b77523ac5353f4feeac6f820e650"
+    },
+    {
+      "path": "makehuman/targets/eyes/l-eye-eyefold-angle-down.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/eyes/l-eye-eyefold-angle-down.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 1332,
+      "sha256": "991e20320924d8d5f9f810734a373b04545cef2859d190e759861a9dccfb6c8f"
+    },
+    {
+      "path": "makehuman/targets/eyes/l-eye-eyefold-angle-up.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/eyes/l-eye-eyefold-angle-up.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 1355,
+      "sha256": "051dd9590fdab0531b739acbe2e89bca372367df956cd019ee1ffb7b22eb159e"
+    },
+    {
+      "path": "makehuman/targets/eyes/l-eye-eyefold-concave.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/eyes/l-eye-eyefold-concave.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 822,
+      "sha256": "98279454a6951d47a9faf7fe1118de5028d018023b337e537473fe7b48c1f5a6"
+    },
+    {
+      "path": "makehuman/targets/eyes/l-eye-eyefold-convex.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/eyes/l-eye-eyefold-convex.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 1108,
+      "sha256": "2acf824b3b00c728b44eeb94df93538732e159e529e81ef61135c9f19d677bd6"
+    },
+    {
+      "path": "makehuman/targets/eyes/l-eye-eyefold-down.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/eyes/l-eye-eyefold-down.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 1733,
+      "sha256": "4cbc747fc0be444ccf1546387203370fb9d6a7fffb77ffd84a0ccb75449d7c46"
+    },
+    {
+      "path": "makehuman/targets/eyes/l-eye-eyefold-up.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/eyes/l-eye-eyefold-up.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 1060,
+      "sha256": "489f12ab9ea1b528c0707dc656c863002a21bff2017880ed78407819ce6a12f3"
+    },
+    {
+      "path": "makehuman/targets/eyes/l-eye-height1-decr.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/eyes/l-eye-height1-decr.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 3153,
+      "sha256": "d1d9f77ff6efc9ccdfcc88beafc8a3be8170b3ea386b7a44b414df1f41e84daf"
+    },
+    {
+      "path": "makehuman/targets/eyes/l-eye-height1-incr.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/eyes/l-eye-height1-incr.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 4053,
+      "sha256": "75ce5285db2e3721ae5434c8a9d27669eb632da7e588000a112d34264216de20"
+    },
+    {
+      "path": "makehuman/targets/eyes/l-eye-height2-decr.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/eyes/l-eye-height2-decr.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 8855,
+      "sha256": "11f97a658461ab341b75165acc280dd5541a0ebf57d84dab24819a3af8ee5d25"
+    },
+    {
+      "path": "makehuman/targets/eyes/l-eye-height2-incr.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/eyes/l-eye-height2-incr.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 6758,
+      "sha256": "8521b63c1bf07af06194e96e14eb522dce43615ef1139b8117f104f5132fbc69"
+    },
+    {
+      "path": "makehuman/targets/eyes/l-eye-height3-decr.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/eyes/l-eye-height3-decr.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 5480,
+      "sha256": "1e52f3d392fc6493f3544bbb0d9bec1038e3476316d8e425e9e15478e888b7f9"
+    },
+    {
+      "path": "makehuman/targets/eyes/l-eye-height3-incr.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/eyes/l-eye-height3-incr.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 8511,
+      "sha256": "61fd32eedef0b3718e529c544b54bd0979d3d92496d881468942d11e7292f458"
+    },
+    {
+      "path": "makehuman/targets/eyes/l-eye-push1-in.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/eyes/l-eye-push1-in.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 7006,
+      "sha256": "8dc07616d8435a382b58fc2d29a5e9a1d6cd4e575cf937d49c57614e8c70f772"
+    },
+    {
+      "path": "makehuman/targets/eyes/l-eye-push1-out.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/eyes/l-eye-push1-out.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 7289,
+      "sha256": "0f0ba53b142015d94ecc1639ff1ac74b7d0d42eb88bedf6a51835300401c3fe3"
+    },
+    {
+      "path": "makehuman/targets/eyes/l-eye-push2-in.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/eyes/l-eye-push2-in.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 4878,
+      "sha256": "f3a2b300de549ea51c6cd73128c54a1c14b13cb48516db3b4513b6599187c1f5"
+    },
+    {
+      "path": "makehuman/targets/eyes/l-eye-push2-out.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/eyes/l-eye-push2-out.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 4858,
+      "sha256": "4adab9a0cb70545fa39ea339a0eb81a9b58524593c3624cc948e5f05369ee5c6"
+    },
+    {
+      "path": "makehuman/targets/eyes/l-eye-scale-decr.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/eyes/l-eye-scale-decr.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 12544,
+      "sha256": "a66719f1a42badd955fb0c725ac453969d7fda05cc6e4f4770d388b076703dc7"
+    },
+    {
+      "path": "makehuman/targets/eyes/l-eye-scale-incr.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/eyes/l-eye-scale-incr.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 13397,
+      "sha256": "f35550dc3170ca1c0aacae0b598ca139e4f1f913f2ccea146ec6ea5b4e050dbb"
+    },
+    {
+      "path": "makehuman/targets/eyes/l-eye-trans-down.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/eyes/l-eye-trans-down.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 11654,
+      "sha256": "3ebdb3fc54e25cad690b74674db88712f314039660e5b06102763b8edfdb1156"
+    },
+    {
+      "path": "makehuman/targets/eyes/l-eye-trans-in.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/eyes/l-eye-trans-in.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 11686,
+      "sha256": "a92495e3f6cda144b3c37cc07734ee2735934d263e8c20e4b5763b21650ce26b"
+    },
+    {
+      "path": "makehuman/targets/eyes/l-eye-trans-out.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/eyes/l-eye-trans-out.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 12444,
+      "sha256": "ca961a4637517aeb689fa351e9d36abb3c04108a2870b26220f3c8cda027bdee"
+    },
+    {
+      "path": "makehuman/targets/eyes/l-eye-trans-up.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/eyes/l-eye-trans-up.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 11077,
+      "sha256": "2b84f1cdb80c962505809d8be92524221aeb34fdf0a5b51926fdf2f4e37846d3"
+    },
+    {
+      "path": "makehuman/targets/eyes/r-eye-bag-decr.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/eyes/r-eye-bag-decr.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 1637,
+      "sha256": "0834b70b669c5287822b4e8bcc626b7d997b944751f95665a6a510a020c415a1"
+    },
+    {
+      "path": "makehuman/targets/eyes/r-eye-bag-height-decr.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/eyes/r-eye-bag-height-decr.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 2546,
+      "sha256": "445db05ea422cd662883dcb078cf719f2ca2cdc98173a2e50a8c4067046bf093"
+    },
+    {
+      "path": "makehuman/targets/eyes/r-eye-bag-height-incr.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/eyes/r-eye-bag-height-incr.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 2419,
+      "sha256": "64bdd6da72b67698dd670dfbcb22e1cb469ec4f30571e160887b07f8feb664dc"
+    },
+    {
+      "path": "makehuman/targets/eyes/r-eye-bag-in.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/eyes/r-eye-bag-in.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 1073,
+      "sha256": "adb10de796d2e238771fbef4f2fef2af8c0ea013656c24d7394195b3186a62da"
+    },
+    {
+      "path": "makehuman/targets/eyes/r-eye-bag-incr.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/eyes/r-eye-bag-incr.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 1274,
+      "sha256": "60bdf910850f5cc89bccb2950b5f1a63fa5960e79ec42746cf5f486719e3662f"
+    },
+    {
+      "path": "makehuman/targets/eyes/r-eye-bag-out.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/eyes/r-eye-bag-out.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 1909,
+      "sha256": "46673ac8e5339b58285cb449feaccb10b8333d2294c286144717c32ccff6155f"
+    },
+    {
+      "path": "makehuman/targets/eyes/r-eye-corner1-down.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/eyes/r-eye-corner1-down.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 3558,
+      "sha256": "a95e120f64af8a7af4551899b0fadc5da91d015d9fd259e4c4bd1183d5445001"
+    },
+    {
+      "path": "makehuman/targets/eyes/r-eye-corner1-up.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/eyes/r-eye-corner1-up.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 3444,
+      "sha256": "f1bedac16f1b9e493fc06fa0ebc3edf73836bde385d3ab03ae8bb91dbbeec56f"
+    },
+    {
+      "path": "makehuman/targets/eyes/r-eye-corner2-down.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/eyes/r-eye-corner2-down.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 3724,
+      "sha256": "cf227aed9a80fd4250f699aa37e5e0e4b726f2726d6a8f51ed90f706c8b27e30"
+    },
+    {
+      "path": "makehuman/targets/eyes/r-eye-corner2-up.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/eyes/r-eye-corner2-up.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 3523,
+      "sha256": "121342afb92d0916ca1fba59df1c45a61dcf08713fd81f6ff67871cfc6a4f14c"
+    },
+    {
+      "path": "makehuman/targets/eyes/r-eye-epicanthus-in.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/eyes/r-eye-epicanthus-in.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 1793,
+      "sha256": "bc96fd55c5686ddceee24d3a5b6f7a8c9c3edbb66b198070ae2d6c3f5bdbebda"
+    },
+    {
+      "path": "makehuman/targets/eyes/r-eye-epicanthus-out.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/eyes/r-eye-epicanthus-out.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 2046,
+      "sha256": "e39dfb6dc6adfdeb280e27b4a79cfb2c440d414de15d4c8153db8da1e1b86744"
+    },
+    {
+      "path": "makehuman/targets/eyes/r-eye-eyefold-angle-down.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/eyes/r-eye-eyefold-angle-down.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 1273,
+      "sha256": "9c8fd1c562b22bb11c93e3e9edbd23ce9bb849d2f05fa749c24147e6c541dec1"
+    },
+    {
+      "path": "makehuman/targets/eyes/r-eye-eyefold-angle-up.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/eyes/r-eye-eyefold-angle-up.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 1255,
+      "sha256": "ff12695b6ef726c47f7689eb3087ee2c7e451c0a51860a9b9bc4a0c1b653f485"
+    },
+    {
+      "path": "makehuman/targets/eyes/r-eye-eyefold-concave.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/eyes/r-eye-eyefold-concave.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 794,
+      "sha256": "adee70d68568b7e6ddeabd70b2947a73b1ff2c3c51356140b4a6ecc119b0eb76"
+    },
+    {
+      "path": "makehuman/targets/eyes/r-eye-eyefold-convex.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/eyes/r-eye-eyefold-convex.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 1069,
+      "sha256": "883bc22d1d4699ffda290bc7fdd18e956c784b2fc504f3a4c49b08278d6382d9"
+    },
+    {
+      "path": "makehuman/targets/eyes/r-eye-eyefold-down.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/eyes/r-eye-eyefold-down.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 1653,
+      "sha256": "44569bba940133d44e07cb66f2946c419e36ff59b45a0e24497930468b749b8a"
+    },
+    {
+      "path": "makehuman/targets/eyes/r-eye-eyefold-up.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/eyes/r-eye-eyefold-up.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 1015,
+      "sha256": "bc5fac33b9ab5ee66c34c5a8d9449b9d561f2015155c34b5425c02ca9326ddca"
+    },
+    {
+      "path": "makehuman/targets/eyes/r-eye-height1-decr.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/eyes/r-eye-height1-decr.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 2818,
+      "sha256": "0e561d96be0453c209ff7cbffdd86cdd73e790a11fc7c0cc8e2e36a1143c46ef"
+    },
+    {
+      "path": "makehuman/targets/eyes/r-eye-height1-incr.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/eyes/r-eye-height1-incr.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 3586,
+      "sha256": "daab8f4115ade91e776f9bb4622926ddd20cff2ddcfe74e1ff3654132b727933"
+    },
+    {
+      "path": "makehuman/targets/eyes/r-eye-height2-decr.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/eyes/r-eye-height2-decr.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 8469,
+      "sha256": "8fbe66bf11786f68697b5ba720f6f76e1a99f0db066249d369e4476e016f3f64"
+    },
+    {
+      "path": "makehuman/targets/eyes/r-eye-height2-incr.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/eyes/r-eye-height2-incr.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 5514,
+      "sha256": "35e1f070ab8a77dc103aab81c478f04136f6afec378a7003d8834e49ff02d916"
+    },
+    {
+      "path": "makehuman/targets/eyes/r-eye-height3-decr.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/eyes/r-eye-height3-decr.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 4650,
+      "sha256": "06f6172aecca99b65c01ce9336a6fd744fc6360b80ccba8679ffac34636b8f89"
+    },
+    {
+      "path": "makehuman/targets/eyes/r-eye-height3-incr.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/eyes/r-eye-height3-incr.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 8184,
+      "sha256": "2f715100eeb9a1cec7f57d9bb875d746b5a9472ada16d685098f748c5eebebf7"
+    },
+    {
+      "path": "makehuman/targets/eyes/r-eye-push1-in.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/eyes/r-eye-push1-in.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 5934,
+      "sha256": "19b6d4e8af8fbe6821b234c66f8bbf3e1ca043ec79a94750ed30735a250d4ddf"
+    },
+    {
+      "path": "makehuman/targets/eyes/r-eye-push1-out.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/eyes/r-eye-push1-out.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 6955,
+      "sha256": "317c89fe200d18707bd8a71c5f1900565cdcb38f5427d55dd137a05571fc7f30"
+    },
+    {
+      "path": "makehuman/targets/eyes/r-eye-push2-in.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/eyes/r-eye-push2-in.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 4636,
+      "sha256": "c01a1704516b51909e777966fb79ed9a0b4027f68a63e3f98719750eb1ed170e"
+    },
+    {
+      "path": "makehuman/targets/eyes/r-eye-push2-out.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/eyes/r-eye-push2-out.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 4231,
+      "sha256": "a6271fefddb34fd8da2db94e9af58b8d52b3ea13de15567339d49de74fbb8465"
+    },
+    {
+      "path": "makehuman/targets/eyes/r-eye-scale-decr.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/eyes/r-eye-scale-decr.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 12118,
+      "sha256": "f43ba41146723a192c755330aa8baa77b638bc28f3736c448e5ce72e8a588f32"
+    },
+    {
+      "path": "makehuman/targets/eyes/r-eye-scale-incr.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/eyes/r-eye-scale-incr.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 12192,
+      "sha256": "e1f4cb48575b60a46589635b99a8b87587ba82d7524a8ac1445ace0ba002e918"
+    },
+    {
+      "path": "makehuman/targets/eyes/r-eye-trans-down.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/eyes/r-eye-trans-down.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 10766,
+      "sha256": "763c2044a7b0e1fe6dbe5373035c10dd4a7090bba6db7f1e747016f1a4a295b8"
+    },
+    {
+      "path": "makehuman/targets/eyes/r-eye-trans-in.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/eyes/r-eye-trans-in.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 10176,
+      "sha256": "4c494f3503b219b07782ebf78132da81f2b5711232825cf261dcd1ca57add3d6"
+    },
+    {
+      "path": "makehuman/targets/eyes/r-eye-trans-out.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/eyes/r-eye-trans-out.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 12783,
+      "sha256": "02143e686611f18d36915ee70082234e37db3d38a791cb8e1a46c0c56c4be43c"
+    },
+    {
+      "path": "makehuman/targets/eyes/r-eye-trans-up.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/eyes/r-eye-trans-up.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 10241,
+      "sha256": "f2b2d139f1ab65aabef8483d53636c825ca320b178b51a09644d6942a0b2cafd"
+    },
+    {
+      "path": "makehuman/targets/forehead/forehead-nubian-decr.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/forehead/forehead-nubian-decr.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 9083,
+      "sha256": "7475d8f15103e4319e5af3229e8333721055d0c9e145ab0473059b1a9b6ad07d"
+    },
+    {
+      "path": "makehuman/targets/forehead/forehead-nubian-incr.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/forehead/forehead-nubian-incr.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 9321,
+      "sha256": "dd35ac6d837bf4feb5599290ce013494ad316c84bdf7ce6c619ba89d08510f7e"
+    },
+    {
+      "path": "makehuman/targets/forehead/forehead-scale-vert-decr.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/forehead/forehead-scale-vert-decr.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 5993,
+      "sha256": "d7b825f28c93766a0ee8e60002b8a0e9c2d8cd2c9b64e7bbd3a278e7103eae1c"
+    },
+    {
+      "path": "makehuman/targets/forehead/forehead-scale-vert-incr.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/forehead/forehead-scale-vert-incr.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 5565,
+      "sha256": "cfe989de3a629665b7147891a9939da30844437f189e39a7d69476cdf7153fbe"
+    },
+    {
+      "path": "makehuman/targets/forehead/forehead-temple-decr.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/forehead/forehead-temple-decr.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 2078,
+      "sha256": "87e64d4445da6c36d19eb1543be6c1047184d2a830314e48d522a1789b921612"
+    },
+    {
+      "path": "makehuman/targets/forehead/forehead-temple-incr.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/forehead/forehead-temple-incr.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 5697,
+      "sha256": "5befc93f4a58ba09f51fcad625fd659b0dc99a86e1d1581373a4e8aecf2e3965"
+    },
+    {
+      "path": "makehuman/targets/forehead/forehead-trans-backward.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/forehead/forehead-trans-backward.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 5330,
+      "sha256": "f5f16d4c7837cbad69a3bd9dd6cfedd9b2b3232cd922ce37958988f8f952e015"
+    },
+    {
+      "path": "makehuman/targets/forehead/forehead-trans-forward.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/forehead/forehead-trans-forward.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 6969,
+      "sha256": "b58ddd3e8a22c9b933b9b6a560599719b4f567ac49eb90560e4a65740eb938c0"
+    },
+    {
+      "path": "makehuman/targets/head/head-age-decr.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/head/head-age-decr.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 75981,
+      "sha256": "dce4ba0fcd18e7a4e5bc86d98785452ac5ca6d33b993d7c37ffdb339e50ff568"
+    },
+    {
+      "path": "makehuman/targets/head/head-age-incr.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/head/head-age-incr.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 59255,
+      "sha256": "ff677345bd81e3f439bdf75496bbee620ca3c3f029955a546837afd283abf73a"
+    },
+    {
+      "path": "makehuman/targets/head/head-angle-in.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/head/head-angle-in.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 68747,
+      "sha256": "953fe91e2b7db350c1c932637e48b12d719528bdfdd077b44fc1cf7546a3e0fd"
+    },
+    {
+      "path": "makehuman/targets/head/head-angle-out.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/head/head-angle-out.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 72434,
+      "sha256": "c0e5eb1f4919d72784d79eeb54082af46061b050bb1c0df29569a752b0ad5e8b"
+    },
+    {
+      "path": "makehuman/targets/head/head-back-scale-depth-decr.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/head/head-back-scale-depth-decr.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 8977,
+      "sha256": "9f61e5de3594409e491f8ddcf47862b6f81ae54406e277534de23e669853914c"
+    },
+    {
+      "path": "makehuman/targets/head/head-back-scale-depth-incr.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/head/head-back-scale-depth-incr.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 9220,
+      "sha256": "fccca38488e1f4c431943a8fafc55b0501e820ba1233f7f380507c4d444b8d01"
+    },
+    {
+      "path": "makehuman/targets/head/head-diamond.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/head/head-diamond.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 11876,
+      "sha256": "7072c718c8476ca38d6758fb7531fd945612d51acdca6555da8a8f770284c41d"
+    },
+    {
+      "path": "makehuman/targets/head/head-fat-decr.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/head/head-fat-decr.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 14347,
+      "sha256": "00473b6069f9cf6c05a2f1fd0c0bae20bb4ec45e9552bb5695f1d1533f3cc119"
+    },
+    {
+      "path": "makehuman/targets/head/head-fat-incr.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/head/head-fat-incr.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 14473,
+      "sha256": "075d18cdfea9e781ae0152132bfea97ea9b901ffdece8d5e6866cb1744f10056"
+    },
+    {
+      "path": "makehuman/targets/head/head-invertedtriangular.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/head/head-invertedtriangular.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 32815,
+      "sha256": "d236302afe23f2f2d6d753e4b73f91c1220d17dca24417931fe477a232f18116"
+    },
+    {
+      "path": "makehuman/targets/head/head-oval.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/head/head-oval.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 36452,
+      "sha256": "a17cd3a600588a344babe520fbd4d4edcb096db3328051fe692dfb997a1a678d"
+    },
+    {
+      "path": "makehuman/targets/head/head-rectangular.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/head/head-rectangular.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 10633,
+      "sha256": "bbfcbd4d6334df18515e73abb707b8a948adb74e0aba88a728c8e146dd5f4e4b"
+    },
+    {
+      "path": "makehuman/targets/head/head-round.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/head/head-round.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 32961,
+      "sha256": "bd96b745b19432ac838f15438aa87e9002f597e59353861721e12e6da0f2c625"
+    },
+    {
+      "path": "makehuman/targets/head/head-scale-depth-decr.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/head/head-scale-depth-decr.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 73849,
+      "sha256": "3989a6a769fd4ee5b69179f3b8f3281deb882d943e071ef4b808e5faa4040663"
+    },
+    {
+      "path": "makehuman/targets/head/head-scale-depth-incr.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/head/head-scale-depth-incr.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 69299,
+      "sha256": "b31ac0344498d2563d216b568a98eb941f6ebcfd07e034a2b8d1958ccb0b9dec"
+    },
+    {
+      "path": "makehuman/targets/head/head-scale-horiz-decr.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/head/head-scale-horiz-decr.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 81690,
+      "sha256": "cadb55b340cb94e96131860beb68b2e46204fccc7ee8f963f66cc9d22b03af0c"
+    },
+    {
+      "path": "makehuman/targets/head/head-scale-horiz-incr.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/head/head-scale-horiz-incr.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 83156,
+      "sha256": "31830f645c194c9451cb5f59cffb8e1d2a1c8fb215afb0c2ab36028b2c24570d"
+    },
+    {
+      "path": "makehuman/targets/head/head-scale-vert-decr.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/head/head-scale-vert-decr.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 77948,
+      "sha256": "928f8900b8955ec72659156e3153c00cdd2e55ba23eaaab7f8eeee7a5e64f528"
+    },
+    {
+      "path": "makehuman/targets/head/head-scale-vert-incr.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/head/head-scale-vert-incr.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 78317,
+      "sha256": "d9560ee80b9125da34cc95ece61192a295ab53c50a314c0084ddb3b0f38cc7d6"
+    },
+    {
+      "path": "makehuman/targets/head/head-square.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/head/head-square.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 12618,
+      "sha256": "001d0d135d964daf4ad99ba46a0f77c5bc2378f04e53c2b5a20242ab19cbf265"
+    },
+    {
+      "path": "makehuman/targets/head/head-trans-backward.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/head/head-trans-backward.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 74770,
+      "sha256": "32bc8a9c7a7c49331cd6516e7503134deb0ff17a0cc3b36b474723a8b2e8dbb4"
+    },
+    {
+      "path": "makehuman/targets/head/head-trans-down.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/head/head-trans-down.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 76202,
+      "sha256": "1690236b7705f76ea1ff9555c82066158d05278953efbc98df7290147691de5b"
+    },
+    {
+      "path": "makehuman/targets/head/head-trans-forward.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/head/head-trans-forward.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 69655,
+      "sha256": "ccf934993718025cc1086ce6981c92bdc9a2ed4f7ea67d6ed74640cd2a8799c3"
+    },
+    {
+      "path": "makehuman/targets/head/head-trans-in.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/head/head-trans-in.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 75186,
+      "sha256": "587950df2c45ba0dff23ab14a00b4cebd1883d7e216144558326c1f08e84a4af"
+    },
+    {
+      "path": "makehuman/targets/head/head-trans-out.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/head/head-trans-out.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 69677,
+      "sha256": "da3a8333abfd73e5a28510b3ad44537d867a9c4c8185cf8b538327840cc0a778"
+    },
+    {
+      "path": "makehuman/targets/head/head-trans-up.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/head/head-trans-up.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 69100,
+      "sha256": "48060973dba8d8ffa87d7ce4748dd62e54671d602c1e1a084367312636fb8b75"
+    },
+    {
+      "path": "makehuman/targets/head/head-triangular.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/head/head-triangular.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 12676,
+      "sha256": "09f898db574e636a35b6d39f455e04bfa0bc0248c89d32ad3c959cdb65b8fd1f"
+    },
+    {
+      "path": "makehuman/targets/macrodetails/caucasian-female-young.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/macrodetails/caucasian-female-young.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 420559,
+      "sha256": "118379f6e8ba9266247fdb8788a20e1df40a239f97ced0b9905bcbcc74f6e820"
+    },
+    {
+      "path": "makehuman/targets/macrodetails/caucasian-male-young.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/macrodetails/caucasian-male-young.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 396479,
+      "sha256": "70e228ba7164737dae664454394536fc5935fa48d333c1a97d77e2dc6eacc5f5"
+    },
+    {
+      "path": "makehuman/targets/macrodetails/universal-female-young-averagemuscle-averageweight.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/macrodetails/universal-female-young-averagemuscle-averageweight.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 604,
+      "sha256": "4ba5396ddabda448ece15650a566fbebfbb10239256ccb201e8f883429e12249"
+    },
+    {
+      "path": "makehuman/targets/macrodetails/universal-male-young-averagemuscle-averageweight.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/macrodetails/universal-male-young-averagemuscle-averageweight.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 604,
+      "sha256": "4ba5396ddabda448ece15650a566fbebfbb10239256ccb201e8f883429e12249"
+    },
+    {
+      "path": "makehuman/targets/mouth/mouth-angles-down.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/mouth/mouth-angles-down.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 7962,
+      "sha256": "39181b6688e6f5ada15b47a82977c75379152434c61dafe8822afb3f551d4fa6"
+    },
+    {
+      "path": "makehuman/targets/mouth/mouth-angles-up.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/mouth/mouth-angles-up.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 6450,
+      "sha256": "8ddc2f53f4264742f4e10ddafd128e059e09c6a4268a2722e9495bad0f274898"
+    },
+    {
+      "path": "makehuman/targets/mouth/mouth-cupidsbow-decr.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/mouth/mouth-cupidsbow-decr.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 1291,
+      "sha256": "debb5dc739434f127604157a9cf361658d1a9814d099a82e43076f612dd3cc20"
+    },
+    {
+      "path": "makehuman/targets/mouth/mouth-cupidsbow-incr.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/mouth/mouth-cupidsbow-incr.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 2045,
+      "sha256": "341055fc0d804cec57f0d2aaccc7a090e7d649a5f1b60dbb7d44e4ff2ce40869"
+    },
+    {
+      "path": "makehuman/targets/mouth/mouth-cupidsbow-width-decr.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/mouth/mouth-cupidsbow-width-decr.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 2174,
+      "sha256": "96075322d5f5a8a7129eefc4fd74d8d9f8b92eaf0719329a45b2d1cf4679f0d7"
+    },
+    {
+      "path": "makehuman/targets/mouth/mouth-cupidsbow-width-incr.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/mouth/mouth-cupidsbow-width-incr.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 2202,
+      "sha256": "f66e986b25c1998a2217d917b41075b61f245bdf35769c6a9b21a58588242321"
+    },
+    {
+      "path": "makehuman/targets/mouth/mouth-dimples-in.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/mouth/mouth-dimples-in.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 1112,
+      "sha256": "bc74f0fdc6f5779f4a69b801ba9201d625948af6e21acbb404b8cb6c4fce8c4e"
+    },
+    {
+      "path": "makehuman/targets/mouth/mouth-dimples-out.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/mouth/mouth-dimples-out.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 1560,
+      "sha256": "0cb3576858cabcf2915132673833a94944943a31a82e3c55ec5a3798aa654269"
+    },
+    {
+      "path": "makehuman/targets/mouth/mouth-laugh-lines-in.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/mouth/mouth-laugh-lines-in.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 1663,
+      "sha256": "73ffbdf95dfbb2c6b6381d6a78621c9b97a8823c2129f99244bb7535edd055db"
+    },
+    {
+      "path": "makehuman/targets/mouth/mouth-laugh-lines-out.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/mouth/mouth-laugh-lines-out.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 1755,
+      "sha256": "d42c833442e2c97a93b8293d78a9ef3494ac6e3fb615d13c2ad8e97d720dffa4"
+    },
+    {
+      "path": "makehuman/targets/mouth/mouth-lowerlip-ext-down.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/mouth/mouth-lowerlip-ext-down.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 1460,
+      "sha256": "e549b246a81f901363b82534be07b2ca4be38914d6d3968692c50160d3f344cb"
+    },
+    {
+      "path": "makehuman/targets/mouth/mouth-lowerlip-ext-up.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/mouth/mouth-lowerlip-ext-up.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 1893,
+      "sha256": "9c56c0078efef520ab755c9d74d81f3c9ef7581b946ae24e70848624e25a15fc"
+    },
+    {
+      "path": "makehuman/targets/mouth/mouth-lowerlip-height-decr.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/mouth/mouth-lowerlip-height-decr.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 2272,
+      "sha256": "26503f3ae2e468d90e10a4c0cb73a17414051108c240b6a5c8079ad2e27f8d92"
+    },
+    {
+      "path": "makehuman/targets/mouth/mouth-lowerlip-height-incr.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/mouth/mouth-lowerlip-height-incr.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 1682,
+      "sha256": "42181c0b02e0ed30d2d453ae15dbd87600da561d6e4df6fdbd7cc272bdbf5a98"
+    },
+    {
+      "path": "makehuman/targets/mouth/mouth-lowerlip-middle-down.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/mouth/mouth-lowerlip-middle-down.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 1299,
+      "sha256": "97fbac0d2d0295f0d7ccd0f23356df95077de410ff36ea7e8bd7a02a28ad1759"
+    },
+    {
+      "path": "makehuman/targets/mouth/mouth-lowerlip-middle-up.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/mouth/mouth-lowerlip-middle-up.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 1388,
+      "sha256": "b52334380917a0b648a35cfd89dd48fbb7fa95745fff28753d30ea73d169de7c"
+    },
+    {
+      "path": "makehuman/targets/mouth/mouth-lowerlip-volume-decr.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/mouth/mouth-lowerlip-volume-decr.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 1828,
+      "sha256": "45f1fe355546cdaa86581512810ee1cd2c6971ac67ffb46d3391ac438e539d15"
+    },
+    {
+      "path": "makehuman/targets/mouth/mouth-lowerlip-volume-incr.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/mouth/mouth-lowerlip-volume-incr.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 3585,
+      "sha256": "dbdaf045b00c67bf8672d53bc8cf94eb3e3dea316de6fe18a278f7080564c65d"
+    },
+    {
+      "path": "makehuman/targets/mouth/mouth-lowerlip-width-decr.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/mouth/mouth-lowerlip-width-decr.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 2150,
+      "sha256": "f125ab08820f8762d5c623eb72182f5d86dcead188bfbd863d9f117554bd2b7a"
+    },
+    {
+      "path": "makehuman/targets/mouth/mouth-lowerlip-width-incr.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/mouth/mouth-lowerlip-width-incr.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 2772,
+      "sha256": "6be43c8f0333323dd9affc9141066502d136d15d767596257c08b64cca82a847"
+    },
+    {
+      "path": "makehuman/targets/mouth/mouth-philtrum-volume-decr.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/mouth/mouth-philtrum-volume-decr.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 1073,
+      "sha256": "e7400e4042f6f2a7fc3ec330ebc8f7f8269173eae52e29785ff00b0f831b0a6b"
+    },
+    {
+      "path": "makehuman/targets/mouth/mouth-philtrum-volume-incr.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/mouth/mouth-philtrum-volume-incr.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 890,
+      "sha256": "5b3020ed98d17882e43d47c10886ccf72a0976bb772ec8599553bab5ecefcf91"
+    },
+    {
+      "path": "makehuman/targets/mouth/mouth-scale-depth-decr.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/mouth/mouth-scale-depth-decr.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 7437,
+      "sha256": "15e5da9894901446e21ff4feda6aa757b67e889745995a1d1544002e615c8a30"
+    },
+    {
+      "path": "makehuman/targets/mouth/mouth-scale-depth-incr.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/mouth/mouth-scale-depth-incr.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 7513,
+      "sha256": "ef1411bcef771a73718fd7b4dfb380290a19a06321babb69b19a26247dc0745d"
+    },
+    {
+      "path": "makehuman/targets/mouth/mouth-scale-horiz-decr.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/mouth/mouth-scale-horiz-decr.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 12644,
+      "sha256": "07a9ef160755467a470bd0a1df035143d83ebddbc12e4612e69e93a64644405c"
+    },
+    {
+      "path": "makehuman/targets/mouth/mouth-scale-horiz-incr.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/mouth/mouth-scale-horiz-incr.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 15657,
+      "sha256": "ccfc39cca249883ebc46af6f2c96c4130df13a67ebce30a2550af17a48637770"
+    },
+    {
+      "path": "makehuman/targets/mouth/mouth-scale-vert-decr.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/mouth/mouth-scale-vert-decr.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 7495,
+      "sha256": "6087f1f8acd837aa1ad098965e907767b80238927c6b5c95f248d45a8aecd48b"
+    },
+    {
+      "path": "makehuman/targets/mouth/mouth-scale-vert-incr.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/mouth/mouth-scale-vert-incr.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 13436,
+      "sha256": "acdbd062c3709211daf947c437b4962a944148c4255501fdd449625160e3d50a"
+    },
+    {
+      "path": "makehuman/targets/mouth/mouth-trans-backward.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/mouth/mouth-trans-backward.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 17919,
+      "sha256": "5d9479ef28a61228104891237f82c871dae1cee433067b3cdb8e4d265e3fe7bc"
+    },
+    {
+      "path": "makehuman/targets/mouth/mouth-trans-down.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/mouth/mouth-trans-down.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 17308,
+      "sha256": "635eb596ad9ce51a7874fee601ec9abf6ef3d9a95816a06caf1b6d410797f055"
+    },
+    {
+      "path": "makehuman/targets/mouth/mouth-trans-forward.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/mouth/mouth-trans-forward.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 16083,
+      "sha256": "e2174201e312702cb1196c268813660f25df9ed32f0f3706bc1135e74ab14d85"
+    },
+    {
+      "path": "makehuman/targets/mouth/mouth-trans-in.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/mouth/mouth-trans-in.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 17509,
+      "sha256": "7d67a82fd61afa85638e41c2af5d27bfad4b9efb615fb4a994aa91b9186e43ef"
+    },
+    {
+      "path": "makehuman/targets/mouth/mouth-trans-out.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/mouth/mouth-trans-out.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 17645,
+      "sha256": "e92343987725a1b4efe962279dd85c1b46d512ee19b0d1c678ff9fbb60aeb097"
+    },
+    {
+      "path": "makehuman/targets/mouth/mouth-trans-up.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/mouth/mouth-trans-up.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 16864,
+      "sha256": "fdbec49a44e9467464a241fef0c4df0f67bbab0c2133a45e45c35f33d1d4c1aa"
+    },
+    {
+      "path": "makehuman/targets/mouth/mouth-upperlip-ext-down.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/mouth/mouth-upperlip-ext-down.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 2993,
+      "sha256": "86093379323ca71d4568cdf90c78b1b6fdf773432ccd76b0e3f9202bb07a96b9"
+    },
+    {
+      "path": "makehuman/targets/mouth/mouth-upperlip-ext-up.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/mouth/mouth-upperlip-ext-up.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 1817,
+      "sha256": "e00274071ac520d7ecb0e55f51b7b9895f9adb19094a48d0b8c6ec4ec4f715fb"
+    },
+    {
+      "path": "makehuman/targets/mouth/mouth-upperlip-height-decr.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/mouth/mouth-upperlip-height-decr.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 3695,
+      "sha256": "9ec5e25eedc30442f06d0df75275438ba8778d48910b8fd6478efecf78621349"
+    },
+    {
+      "path": "makehuman/targets/mouth/mouth-upperlip-height-incr.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/mouth/mouth-upperlip-height-incr.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 4290,
+      "sha256": "4eed688bb333c53b579e06bc1c555a5d01a61dbe3f9702aa4e1340384c597c49"
+    },
+    {
+      "path": "makehuman/targets/mouth/mouth-upperlip-middle-down.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/mouth/mouth-upperlip-middle-down.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 2436,
+      "sha256": "bc35d43e1e631c84df30730cb3578ba35bc645fbf55d0b586ebebb2f424a56ab"
+    },
+    {
+      "path": "makehuman/targets/mouth/mouth-upperlip-middle-up.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/mouth/mouth-upperlip-middle-up.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 2311,
+      "sha256": "5c36d059a282170ce74e86b03a65523539bd474dd1ecf6f6f95046c6a32b177b"
+    },
+    {
+      "path": "makehuman/targets/mouth/mouth-upperlip-volume-decr.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/mouth/mouth-upperlip-volume-decr.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 2649,
+      "sha256": "20b285d94ecb62cf605907d65659ab11ff760dbb938ba9ae7fc13429b1e3ba16"
+    },
+    {
+      "path": "makehuman/targets/mouth/mouth-upperlip-volume-incr.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/mouth/mouth-upperlip-volume-incr.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 3600,
+      "sha256": "b124cbd9b9be318264f61a143da603b42e0357ed92b4b6afd1b31a83daaf8568"
+    },
+    {
+      "path": "makehuman/targets/mouth/mouth-upperlip-width-decr.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/mouth/mouth-upperlip-width-decr.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 2954,
+      "sha256": "03c14256205de15266956e741a6d4aa4df46070ad539187b6b3168d0cb16ac0e"
+    },
+    {
+      "path": "makehuman/targets/mouth/mouth-upperlip-width-incr.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/mouth/mouth-upperlip-width-incr.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 10647,
+      "sha256": "fde8bbe4e9d856ff2acb66820955816630c0bc8b5ce9484f34d5284aeb1481f9"
+    },
+    {
+      "path": "makehuman/targets/neck/neck-back-scale-depth-decr.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/neck/neck-back-scale-depth-decr.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 4980,
+      "sha256": "a2466cce4331a6ff3d7ea84be9a07cb06d41ff1ee4aec109badef17868337af3"
+    },
+    {
+      "path": "makehuman/targets/neck/neck-back-scale-depth-incr.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/neck/neck-back-scale-depth-incr.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 3915,
+      "sha256": "2857b4e1d49a36d6ca65cd6ae915df9048ce82f141a4b15e2f388153938cf0d0"
+    },
+    {
+      "path": "makehuman/targets/neck/neck-double-decr.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/neck/neck-double-decr.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 3618,
+      "sha256": "21757d56fd147be67c962fdad9c3fee07e06bf069f17f1bb8f29fdae53b17b5a"
+    },
+    {
+      "path": "makehuman/targets/neck/neck-double-incr.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/neck/neck-double-incr.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 4236,
+      "sha256": "095d6a532e3cb4da3cef1f41b940b5fec830a90e61b0ddf8b56d84f9021a2217"
+    },
+    {
+      "path": "makehuman/targets/neck/neck-scale-depth-decr.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/neck/neck-scale-depth-decr.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 12881,
+      "sha256": "0859baedc84b94cb4cc93eda0df44fa9c1156c75f013a34fd017695acd72ba2b"
+    },
+    {
+      "path": "makehuman/targets/neck/neck-scale-depth-incr.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/neck/neck-scale-depth-incr.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 12758,
+      "sha256": "05d69f134d945677193d37c49796516c183e4b2dd3da20e528ff09a6b0a6e93d"
+    },
+    {
+      "path": "makehuman/targets/neck/neck-scale-horiz-decr.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/neck/neck-scale-horiz-decr.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 8453,
+      "sha256": "9f63b4b73461064d2f5173eefe7f3929870025b040c2fe70a5508be493067c99"
+    },
+    {
+      "path": "makehuman/targets/neck/neck-scale-horiz-incr.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/neck/neck-scale-horiz-incr.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 10711,
+      "sha256": "60be8afb75b4c6e41f0157a157cdeba09b6efb5597e417ccd155e14cb06a216d"
+    },
+    {
+      "path": "makehuman/targets/neck/neck-scale-vert-decr.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/neck/neck-scale-vert-decr.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 93735,
+      "sha256": "971bae2a8ab215aa45d6073979a9ed85d0c35327434e3fc9c6e6171a90056229"
+    },
+    {
+      "path": "makehuman/targets/neck/neck-scale-vert-incr.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/neck/neck-scale-vert-incr.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 82561,
+      "sha256": "2618b7c18c1460fdba8d980da6fa2963210ae903a1a4464dfe55adabdd4eaa5a"
+    },
+    {
+      "path": "makehuman/targets/neck/neck-trans-backward.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/neck/neck-trans-backward.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 16373,
+      "sha256": "2299aad92bfffe0a512ffe1591b58d0e8cb96279a873b67161e07b892eca04bd"
+    },
+    {
+      "path": "makehuman/targets/neck/neck-trans-down.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/neck/neck-trans-down.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 10436,
+      "sha256": "18f5ba07bb4f894f52fe00c8d2f87445b5528726a29d1ecb91f900f3110f2204"
+    },
+    {
+      "path": "makehuman/targets/neck/neck-trans-forward.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/neck/neck-trans-forward.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 11452,
+      "sha256": "7c76b98672b65899a341c3e9bb6ae88568f3404a2bdbfd13c21373d87d2a7515"
+    },
+    {
+      "path": "makehuman/targets/neck/neck-trans-in.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/neck/neck-trans-in.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 10148,
+      "sha256": "654e62406dca3c60b2995512bbac3d07e71e2a7e984e8fb87fadc6fadec175d3"
+    },
+    {
+      "path": "makehuman/targets/neck/neck-trans-out.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/neck/neck-trans-out.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 8454,
+      "sha256": "47162fc5a19bc8ecaa497eabe0946eb51450ee9000bbe92f537d2f33f4cea647"
+    },
+    {
+      "path": "makehuman/targets/neck/neck-trans-up.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/neck/neck-trans-up.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 4715,
+      "sha256": "b018648e9303f253313020dcf20bb8802caa8420d60246444f64f880fa01ce0c"
+    },
+    {
+      "path": "makehuman/targets/nose/nose-base-down.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/nose/nose-base-down.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 5246,
+      "sha256": "f0c22a439540d31e389857a42a415be3bb2262bedb1821b9ce66578068bfebb1"
+    },
+    {
+      "path": "makehuman/targets/nose/nose-base-up.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/nose/nose-base-up.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 4783,
+      "sha256": "b3f8625bfbbbe455fba4dadcd668a49e48dd8a746597b4c34f4ac46d1ac4ea1d"
+    },
+    {
+      "path": "makehuman/targets/nose/nose-compression-compress.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/nose/nose-compression-compress.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 2149,
+      "sha256": "8ffbd7a874eec1661bb3b1311ad046e77145425f1332c86c2f251a444fff83da"
+    },
+    {
+      "path": "makehuman/targets/nose/nose-compression-uncompress.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/nose/nose-compression-uncompress.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 1137,
+      "sha256": "293440df01fc8afaf20a8c8891e7b98de00a00512146c1947f324c73b9d08200"
+    },
+    {
+      "path": "makehuman/targets/nose/nose-curve-concave.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/nose/nose-curve-concave.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 1906,
+      "sha256": "30dd70cfdf1ce1c77eabff12b49d238b05a3b36f95f2ba6f64d4b5b059292e58"
+    },
+    {
+      "path": "makehuman/targets/nose/nose-curve-convex.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/nose/nose-curve-convex.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 1459,
+      "sha256": "3426e9a53c65962bc75b25aae04759a03e818d708bc5445ffc4dfb812497a7ca"
+    },
+    {
+      "path": "makehuman/targets/nose/nose-flaring-decr.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/nose/nose-flaring-decr.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 3350,
+      "sha256": "394229c051ec21a8d233341d7ff1b2dc94da7929ace1d0bb2de2bcbdd08d6c0f"
+    },
+    {
+      "path": "makehuman/targets/nose/nose-flaring-incr.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/nose/nose-flaring-incr.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 3072,
+      "sha256": "697eccedc27b77abbbdc8de87af193e2a5818b9a535e7f0ec8016ce848892fad"
+    },
+    {
+      "path": "makehuman/targets/nose/nose-greek-decr.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/nose/nose-greek-decr.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 1041,
+      "sha256": "6dedab05ceb00cbf4965d8ec0b4c4c9c3408fac6781bd73ffd7a0c36a84fbcf7"
+    },
+    {
+      "path": "makehuman/targets/nose/nose-greek-incr.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/nose/nose-greek-incr.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 1331,
+      "sha256": "26377458cdc453ff93a9b025c3a6043b4c5f3000173fb125e5b2a7cc66981855"
+    },
+    {
+      "path": "makehuman/targets/nose/nose-hump-decr.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/nose/nose-hump-decr.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 1114,
+      "sha256": "036f94479be3cd896d01eb30916af67eaf37b9e1442b97bbffb524fcbe83a04b"
+    },
+    {
+      "path": "makehuman/targets/nose/nose-hump-incr.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/nose/nose-hump-incr.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 6836,
+      "sha256": "87f167e76cc908e8f28fed8623cf55e737f59499e8338cfe78f5d635382a5191"
+    },
+    {
+      "path": "makehuman/targets/nose/nose-nostrils-angle-down.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/nose/nose-nostrils-angle-down.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 3393,
+      "sha256": "151478df5f37878b1ef5458990504c042f76dba5ea2b98d7b98def2ff0037f6c"
+    },
+    {
+      "path": "makehuman/targets/nose/nose-nostrils-angle-up.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/nose/nose-nostrils-angle-up.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 4046,
+      "sha256": "d403a05ea2d3178d95060649cf273cce475b6428118032473535cd47e51402ba"
+    },
+    {
+      "path": "makehuman/targets/nose/nose-nostrils-width-decr.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/nose/nose-nostrils-width-decr.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 4128,
+      "sha256": "381335aed6091e8b394092dabea983b89bc2e35f548ced6b5ab2eca6dabc8bd2"
+    },
+    {
+      "path": "makehuman/targets/nose/nose-nostrils-width-incr.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/nose/nose-nostrils-width-incr.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 4538,
+      "sha256": "15dfd7b35cac462e8ceca6b3787bd863982b765c1b8a39375e2271b55434a29f"
+    },
+    {
+      "path": "makehuman/targets/nose/nose-point-down.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/nose/nose-point-down.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 2313,
+      "sha256": "decda7e7827d53f0906663d10ff6ee0173d501b8f3bf30dda3540e4465fa6021"
+    },
+    {
+      "path": "makehuman/targets/nose/nose-point-up.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/nose/nose-point-up.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 1672,
+      "sha256": "c8d556af4cc6fe5fbf340b1950156fffad3835524a191b47074466f244a92047"
+    },
+    {
+      "path": "makehuman/targets/nose/nose-point-width-decr.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/nose/nose-point-width-decr.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 1796,
+      "sha256": "b9abb0a0fa7acf3208acee76ab9e329c89b4e7b6c83fcf8429ffd004aae1a4cc"
+    },
+    {
+      "path": "makehuman/targets/nose/nose-point-width-incr.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/nose/nose-point-width-incr.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 1483,
+      "sha256": "c6dca10cdc77721b2e90dad9eef5e56f6c69359687de2e9aa2a965cfe598c56f"
+    },
+    {
+      "path": "makehuman/targets/nose/nose-scale-depth-decr.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/nose/nose-scale-depth-decr.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 5811,
+      "sha256": "b46c35046c9c451b7ffe77acc0573bd945d7c6acaefe43d8c21912d4ce1a6e4c"
+    },
+    {
+      "path": "makehuman/targets/nose/nose-scale-depth-incr.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/nose/nose-scale-depth-incr.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 5762,
+      "sha256": "6bb03c3065e048d6e9abbcfa58961bfbe1753a307be0d3de477cac6aeaf5f750"
+    },
+    {
+      "path": "makehuman/targets/nose/nose-scale-horiz-decr.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/nose/nose-scale-horiz-decr.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 5074,
+      "sha256": "1227e6f513d202585e40045fe4234778597bb591ac492e7f9313347cd9a9f2ec"
+    },
+    {
+      "path": "makehuman/targets/nose/nose-scale-horiz-incr.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/nose/nose-scale-horiz-incr.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 7568,
+      "sha256": "cc319e3ddb0523fa2b563dcfc840cf2f915a890abe5612009a0becebecd3c5ae"
+    },
+    {
+      "path": "makehuman/targets/nose/nose-scale-vert-decr.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/nose/nose-scale-vert-decr.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 5431,
+      "sha256": "a154747135740f63f60df812024fcde24df2a6713effa3c6f27797aeee7d3311"
+    },
+    {
+      "path": "makehuman/targets/nose/nose-scale-vert-incr.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/nose/nose-scale-vert-incr.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 6648,
+      "sha256": "b87163e4272d77bcdb7b51328504167f71a7a47b630dc9b13da9c68e0f06c20f"
+    },
+    {
+      "path": "makehuman/targets/nose/nose-septumangle-decr.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/nose/nose-septumangle-decr.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 6329,
+      "sha256": "8d31807fcba66c0089e9bbd4916bf1cd11bc16728f826504df910af554804a23"
+    },
+    {
+      "path": "makehuman/targets/nose/nose-septumangle-incr.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/nose/nose-septumangle-incr.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 5590,
+      "sha256": "814b5bcb7fbb2dc0e5ba402d61f49dd77afe33884c0baf658ecd14b17dbcdd04"
+    },
+    {
+      "path": "makehuman/targets/nose/nose-trans-backward.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/nose/nose-trans-backward.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 9950,
+      "sha256": "026897f67c2b668f6d3200efe264449037bd0efe10a6cda80807198e5dd50544"
+    },
+    {
+      "path": "makehuman/targets/nose/nose-trans-down.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/nose/nose-trans-down.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 6689,
+      "sha256": "6a4d970a97a1e1b3db113ca88cd1e75a6f950f296c7f456a4931f6b460c58dae"
+    },
+    {
+      "path": "makehuman/targets/nose/nose-trans-forward.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/nose/nose-trans-forward.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 6808,
+      "sha256": "a7b232e6ca56d7027388f5a9028fe45e513fbc71cedb34f299912e8a457394e8"
+    },
+    {
+      "path": "makehuman/targets/nose/nose-trans-in.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/nose/nose-trans-in.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 9151,
+      "sha256": "98ac3bc94aaab67e486f448d7fb1cd68cd4504c2b2326d450e2880bf95ad410c"
+    },
+    {
+      "path": "makehuman/targets/nose/nose-trans-out.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/nose/nose-trans-out.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 8580,
+      "sha256": "13e18cfc36f16cd432bfcff1c509d65da4aeef41986835cb15c84849908daba1"
+    },
+    {
+      "path": "makehuman/targets/nose/nose-trans-up.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/nose/nose-trans-up.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 8106,
+      "sha256": "4c1ee5897c22dfb66aee081f65fd9fb77173e8af5bc5c9e8676073dd9eda1d4a"
+    },
+    {
+      "path": "makehuman/targets/nose/nose-volume-decr.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/nose/nose-volume-decr.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 1274,
+      "sha256": "97251aecca039f94ab6ea6f996eaf0b232aa4c44b39671a13ba0bc6c8f4bf6bb"
+    },
+    {
+      "path": "makehuman/targets/nose/nose-volume-incr.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/nose/nose-volume-incr.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 3076,
+      "sha256": "510730156376c91322f7391154a211c7222184c24c48f3345b7212dfbc583738"
+    },
+    {
+      "path": "makehuman/targets/nose/nose-width1-decr.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/nose/nose-width1-decr.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 1526,
+      "sha256": "91a63986af9115fe944f2a3f1177e1eed2ebe8cdd9037a4734d95bd36231d9f4"
+    },
+    {
+      "path": "makehuman/targets/nose/nose-width1-incr.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/nose/nose-width1-incr.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 1507,
+      "sha256": "d340bc76601f9061826849d2fc9146ba6fbf7ee0604799849a417c934f53bea0"
+    },
+    {
+      "path": "makehuman/targets/nose/nose-width2-decr.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/nose/nose-width2-decr.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 1272,
+      "sha256": "d3301686c7dfd94b0a39fd0693ff26ea66d24b08037488f814e7a8bb340109d9"
+    },
+    {
+      "path": "makehuman/targets/nose/nose-width2-incr.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/nose/nose-width2-incr.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 2000,
+      "sha256": "13a9ab9ab6429a5875b47fe90cb33a4d754258af63819ee8913a93d61f312d76"
+    },
+    {
+      "path": "makehuman/targets/nose/nose-width3-decr.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/nose/nose-width3-decr.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 4617,
+      "sha256": "eb3e782e1b335f10c68be43ccc75bea98193f330b4d0c7f98f9773f580ce12c3"
+    },
+    {
+      "path": "makehuman/targets/nose/nose-width3-incr.target",
+      "source_kind": "git",
+      "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/nose/nose-width3-incr.target",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 6595,
+      "sha256": "32a88f1b999ea83f57889dda7fbda05347b57b41e0118e7c4cd4466e6b0ba6ec"
+    },
+    {
+      "path": "makehuman/eyes/low-poly/low-poly.obj",
+      "source_kind": "release-zip",
+      "source": "https://download.tuxfamily.org/makehuman/releases/makehuman-community-1.2.0-macos.zip :: MakeHuman.app/Contents/Resources/makehuman/data/eyes/low-poly/low-poly.obj",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 6604,
+      "sha256": "783fe1e6331162c876520b4c2bed7a8ca06354ca15497e8ebd68bb1b59f4d3de"
+    },
+    {
+      "path": "makehuman/eyes/materials/blue_eye.png",
+      "source_kind": "release-zip",
+      "source": "https://download.tuxfamily.org/makehuman/releases/makehuman-community-1.2.0-macos.zip :: MakeHuman.app/Contents/Resources/makehuman/data/eyes/materials/blue_eye.png",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 666029,
+      "sha256": "572ddc93ab3e177100619ec7c00b2574540cfb382805afc2e450788117f6140c"
+    },
+    {
+      "path": "makehuman/eyes/materials/brown.mhmat",
+      "source_kind": "release-zip",
+      "source": "https://download.tuxfamily.org/makehuman/releases/makehuman-community-1.2.0-macos.zip :: MakeHuman.app/Contents/Resources/makehuman/data/eyes/materials/brown.mhmat",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 1247,
+      "sha256": "4abad93ce50541c08127721e77bce035640c9f16bed16cd0f5524b1cd5908465"
+    },
+    {
+      "path": "makehuman/eyes/materials/brown_eye.png",
+      "source_kind": "release-zip",
+      "source": "https://download.tuxfamily.org/makehuman/releases/makehuman-community-1.2.0-macos.zip :: MakeHuman.app/Contents/Resources/makehuman/data/eyes/materials/brown_eye.png",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 610817,
+      "sha256": "4659691c7295ad6206c78b003e5fd0e5f91dcd53032fa914a229bb48cabe424b"
+    },
+    {
+      "path": "makehuman/eyes/materials/green_eye.png",
+      "source_kind": "release-zip",
+      "source": "https://download.tuxfamily.org/makehuman/releases/makehuman-community-1.2.0-macos.zip :: MakeHuman.app/Contents/Resources/makehuman/data/eyes/materials/green_eye.png",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 662241,
+      "sha256": "b9864ac4f4fa484b24e18f6aba030d70dbc8820cbbacfbe63a974c76772c2009"
+    },
+    {
+      "path": "makehuman/skins/textures/young_lightskinned_female_diffuse.png",
+      "source_kind": "release-zip",
+      "source": "https://download.tuxfamily.org/makehuman/releases/makehuman-community-1.2.0-macos.zip :: MakeHuman.app/Contents/Resources/makehuman/data/skins/textures/young_lightskinned_female_diffuse.png",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 4391156,
+      "sha256": "b2a6ac8cd4f9febdb447368e29c76cd68410bb66e46d9dcfa2d5f75126eea8fc"
+    },
+    {
+      "path": "makehuman/skins/textures/young_lightskinned_male_diffuse.png",
+      "source_kind": "release-zip",
+      "source": "https://download.tuxfamily.org/makehuman/releases/makehuman-community-1.2.0-macos.zip :: MakeHuman.app/Contents/Resources/makehuman/data/skins/textures/young_lightskinned_male_diffuse.png",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 3693828,
+      "sha256": "862a26e335e958b70534cb5f0d7c47ef30ab148a56c42b3e9da969cf76f12963"
+    },
+    {
+      "path": "makehuman/skins/young_caucasian_female.mhmat",
+      "source_kind": "release-zip",
+      "source": "https://download.tuxfamily.org/makehuman/releases/makehuman-community-1.2.0-macos.zip :: MakeHuman.app/Contents/Resources/makehuman/data/skins/young_caucasian_female/young_caucasian_female.mhmat",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 1476,
+      "sha256": "7b05bfffe4de04de0e1dedc4cded02df7a45bbaa7f2055b5afbf580e713c78d0"
+    },
+    {
+      "path": "makehuman/skins/young_caucasian_male.mhmat",
+      "source_kind": "release-zip",
+      "source": "https://download.tuxfamily.org/makehuman/releases/makehuman-community-1.2.0-macos.zip :: MakeHuman.app/Contents/Resources/makehuman/data/skins/young_caucasian_male/young_caucasian_male.mhmat",
+      "license": "CC0 1.0",
+      "attribution": "",
+      "size": 1474,
+      "sha256": "6b3ebf4f10b7503db15556c4bde1857e7c4cd201d5679b75c0db82f660cde9d6"
+    }
+  ]
+}

@@ -8,13 +8,12 @@ renders/iterations/
 # Exported models (large .obj files; regenerate with the CLI)
 exports/
 
-# MakeHuman asset files used by the spike: provenance and licence are
-# recorded in spike-makehuman/assets/SOURCE.md, the asset files themselves
-# are not redistributed in this repository
-spike-makehuman/assets/*
-!spike-makehuman/assets/SOURCE.md
-!spike-makehuman/assets/RELEASE-LICENSE.txt
+# Third-party assets ARE committed under assets/ (see assets/manifest.json
+# and fetch-assets.py). Only the download cache is excluded: the ~422 MB
+# MakeHuman release zip is an intermediate — fetch-assets.py re-downloads
+# it on demand and extracts only the registered members.
+assets/.cache/
+*.zip
 
 # Spike scratch downloads
 spike-makehuman/.scratch/
-*.zip
