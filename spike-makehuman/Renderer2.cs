@@ -12,6 +12,7 @@ public sealed class RenderMesh
     public float[]? VertexTint;        // rgb multiplier per vertex (hair strand variation)
     public float[]? VertexAlpha;       // round 3: per-vertex alpha multiplier (hairline fades, cap edge)
     public float[]? VertexScalar;      // round 3: per-vertex scalar (skin thickness for SSS transmission)
+    public float[]? VertexScalar2;     // round 5: per-vertex scalar 2 (radius of curvature, mm, for the pre-integrated SSS LUT)
     public float[]? VertexDir;         // round 3: per-vertex direction (hair strand tangent for Kajiya-Kay)
     public int VertexCount => Positions.Length / 3;
     public int QuadCount => Quads.Length / 4;
@@ -30,7 +31,7 @@ public sealed class RenderMesh
 
     /// <summary>Same geometry, different positions (a morph result). UVs/groups shared.</summary>
     public RenderMesh WithPositions(float[] pos) =>
-        new() { Positions = pos, Uvs = Uvs, Quads = Quads, Groups = Groups, VertexTint = VertexTint, VertexAlpha = VertexAlpha, VertexScalar = VertexScalar, VertexDir = VertexDir };
+        new() { Positions = pos, Uvs = Uvs, Quads = Quads, Groups = Groups, VertexTint = VertexTint, VertexAlpha = VertexAlpha, VertexScalar = VertexScalar, VertexScalar2 = VertexScalar2, VertexDir = VertexDir };
 }
 
 /// <summary>Fragment material: texture or flat colour, specular, whether our skin detail layer applies.

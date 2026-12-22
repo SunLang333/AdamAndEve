@@ -651,3 +651,173 @@ stands, with items 1–3 now partially superseded by this round: lashes
 are real, skin is a full PBR model, and hair has a groom layer — the
 open work is calibration and the card renderer's ceiling, not missing
 pipeline stages.
+
+## Round 5 (2026-12-22): real SSS (pre-integrated profile) + computed skin optics
+
+Ordered after round 4 was rejected on two specific grounds, both
+accepted as correct: the round-4 "SSS" was an empirical wrap +
+travelled-tint, not a scattering-profile computation; and the round-4
+maps were heuristics derived from the diffuse, not parameters of a
+skin optics model. This round replaces both, on the record. New code:
+`SkinProfile.cs` (profile + LUT), `SkinOptics.cs` (parameter fields +
+Kubelka-Munk albedo + curvature), `Renderer5.cs` (fork of Renderer4,
+SSS mode switchable Off / Wrap4 / PreInt), `Round5.cs`, `sheet5.py`.
+Outputs in `renders5/`, sheets at `contact-sheet-round5.png`,
+`sss-comparison-round5.png`, `skin-source-comparison-round5.png`,
+`spec-comparison-round5.png`, `skin-params-round5.png`.
+
+### Task 1 — SSS: pre-integrated skin shading (Penner 2010), route A
+
+**Profile.** R(d) = Σᵢ wᵢ·G(vᵢ, d), G(v,d) = exp(−d²/2v)/(2πv), the
+six-Gaussian fit of d'Eon & Luebke (2007) to Donner & Jensen's
+measured profile. v = [0.0064, 0.0484, 0.187, 0.567, 1.99, 7.72] mm²;
+weights (R,G,B) = (0.233,0.455,0.649) (0.100,0.336,0.344)
+(0.118,0.198,0.000) (0.113,0.007,0.007) (0.358,0.004,0.000)
+(0.078,0.000,0.000); each channel sums to ≈1.
+
+**LUT.** D_c(θ, r) = ∫ R_c(2r·sin(ψ/2)) · Φ(θ,ψ) · r² sinψ dψ over
+entry points Q on a sphere of radius r, where ψ is the centre angle
+P–Q, Φ(θ,ψ) = ∫₀^2π max(0, cosθcosψ + sinθsinψcosφ) dφ is the
+azimuth integral in closed form, and the ψ grid is log-spaced
+(2e-4…π, 220 steps). Table: 192 θ steps × 48 radii (1.5–100 mm,
+log), normalised per channel by D_c(0, 100 mm).
+
+*First LUT build was wrong and was caught by its own sanity print:*
+uniform Fibonacci sampling of the sphere put essentially zero samples
+inside the profile's ~1 mm support at r = 100 mm, giving raw
+D(0, Rmax) = 0.12 / 0.0006 / 0.0000 for R/G/B. After switching to the
+quadrature above: **0.992 / 0.985 / 0.979** — a flat fully-lit surface
+returns the albedo, as it must. Post-normalisation readout at
+r = 12 mm: θ=60° → (0.508, 0.517, 0.520); θ=90° → (0.035, 0.012,
+0.010); θ=100° → (0.004, 0.000, 0.000). The terminator wrap is
+therefore *small in absolute terms at cheek radii and strongly
+red-weighted* (R:G ≈ 3:1 at 90°) — that is what the measured profile
+actually implies (asymptotically D(90°, r) ≈ 2·M₁/r with M₁ the
+profile's first radial moment ≈ 0.18 mm for red), not a dial setting.
+
+**Curvature.** Per-vertex mean curvature from the cotangent Laplacian
+of the morphed mesh (H = ¼Σ(cot α + cot β)(pᵢ − pⱼ), face-area
+weighted, normalised by 3·ΣA/2 over incident faces), converted to a
+radius of curvature r = 1/|H| in millimetres (mesh is decimetres ×
+10), smoothed over 1-ring neighbours ×3, clamped to [1.5, 120] mm.
+Face distribution: p10 = 12.9 mm, median = 40.1 mm, p90 = 120 mm —
+nose/ears at the low end, cheeks/forehead at the high end, as
+expected. Baked to `skin_curvature.png` (log scale) and fed to the
+renderer as a second per-vertex scalar.
+
+**One parameter set, not two skins.** The LUT is built from the
+population-mean profile; the *local* profile width is driven by the
+same (fm, fh) fields that produce the albedo (task 2). Per texel,
+SkinOptics computes diffusion lengths δ_c = 1/√(3μa(μa+μs′)) from the
+KM coefficients (at the mean fields: δ = 0.52 / 0.15 / 0.10 mm for
+R/G/B), bakes the ratio ρ_c = δ_c(local)/δ_c(mean), and the renderer
+looks the LUT up at r_eff,c = r_geom/ρ_c. Bloodier skin → shorter
+green/blue δ → larger r_eff → narrower wrap in those channels → the
+red band concentrates where the anatomy put the blood. Transmission
+(ears/nose, round-3 measured thickness) is retained unchanged.
+
+**Visual verdict (sss-comparison-round5.png, same camera/light, only
+the SSS mode differs).** Off: hard, grey shadow side, sharp nose
+shadow edge. Wrap4 (the round-4 formula, verbatim): a broad warm lift
+over the whole face — it brightens where no scattering path exists.
+PreInt: lit side keeps Lambert-like contrast; the red bleed appears
+specifically at the terminator (nose shadow boundary, jaw line) and
+the ears. The terminator red-shift band **is visible in the
+side-by-side, and is subtle at a glance** — at cheek radii (30–60 mm)
+the physics only buys a few percent; it is strongest on the nose
+(r ≈ 8–12 mm) and ears. Anyone claiming a dramatic cheek effect from
+this profile at these radii is overselling; the LUT numbers above are
+the honest size of the effect.
+
+### Task 2 — computed skin maps (Kubelka-Munk two-layer optics)
+
+No diffuse inversion anywhere in this pipeline. Two parameter fields
+are generated from procedural noise + anatomical priors, then a
+two-layer Kubelka-Munk stack is evaluated per texel:
+
+- Epidermis (melanosome volume fraction fm, thickness 0.08 mm):
+  μa,epi(λ) = fm · μa,mel(λ), with eumelanin μa,mel = (11.5, 28.5,
+  89.7) mm⁻¹ at the renderer's (R,G,B) band centres (650/540/470 nm)
+  — from μa,mel(λ) = 6.6e10 · λ^−3.33 mm⁻¹ (Jacques 1998).
+- Dermis (blood volume fraction fh, oxy fraction 0.75, thickness
+  1.2 mm): μa,der(λ) = fh · (0.75·μa,HbO2 + 0.25·μa,Hb)(λ) =
+  fh · (4.0, 26.0, 34.8) mm⁻¹ at the same bands, from tabulated
+  whole-blood spectra (Prahl / Oregon Medical Laser Center, blood
+  ≈ 8.4 mM haemoglobin) evaluated at the band centres.
+- Scattering: μs′ = (2.2, 1.9, 1.6) mm⁻¹ both layers (dermis
+  literature range 1.5–2.5 mm⁻¹); KM in the K = 2μa, S = μs′ form
+  used by Donner & Jensen's layered model.
+- Layer reflectance/transmittance by the KM closed form
+  (a = 1 + K/S, b = √(a²−1), R = sinh(bSd)/(a·sinh(bSd) + b·cosh(bSd)),
+  T likewise), composed over a semi-infinite dermal substrate:
+  R_total = R_epi + T_epi²·R_der / (1 − R_epi·R_der).
+- Sanity: at the mean fields (fm = 0.052, fh = 0.0086) the computed
+  albedo is (0.67, 0.34, 0.26) — inside the measured light-skin range,
+  produced by the coefficients, not fitted to the MH texture.
+
+**Field priors** (all in `SkinOptics.cs`, values are modelling
+choices for this character, stated as such): fm base 0.05 (fair skin),
+×(0.85 + 0.30·fbm) mottling at ~3 cm scale, sparse spots
+(fbm > 0.68 → +0.08·excess, ~2–4 mm, the freckle term), +0.012 at the
+nose bridge, ×0.82 scalp, ×0.70 eyelids, +0.05 lips (vermilion
+pigment). fh base 0.005 ×(0.85 + 0.30·fbm) blotch, lips +0.025,
+cheek blush +0.0025 (σ 0.38 dm Gaussians), nose tip +0.005, alae
++0.004, eyelids +0.004, ears +0.003, chin +0.002.
+**Roughness** from the sebum model: round-4 regional baselines
+(T-zone oilier) with hydration coupling −1.2·(fh − 0.005), clamped
+[0.48, 0.80]. **Thickness**: round-3 measured map, unchanged.
+
+**Three bake bugs were found by looking at the renders, in order:**
+(1) UV seam triangles (the atlas wraps at u≈0/1) rasterised across
+the whole texture → straight garbage bands and a midline split;
+fixed by per-triangle seam unwrap + modulo writes. (2) Field
+amplitudes tuned for parameter space were far too strong in albedo
+space (blood absorption is steep in G) → sunburn patches; amplitudes
+reined in (documented in the field docstrings). (3) Stretched outlier
+triangles (huge UV footprint, tiny surface, vertices near the lips)
+overwrote the dense face island → a straight-edged red stripe across
+the cheek; fixed by smallest-UV-area-wins rasterisation. After (3)
+the stripe is gone and the computed skin is coherent.
+
+**Computed vs MH photographic diffuse (skin-source-comparison-
+round5.png, identical shading): the MH texture wins, clearly, on
+detail** — freckle/pore colour structure, lip definition, luminance
+range. The computed albedo is smooth, uniformly salmon, and reads
+waxy next to it; its specular also still streaks on the forehead
+(the derived macro-normal + computed roughness combination is too
+glossy there). What the computed maps win: nothing photographic is
+baked in (the MH diffuse carries its capture lighting), the blood/
+melanin distribution is anatomically placed and *parameterised* —
+fm/fh are sliders with physical units, and the SSS profile width
+follows them (task 1 coupling), which no photographic texture can
+do. As a shipping skin today: use the MH diffuse. As a system: the
+computed stack is the one that can be art-directed by parameters.
+
+The six-tile panel (`skin-params-round5.png`) shows melanin,
+haemoglobin (display ×2), computed albedo, roughness, curvature,
+thickness over the same face-strip crop of the atlas (the strip is a
+cylindrical unwrap, so features read rotated; the bright bar in the
+haemoglobin tile is a non-face atlas island, not a field error).
+
+### Task 3 — specular calibration
+
+Round-4 lobes (0.60 broad / 0.55 tight, env specular 0.55) →
+round-5 (0.32 / 0.38, env 0.30), F0 = 0.028 in both (0.60 = 0.32 was
+already the round-4 ceiling — the "wet" look was lobe *weight*, and
+the calibration is in the weights). `spec-comparison-round5.png`:
+the round-4 forehead carries a distinct glossy streak/blob; round 5
+removes it and leaves a broad, weak satin sheen. On the MH albedo
+this goal is met. On the computed albedo the forehead still streaks
+(see task 2) — the remaining offender there is the derived
+macro-normal, not the lobe weights.
+
+### Honest grading — what "next-gen" bar each item clears
+
+| Item | Grade |
+|---|---|
+| SSS model | **Clears the bar as a model**: a measured diffusion profile, pre-integrated against curvature (Penner), with local profile width driven by the same optical parameters as the albedo. This is the technique class shipped in production skin shaders. |
+| SSS visible effect | **Real but modest**: terminator red band visible in side-by-side at nose/jaw/ears; a few percent at cheek radii. Physics-sized, not demo-sized. |
+| Computed albedo | **Correct machinery, losing output**: KM two-layer evaluation per texel from physical coefficients; the *fields* feeding it are low-detail procedural priors, so the result loses to a photographic diffuse on every detail metric. |
+| Parameter coupling | **Clears**: one (fm, fh) field set drives albedo, SSS width and roughness hydration. Changing blood changes colour, scatter and sheen together. |
+| Specular | **Calibrated on MH maps** (satin, streak gone); still too glossy on computed maps (derived-normal interaction). |
+| Still approximate | RGB 3-band evaluation instead of spectral; KM (two-flux) instead of a full multipole/Monte-Carlo BSSRDF; the six-Gaussian profile is itself a fit; renderer remains single-bounce direct lighting with a 3-point rig — no GI, no shadow maps; close-ups still ship without hair (round-3/4 hair unchanged); a small white notch artifact at the crown persists from earlier rounds (visible in front views, un-diagnosed). |

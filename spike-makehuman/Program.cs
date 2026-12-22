@@ -28,6 +28,11 @@ if (args.Length > 0 && args[0] == "round4")
     Round4.Run(root, Path.Combine(repoRoot, "assets", "makehuman"));
     return;
 }
+if (args.Length > 0 && args[0] == "round5")
+{
+    Round5.Run(root, Path.Combine(repoRoot, "assets", "makehuman"));
+    return;
+}
 string assets = Path.Combine(repoRoot, "assets", "makehuman");
 string outDir = Path.Combine(root, "renders");
 Directory.CreateDirectory(outDir);
