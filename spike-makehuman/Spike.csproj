@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <AssemblyName>MhSpike</AssemblyName>
+    <RootNamespace>MhSpike</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- Reuse only the image/PNG utilities from the main project. HeadRenderer
+         itself is typed to the F# HeadModel, so the spike rasterises on its own. -->
+    <ProjectReference Include="..\src\AdamAndEve.Rendering\AdamAndEve.Rendering.csproj" />
+  </ItemGroup>
+</Project>

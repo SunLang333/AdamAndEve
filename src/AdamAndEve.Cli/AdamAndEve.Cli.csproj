@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>adamandeve</AssemblyName>
+    <RootNamespace>AdamAndEve.Cli</RootNamespace>
+    <RestoreSources></RestoreSources>
+    <NuGetAudit>false</NuGetAudit>
+    <AdamAndEveCoreProject Condition="'$(AdamAndEveCoreProject)' == ''">$(MSBuildThisFileDirectory)../AdamAndEve.Core/AdamAndEve.Core.fsproj</AdamAndEveCoreProject>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="$(AdamAndEveCoreProject)" />
+    <ProjectReference Include="../AdamAndEve.Rendering/AdamAndEve.Rendering.csproj" />
+  </ItemGroup>
+
+</Project>

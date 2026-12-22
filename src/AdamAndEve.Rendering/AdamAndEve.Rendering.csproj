@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
+    <!-- NuGet is unreachable in the development environment and this
+         library deliberately needs nothing beyond the BCL, so restore
+         should not try to talk to a feed at all. -->
+    <RestoreSources></RestoreSources>
+    <NuGetAudit>false</NuGetAudit>
+    <!-- Overridable so the renderer can be developed against a scratch
+         stub of the frozen core interface before the F# core lands:
+         dotnet build -p:AdamAndEveCoreProject=/path/to/stub.csproj -->
+    <AdamAndEveCoreProject Condition="'$(AdamAndEveCoreProject)' == ''">$(MSBuildThisFileDirectory)../AdamAndEve.Core/AdamAndEve.Core.fsproj</AdamAndEveCoreProject>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="$(AdamAndEveCoreProject)" />
+  </ItemGroup>
+
+</Project>

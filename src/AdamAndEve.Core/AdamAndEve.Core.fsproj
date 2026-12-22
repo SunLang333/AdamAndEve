@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <WarnOn>3390;3517</WarnOn>
+    <NoWarn>$(NoWarn);FS3517</NoWarn>
+    <RestoreSources></RestoreSources>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="Units.fs" />
+    <Compile Include="Math.fs" />
+    <Compile Include="Model.fs" />
+    <Compile Include="Parameters.fs" />
+    <Compile Include="Sampling.fs" />
+    <Compile Include="Subdivision.fs" />
+    <Compile Include="HeadCage.fs" />
+    <Compile Include="Parts.fs" />
+    <Compile Include="Texture.fs" />
+    <Compile Include="Generator.fs" />
+  </ItemGroup>
+
+</Project>

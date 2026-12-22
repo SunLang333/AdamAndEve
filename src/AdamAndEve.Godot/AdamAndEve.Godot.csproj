@@ -1,0 +1,28 @@
+<Project Sdk="Godot.NET.Sdk/4.4.0">
+
+  <!--
+    This project is deliberately NOT part of AdamAndEve.sln.
+
+    Godot isn't installed in the environment where the rest of the
+    project is built, and NuGet isn't reachable from there either, so
+    including it would break the main build for everyone to no purpose.
+    The code targets the Godot 4.2+ C# API; the SDK version here is
+    4.4.0 because that's the first line whose generated projects target
+    net8.0, which the F# core needs. If your editor is a different
+    version, change the Sdk version to match it and keep net8.0.
+
+    Read README.md in this directory before trusting any of it: this
+    adapter has never been compiled.
+  -->
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>AdamAndEve.Godot</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../AdamAndEve.Core/AdamAndEve.Core.fsproj" />
+  </ItemGroup>
+
+</Project>

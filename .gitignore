@@ -1,0 +1,20 @@
+# Build output
+bin/
+obj/
+
+# Render working files (final renders under renders/final/ are kept)
+renders/iterations/
+
+# Exported models (large .obj files; regenerate with the CLI)
+exports/
+
+# MakeHuman asset files used by the spike: provenance and licence are
+# recorded in spike-makehuman/assets/SOURCE.md, the asset files themselves
+# are not redistributed in this repository
+spike-makehuman/assets/*
+!spike-makehuman/assets/SOURCE.md
+!spike-makehuman/assets/RELEASE-LICENSE.txt
+
+# Spike scratch downloads
+spike-makehuman/.scratch/
+*.zip
