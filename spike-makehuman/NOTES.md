@@ -1357,3 +1357,208 @@ front now matches round 6.
   `Round7.cs` (driver + per-pose cull), `MouthSurgery.cs` (tint
   containment), `Diag7h–m` (diagnostics). `FacialExpr6.cs`
   untouched. GitHub untouched this round.
+
+## Round 8 (2026-12-22): soft tissue + cloth — the "Jiggle: On" showcase, methods only
+
+Prompted by an r/TopologyAI showcase post ("Jiggle: On",
+u/clockwork_blue): a rigid strap cinching into abdominal soft
+tissue labelled 1.1 ms, and 730 dancers' cloth labelled 1.8 ms via
+"20 baked + 80 skinned" reuse. The author has NOT open-sourced it
+(WIP, "open source later"), so what was copied is the *method*, not
+code — stated plainly because the user's instruction was "抄吧"
+(copy it). The one reusable reference on file was the VNyan
+SoftBody Suite (MIT, XPBD route, from the round-2 research): used
+for method and parameter framing only, no code taken. New files:
+`SoftTissue.cs`, `ClothSim.cs`, `BodySdf.cs`, `Round8.cs`
+(renders to `renders8/`), diagnostics `Diag8*.cs`. Not pushed to
+GitHub this round (per brief).
+
+### BodySdf: the sign field took three attempts (the round's main finding)
+
+`BodySdf` generalises round 3's `HeadSdf` to caller-supplied
+regions (torso; hips/legs). Distances were never the problem —
+Ericson closest-point in a narrow band, as before. The SIGN went
+wrong twice, in two different mechanisms, and both failures were
+caught by numeric probes (13 known inside/outside sample points),
+not by looking:
+
+1. **Flood fill + global probe flip (first cut).** Far-field sign
+   from a border flood fill (correct where it reached), band sign
+   from the closest triangle's normal. MH winding makes the
+   normals point inward, inverting the band signs; the build then
+   flipped the WHOLE field when the probe sampled positive — the
+   probe lives in the band, so the flip fixed the band and
+   inverted a far field that was already right. Legs ended up
+   signed inside-out (thigh interior +0.203, open air −0.450) and
+   the skirt was sucked into the body. The torso fill had
+   additionally leaked into the interior through the grid-boundary
+   openings where the surface is cut.
+2. **Single-axis ray parity (second cut).** Band fixed by flipping
+   only the band signs (orientation detected from the probe and
+   its closest triangle). Far field by +y ray-crossing parity —
+   but a ray from inside the pelvis exits through the region's
+   waist cut and counts zero crossings: pelvis centre sampled
+   +0.244, wrong.
+3. **What shipped:** band sign with probe-detected normal
+   orientation (band only), far field = majority vote of ray
+   parity along +x, +y, +z (a cut opens at most one axis; the
+   sideways rays cross closed side walls). All 13 probes correct:
+   thigh interior −0.428, between the legs +0.334, pelvis centre
+   −0.431, torso interior −0.42, open air +0.42/+0.45. Near the
+   surface (|d| ≤ band) the band sign rules, which is the only
+   zone callers consume; residual parity errors can survive near
+   region cuts in the far field and are harmless there.
+
+### Target 1 — soft tissue (`SoftTissue.cs`)
+
+Surface patch over chest + abdomen: 1,129 particles selected from
+the body verts by two Gaussian height bands × a facing weight,
+feathered back into the mesh on write-out. Dynamics per 1/120 s
+step: damped anchor springs (semi-implicit; the anchors are the
+posed skeleton positions, so at rest the deviation is identically
+zero — there is deliberately no gravity term, the rest shape IS
+the gravity equilibrium, and only deviations are simulated), PBD
+distance constraints over the patch's own mesh edges (2,178,
+stiffness 0.45, 3 iterations), per-height-row cross-section area
+preservation grouped into belly/chest volumes, and an SDF depth
+floor (torso field, max sink 0.34 dm).
+
+- **Neutral regression: max deviation 0.0000 dm after 1.0 s idle.**
+  Exact, not "small": with anchors at rest and no excitation the
+  springs sit at their minimum and the volume rows measure their
+  own rest areas.
+- **Strap (the showcase's shot):** an ellipse-normalised radius
+  clamp at band centre y = 1.45, half-width 0.30, quintic edge;
+  depth 0 → 0.30 dm over 1 s, hold, release over 0.7 s. Clamped
+  rows are excluded from the volume rescale, so their displaced
+  area is redistributed to the free rows of the belly group —
+  flesh piles above and below the band and the shape recovers on
+  release (after-frame is pixel-equivalent to before). Two
+  corrections during iteration: the rescale centre per row is the
+  (min+max)/2 of the row's z, not the particle mean (front/back
+  sampling density differs and the mean dragged the centre); and
+  the redistribution is weighted by proximity to the band
+  (0.25 + 0.75·exp(−(d/0.55)²)) — the uniform version inflated
+  the whole belly group like a balloon instead of piling rolls
+  next to the strap. Grip: particle velocity inside the band is
+  damped ×(1 − 0.45·falloff) per step while cinched.
+- **Strap rendering:** the first cut built the band from a
+  measured radius table (13 heights × 48 angle bins) and the skin
+  poked through it in islands — bin quantisation leaves a
+  revolution surface inside the real surface wherever the
+  cross-section is not star-shaped about the table's axis. The
+  table was deleted, not patched: the strap is now the body's own
+  quads in the band (1,280 quads), rendered from the posed
+  positions offset 0.02 dm along posed vertex normals, with y
+  locked to rest heights so the tissue's vertical drift cannot
+  tear the band's edge into teeth. What remains visible at the
+  deepest frame is flesh spilling OVER the band's lower edge in
+  quad-sized wedges — that is the volume bulge crossing the edge,
+  at mesh resolution; it is not penetration (the band's own
+  surface is continuous everywhere).
+- **Jiggle (step drop, −0.34 dm in 0.09 s):** three tiers from
+  f/ζ — soft 1.9 Hz/0.05 (k = 143, c = 1.19), mid 2.8/0.16
+  (310, 5.63), stiff 4.6/0.40 (835, 23.12). Measured peak front
+  deviation and settle-to-10 % time: soft 0.288 dm @ 0.59 s,
+  settle 0.72 s; mid 0.210 @ 0.50 s, 0.77 s; stiff 0.115 @
+  0.43 s, 0.58 s. Peak chest and peak belly print the same value
+  per tier because the patch's lag under a rigid drop is nearly
+  rigid-body; the differential flesh motion is second-order here.
+  Honest grading of the stills: each tier is rendered at its own
+  peak, and the contrast is legible but subtle in a still — the
+  2.5× difference lives in the time series (peak/settle), not in
+  a dramatic silhouette change. A common-instant render (first
+  cut) hid even that; own-peak snapshots replaced it.
+
+### Target 2 — cloth (`ClothSim.cs`)
+
+A-line skirt for Eve: 12 rings × 56 segments = 672 particles,
+3,752 constraints (structural 0.9, shear 0.7, bend 0.35, 10
+iterations, 1/120 s). Pattern: measured torso ellipse near the
+body blending to the circular two-leg envelope below y = −0.8,
+gap 0.055 at the waistband growing to +0.85 flare at the hem
+(y 0.62 → −2.93). Collision: the hips/legs `BodySdf` sampled in
+the body-local frame (the turntable move is rigid: rotation about
+(0, ·, 0.25) + lateral sway, inverted exactly for sampling);
+particles are held at SDF ≥ 0.045. **Self-collision is only that
+thickness offset — no cloth-vs-cloth solve; stated simplification,
+as briefed.**
+
+- **Pinned-ring defect (found by measurement, fixed):** the
+  ellipse underestimates the real cross-section at the diagonals
+  (rounded-rectangle corners) by up to 0.11 dm, so the pinned
+  waistband ring sat INSIDE the body and the skin bit scallops
+  out of the skirt's top edge. `MinSdf()` had excluded the pinned
+  ring, which is why the diagnostic said 0.045 while the render
+  was wrong. Fix: every pattern segment's radius is floored at
+  the body's measured radial extent along its own direction
+  (0.995 direction cone, 2.1 dm cap to keep arm verts out) + gap
+  + collision offset; `MinSdfPinned()` now reports the ring
+  separately: **−0.001 dm** (at the surface, inside grid
+  quantisation) vs free-cloth min **+0.045** in every frame.
+- **Sequence:** settle 0.9 s → turntable 55° in 1.15 s with sway
+  0.18·sin(πp) → overshoot frame 0.25 s after the stop (hem swung
+  past, fold ridge on the trailing side) → final settle. No leg
+  penetration in any frame (min SDF above), folds form on the
+  trailing side mid-turn and relax. Known cloth residuals: the
+  hem stretches below its rest length under gravity (PBD at
+  k = 0.9 is not inextensible; hem ring y-span reaches −3.48
+  against a −2.93 pattern hem where it rests on the legs), and
+  with thickness-only self-collision, deep folds can interleave
+  in principle — not observed in this sequence.
+
+### Performance — measured, and the honest comparison with the post
+
+Step cost = Stopwatch around the `Step` calls only, this VM
+(shared vCPU), single-threaded unoptimised C# (no SIMD, no SoA),
+120 Hz substeps. Three full runs measured; ranges are run-to-run,
+not cherry-picked:
+
+| sim | particles / constraints | iterations | ms per step (120 Hz) | ms per 60 fps frame (2 steps) |
+|---|---|---|---|---|
+| soft tissue | 1,129 / 2,178 edges + rows | 3 | 0.30–0.35 | 0.61–0.69 |
+| cloth | 672 / 3,752 | 10 | 1.26–1.41 | 2.51–2.83 |
+| **one character, both** | | | | **≈ 3.1–3.5** |
+
+Against the post's labels, graded by what is actually comparable:
+
+- **Soft tissue, nominally under their 1.1 ms — not the same
+  problem.** Ours is a 1,129-particle SURFACE patch with springs
+  and row-area preservation; a production soft-tissue system is
+  volumetric (tetrahedral FEM/XPBD, full body, collision against
+  the skeleton). Their particle/element count is unknown, ours is
+  smaller and cheaper by construction. The number says our step
+  is the same order of magnitude as their label; it does not say
+  we matched their system.
+- **Cloth: we are ~1.4–1.6× their 1.8 ms label for ONE skirt,
+  where their label covers a 730-dancer system.** The gap is not
+  solver speed, it is their reuse strategy: 20 baked simulations
+  + 80 skinned variants amortised across the crowd, so the
+  marginal per-dancer cost is a skinning pass. We implemented no
+  baking, no skinning reuse, no LOD — one character, full sim.
+- **Crowd arithmetic for full simulation (our costs, 60 fps):**
+  at ≈3.3 ms per character per frame — whole 16.7 ms frame
+  budget: ~5 characters; a realistic 8 ms simulation budget:
+  ~2; stepping the cloth at 60 Hz instead of 120 (halves cloth
+  cost, total ≈2.0 ms): ~4 in 8 ms. Their 730 is three orders of
+  magnitude away and is reached by content reuse, not by a faster
+  solver; closing that gap is a baking/skinning pipeline
+  project, not a tuning pass. Recorded as such; nothing about
+  this round should be read as "crowd-ready".
+
+### Round-8 verdict
+
+Both targets work and are measured. The soft tissue passes its
+three acceptance tests exactly as specified (zero neutral
+deviation, strap press/bulge/recover, three-tier jiggle with
+monotone peaks). The cloth passes its motion sequence with no
+penetration, including the pinned ring once measured honestly.
+The round's real engineering content is the SDF sign saga:
+two plausible sign constructions failed in opposite directions
+and only per-point numeric probes separated them — the same
+lesson as round 7's unit errors, in a new place. Residuals are
+the jiggle stills' subtlety, quad-resolution spill wedges on the
+strap, cloth hem stretch, and thickness-only self-collision.
+Promotion of either system into the main pipeline (skinning,
+real skeletal animation driving the anchors, Godot) is unchanged
+future work, not started here.

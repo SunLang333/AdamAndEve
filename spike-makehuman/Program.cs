@@ -146,6 +146,31 @@ if (args.Length > 0 && args[0] == "diag7e")
     Diag7e.Run(root, Path.Combine(repoRoot, "assets", "makehuman"));
     return;
 }
+if (args.Length > 0 && args[0] == "diag8d")
+{
+    Diag8d.Run(root, Path.Combine(repoRoot, "assets", "makehuman"));
+    return;
+}
+if (args.Length > 0 && args[0] == "round8")
+{
+    Round8.Run(root, Path.Combine(repoRoot, "assets", "makehuman"));
+    return;
+}
+if (args.Length > 0 && args[0] == "diag8c")
+{
+    Diag8c.Run(root, Path.Combine(repoRoot, "assets", "makehuman"));
+    return;
+}
+if (args.Length > 0 && args[0] == "diag8b")
+{
+    Diag8b.Run(root, Path.Combine(repoRoot, "assets", "makehuman"));
+    return;
+}
+if (args.Length > 0 && args[0] == "diag8")
+{
+    Diag8.Run(root, Path.Combine(repoRoot, "assets", "makehuman"));
+    return;
+}
 if (args.Length > 0 && args[0] == "round7")
 {
     Round7.Run(root, Path.Combine(repoRoot, "assets", "makehuman"));
