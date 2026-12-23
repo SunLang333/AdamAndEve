@@ -1562,3 +1562,227 @@ strap, cloth hem stretch, and thickness-only self-collision.
 Promotion of either system into the main pipeline (skinning,
 real skeletal animation driving the anchors, Godot) is unchanged
 future work, not started here.
+
+## Round 9 — face + hair to a standard that survives a portrait-distance look
+
+Brief (2026-12-23): five targets — hair into the portrait pipeline,
+identity faces, an eye upgrade, the skin mid-frequency band, and
+the ankle white band. Acceptance is portrait-distance headshots
+(front + three-quarter) standing up to inspection, benchmarked
+against the MH default and our own round-7 faces, not against
+MetaHuman's scan-grade marketing renders. Five full pipeline
+runs were made (plus diagnostic renders); the verdicts below
+are from looking at the final renders, not from the numbers alone.
+Sheet: `contact-sheet-round9.png`; frames in `renders9/`;
+diagnostics in `renders9/diag/`.
+
+### 1. Hair into the portrait pipeline — done, with residuals
+
+Round 4's groom had never been merged into the portrait path; both
+figures were bald in `full-body-current.png`. Round9.BuildChar now
+runs the groom + HairSim + cap for both specs and every head view
+carries hair.
+
+- Adam (crop, 1,700 guide strands): 1,672 strands after culling,
+  face-blocker particles 0, settle Δ 0.001, collision violations 0.
+- Eve (side part, Length overridden to 3.30 dm): 2,398 strands,
+  face-blocker particles 0 by the zone measure; shoulder line
+  y 5.25 dm, median tip y 4.79, **1,689/2,398 tips below the
+  shoulder line**, lowest tip y 3.58 (1.67 dm past the shoulder).
+  Round 4's 2.30 dm read as a bob because the held arc ate the
+  length; 3.30 dm reads as long hair in front, three-quarter and
+  back views. Residuals carried over from round 4's sim, not
+  regressions: settle Δ 0.135 (not fully converged) and 1,439
+  collision violations in the long-hair sim.
+- One self-inflicted wound, found by looking: a widened stray-cull
+  rule added this round (cheek-streak hunting) used a symmetric
+  window around EyeY and ate Adam's entire fringe — 95 of 99 culls
+  (Diag9e, per-rule counters). The fringe hangs in front of the
+  forehead inside that band. The window is now capped at
+  EyeY + 0.10; culls returned to 28 (Adam) / 2 (Eve). The Eve cheek
+  streak the rule was hunting turned out not to be a strand at all
+  (it survived every cull configuration); at zoom it is a small
+  dotted card patch at the temple hairline — recorded as a
+  residual, not chased further this round.
+- Hairline junction remains the weakest area on both heads: cap
+  alpha edge + card roots leave small pale notches at the fringe
+  line (Adam) and a thin pale strip (Eve). Same artefact class as
+  round 4, smaller than the bald state it replaces.
+
+### 2. Identity faces — done
+
+OurParams.Adam9 / Eve9, authored in opposite directions on the
+bone axes (full parameter sets in OurParams.cs):
+
+- Adam9 — rectangular head (HeadShape −0.55, HeadOval off), wide
+  bony jaw (JawWidth +0.55, ChinBones +0.40), brow ridge
+  (BrowRidgeOwn +0.70 after the iteration-2 trim), wider eye
+  spacing (+0.18), long projected nose with a hump (+0.30/+0.30/
+  +0.22), hollow cheeks (CheekVolume −0.25) under strong cheek
+  bones (+0.50), thin lips (−0.30), own-noise asymmetry 0.8.
+- Eve9 — oval head (+0.35/+0.40), high cheek bones (+0.60) with
+  full apples (+0.65), narrow jaw (−0.45), small recessed chin
+  (−0.25/−0.25), closer larger eyes (−0.12/+0.30), short narrow
+  upturned nose (−0.30 width, +0.35 point, −0.15 length), fuller
+  lips (+0.40 after the iteration-2 trim from +0.50, CupidBow
+  +0.30), asymmetry 0.65.
+
+Side-by-side with the round-7 faces in the sheet, the two are
+visibly different people and neither is the MH average; the
+differences read in bone structure (jaw width, cheek volume, eye
+spacing, nose) before they read in surface detail. Not pushed
+toward a beautified template in either case.
+
+### 3. Eyes — repaint done; Adam's lid fixed by parameters
+
+IrisPaint repaints both eye textures at 2048² on the original UV
+layout (discs detected from the source with EyeFit's own
+saturation classifier: green R≈100 px, brown R≈112 px at 1024):
+~1,150 radial fibre strokes per iris with per-stroke value/hue
+jitter (widened to 0.60–1.45 in iteration 2), 40 crypt wedges, a
+zigzag collarette at t≈0.44, a limbal ring (softened to a 0.8 mix
+in iteration 2 — the first version read as a doll-like hard ring),
+warm flecked sclera with fine veins, and the pupil at 0.32 of the
+iris diameter (the MH original is ≈0.44 — oversized; a radial
+saturation profile of the source confirms its saturated zone ends
+at r≈125–130 px with the pupil hole at ≈55 px). EyeFit's
+self-correcting remap (it measures the painted disc and rescales
+to the anatomical 12.4 mm) means the smaller painted pupil lands
+as intended rather than shrinking the iris.
+
+Close-ups (sheet rows 2–3): the new irises show radial structure
+and a darker rim where the old ones are flat photo discs; the win
+is clearest in the pupil size and in Adam's. Honest limit: at
+extreme close-up the painted iris still reads slightly graphic
+against a photo texture — it is better than the flat disc it
+replaces, not equal to a scanned iris. Brown-side caveat: the
+source's dark disc opposite the iris (detected on the green
+texture, R=64 px) was not detected on the brown texture, so the
+brown repaint carries no corresponding dark disc; nothing in the
+renders exposes it.
+
+Adam's heavy eyelid was a parameter problem and was fixed as one:
+EyeSize 0.10 → 0.25 (round ≤8 value → Eve's magnitude), plus
+EyeHeight +0.30, BrowShift −0.25 → −0.08, BrowRidgeOwn 0.85 →
+0.70, EyeBag 0.15 → 0.05. Iteration 1 (EyeSize alone) still read
+half-asleep; the combination opens the eye fully in front and
+three-quarter views. Note the heaviness itself is pre-existing
+pipeline state — the round-7 Adam baseline shows the same
+lid-covered iris — not something round 9 introduced.
+
+### 4. Mid-frequency skin band — done, deliberately subtle
+
+MidDetail adds the missing 0.5–3 mm band alongside round 6's
+0.1–0.5 mm detail set: same 512² tiling (26×, ≈23 mm tiles) with
+periodic-noise undulation at ≈5.8/2.6/1.35 mm wavelengths, 380
+sparse large pores (Ø 0.45–0.85 mm, elliptical, freely placed —
+not a lattice) and 46 random-walk fine lines, modulating normal,
+roughness and albedo together. Renderer6 weights it by region
+(MidRegionWeight): baseline 0.30, forehead 0.55, cheek apples
+0.85, nose + alae 0.80 (trimmed from 1.00 — at 1.00 the nose read
+crusty/pitted in the cheek close-up), jaw capped 0.35;
+MidStrength 0.75 (trimmed from 0.85 in the same pass).
+
+Cheek close-up off/on pair is in the sheet (row 3). The honest
+verdict: the band is there and the surface is less uniformly
+printed than round 7's, but at portrait distance the difference
+is subtle — the 2.5×-class differences live at close-up range.
+This target is a texture-resolution-bound improvement, not a
+transformation; recorded as such.
+
+### 5. The ankle band — root cause was the UV seam collapse, not SSS, not the texture
+
+The brief's premise (thin-geometry SSS over-transmission) is
+wrong, and so were this round's first two texture-side theories.
+The correction is recorded here in full because the parent brief
+to the user had already repeated the SSS guess.
+
+What the band is not:
+- Not SSS. Diag9 measured the ankle: curvature radius is the
+  120 mm flat default, thickness 0, SkinOptics delta ratio
+  ≈ (0.50, 0.51, 0.51) — neutral. The band is unchanged with SSS
+  off and in an albedo-only render, and absent in a flat clay
+  render. It lives in texture sampling.
+- Not island-edge bleed (first texture theory). The front-ankle
+  quads' UVs are small and deep inside the foot island; coverage
+  padding changed nothing.
+- Not an unpainted strip island (second texture theory). A
+  region-paint experiment (foot9b-regions.png) put the strap's
+  lower edge in a thin zigzag strip (u 0.326–0.352, v 0.095–0.169)
+  whose texels are flat pale — but repainting that strip's exact
+  footprint (9,233 texels, fix_diffuse pass) changed nothing, and
+  a colour-threshold mask only blotched the foot dorsum (pale foot
+  skin is within colour distance 0.10 of the background tone, so
+  colour cannot separate feather/strip from skin).
+
+The experiment chain that cornered it (all in renders9/diag/):
+region paints bisecting the atlas by colour
+(foot9b-regions / -strippaint / -restc / -teethpaint) showed the
+strap's teeth sampling u 0.356–0.48 — a region containing no
+ankle quads at all by centroid — and a vertex-tint render
+(foot9b-tintclass.png, each vertex tinted by its own UV) showed
+the ankle's UV field sweeping smoothly across the atlas gap. The
+mechanism: **MhMesh.LoadObj collapses UVs to one per position
+vertex ("first vt wins"), but base.obj declares 2,262 vertices
+with more than one vt — the UV seams** (126 of them in the ankle
+zone alone, e.g. vert 6371 with UVs (0.043, 0.166) and
+(0.137, 0.145)). A collapsed seam vertex makes the quads on one
+side interpolate UVs across the atlas to the other island; at the
+ankle the far island is separated by background and the pale
+strip, so the seam ring renders as a pale strap with the islands'
+stepped outline. Per-corner OBJ data never shows this (each face
+is clean), which is why static UV analysis kept missing it.
+
+The fix (SeamSplit.cs): MhMesh now also stores per-corner UVs
+(QuadCornerUvs); SeamSplit rebuilds the render mesh over
+(vertex, corner-UV) pairs — 14,906 render verts for the portrait
+body+helpers set, 1,149 source verts split — and expands the
+attached per-vertex arrays (tint / thickness / curvature)
+through the split. Two integration details mattered:
+- Smooth normals are computed on the unsplit topology and carried
+  across (RenderMesh.Normals, honoured by Renderer6 when
+  present). Without this, split verts average only their own
+  side's faces and every seam becomes a shading seam — visible
+  as stepped facets across the forehead, whose island boundary
+  crosses it.
+- Anything consuming the body mesh's Positions as mesh-indexed
+  breaks silently after a split. RenderFull's skirt did exactly
+  that (ClothSim.Build fed split positions as the body reference
+  → shredded skirt); Built now carries the true morph positions
+  (Built.Pos) and the skirt settles at minSdf 0.045 again, the
+  round-8 invariant.
+
+Result: foot-before/foot-after in the sheet — the strap is gone
+in albedo-only and full-material renders, on both feet and both
+figures (full-body portrait). SSS controls are untouched and
+shown: ear and chest before/after pairs are identical in
+translucency, because the fix changes UV interpolation only. A
+faint tone step remains exactly at the ankle seam (the two
+islands' painted skin differs slightly) — it reads as an ankle
+crease and is the correct hard-seam behaviour. The same collapse
+affects every UV seam in the body (wrists, neck, waist, fingers);
+the split repairs all of them at once, though the ankle was the
+only one crossing unpainted atlas. Rounds 1–8 renders all carry
+the defect; only the ankle made it visible.
+
+### Round-9 verdict
+
+Against the round's own bar — headshots that hold up at portrait
+distance, a clear step over the MH default and over round 7 —
+the five targets land as follows: hair in the pipeline for both
+figures with Eve's length actually past the shoulders (measured,
+not eyeballed); two faces that read as two specific people; eyes
+with structure and an anatomical pupil, and Adam's lid heaviness
+removed by parameters; a mid band that is real but subtle at
+portrait distance (close-up evidence in the sheet); and the ankle
+band eliminated at its actual root cause, which also repairs
+every other UV seam in the body. Residuals, plainly: the hairline
+junction (cap edge + card roots) is still the weakest area on
+both heads; card-rendering ceilings from round 4 persist (helmet
+mass from behind, zigzag card tips at the jaw/neck, one dotted
+temple card patch on Eve); Eve's long-hair sim keeps round 4's
+settle/collision residuals; the mouth's slight teeth sliver at
+neutral is pre-existing pipeline state, untouched by this round.
+Not pushed to GitHub (the main chat publishes). Nothing here
+should be read as game-ready; it is a portrait-distance step,
+verified by looking at every delivered frame.

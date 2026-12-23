@@ -151,6 +151,36 @@ if (args.Length > 0 && args[0] == "diag8d")
     Diag8d.Run(root, Path.Combine(repoRoot, "assets", "makehuman"));
     return;
 }
+if (args.Length > 0 && args[0] == "round9")
+{
+    Round9.Run(root, Path.Combine(repoRoot, "assets", "makehuman"));
+    return;
+}
+if (args.Length > 0 && args[0] == "diag9e")
+{
+    Diag9e.Run(root, Path.Combine(repoRoot, "assets", "makehuman"));
+    return;
+}
+if (args.Length > 0 && args[0] == "diag9d")
+{
+    Diag9d.Run(root, Path.Combine(repoRoot, "assets", "makehuman"));
+    return;
+}
+if (args.Length > 0 && args[0] == "diag9b")
+{
+    Diag9b.Run(root, Path.Combine(repoRoot, "assets", "makehuman"));
+    return;
+}
+if (args.Length > 0 && args[0] == "diag9")
+{
+    Diag9.Run(root, Path.Combine(repoRoot, "assets", "makehuman"));
+    return;
+}
+if (args.Length > 0 && args[0] == "portrait")
+{
+    Portrait.Run(root, Path.Combine(repoRoot, "assets", "makehuman"));
+    return;
+}
 if (args.Length > 0 && args[0] == "round8")
 {
     Round8.Run(root, Path.Combine(repoRoot, "assets", "makehuman"));

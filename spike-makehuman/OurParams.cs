@@ -65,6 +65,18 @@ public static class OurParams
         ["Temple"] = new[] { "forehead/forehead-temple" },
         ["HeadFat"] = new[] { "head/head-fat" },
         ["EarSize"] = new[] { "ears/l-ear-scale", "ears/r-ear-scale" },
+        // Round 9: identity vocabulary (stems verified against the
+        // shipped target files 2026-12-23).
+        ["NoseHump"] = new[] { "nose/nose-hump" },
+        ["NoseBaseWidth"] = new[] { "nose/nose-width3" },
+        ["NoseVolume"] = new[] { "nose/nose-volume" },
+        ["ChinCleft"] = new[] { "chin/chin-cleft" },
+        ["ChinBones"] = new[] { "chin/chin-bones" },
+        ["JawDrop"] = new[] { "chin/chin-jaw-drop" },
+        ["CheekInner"] = new[] { "cheek/l-cheek-inner", "cheek/r-cheek-inner" },
+        ["CupidBow"] = new[] { "mouth/mouth-cupidsbow" },
+        ["Philtrum"] = new[] { "mouth/mouth-philtrum-volume" },
+        ["ForeheadNubian"] = new[] { "forehead/forehead-nubian" },
     };
 
     public static float[] BuildPositions(MhMesh mesh, CharSpec spec)
@@ -85,10 +97,23 @@ public static class OurParams
         AddDirectional(list, spec.Get("NosePoint"), "nose/nose-point-up", "nose/nose-point-down");
         AddDirectional(list, spec.Get("MouthCorners"), "mouth/mouth-angles-up", "mouth/mouth-angles-down");
         AddDirectional(list, spec.Get("BrowShift"), "eyebrows/eyebrows-trans-up", "eyebrows/eyebrows-trans-down");
+        // Round 9 directional additions.
+        AddDirectionalMulti(list, spec.Get("EyeDist"),
+            new[] { "eyes/l-eye-trans-out", "eyes/r-eye-trans-out" },
+            new[] { "eyes/l-eye-trans-in", "eyes/r-eye-trans-in" });
+        AddDirectional(list, spec.Get("NoseCurve"), "nose/nose-curve-convex", "nose/nose-curve-concave");
+        AddDirectional(list, spec.Get("ForeheadSlope"), "forehead/forehead-trans-backward", "forehead/forehead-trans-forward");
         // Head shape is categorical in MH: positive = round, negative = rectangular.
         double hs = spec.Get("HeadShape");
         if (hs > 0.01) list.Add((TargetLib.Get("head/head-round"), hs));
         else if (hs < -0.01) list.Add((TargetLib.Get("head/head-rectangular"), -hs));
+        // Round 9 categorical head shapes (positive-only targets).
+        double ho = spec.Get("HeadOval");
+        if (ho > 0.01) list.Add((TargetLib.Get("head/head-oval"), ho));
+        double hd = spec.Get("HeadDiamond");
+        if (hd > 0.01) list.Add((TargetLib.Get("head/head-diamond"), hd));
+        double ht = spec.Get("HeadTriangular");
+        if (ht > 0.01) list.Add((TargetLib.Get("head/head-invertedtriangular"), ht));
 
         var pos = mesh.ApplyTargets(list.ToArray());
         ApplyOwnOffsets(mesh, pos, spec);
@@ -100,6 +125,13 @@ public static class OurParams
     {
         if (v > 0.01) list.Add((TargetLib.Get(posPath), v));
         else if (v < -0.01) list.Add((TargetLib.Get(negPath), -v));
+    }
+
+    private static void AddDirectionalMulti(List<(Dictionary<int, (float X, float Y, float Z)>, double)> list,
+        double v, string[] posPaths, string[] negPaths)
+    {
+        if (v > 0.01) foreach (string p in posPaths) list.Add((TargetLib.Get(p), v));
+        else if (v < -0.01) foreach (string p in negPaths) list.Add((TargetLib.Get(p), -v));
     }
 
     /// <summary>
@@ -177,6 +209,60 @@ public static class OurParams
             ["EyeSize"] = 0.25, ["LipFullness"] = 0.45, ["CheekBones"] = 0.30,
             ["CheekApple"] = 0.55, ["MouthWidth"] = -0.10, ["NoseWidth"] = -0.20,
             ["BridgeOwn"] = 0.30, ["ChinProminent"] = -0.10, ["Asymmetry"] = 0.7,
+        },
+        Detail = new DetailParams(0.55, 0.55, 0.60, 0.0, 0.35, 202),
+        Hair = HairParams.LongDark(202),
+    };
+
+    // ---------- Round 9: identity faces ----------
+    // Rounds 2–8 Adam/Eve sat within ±0.35 of the MH average on almost
+    // every axis and read as "the average face". These two are authored
+    // as specific people, in opposite directions on the bone axes:
+    //   Adam9 — rectangular head, wide bony jaw, strong brow ridge,
+    //           longer humped nose, wide-set eyes, hollow bony cheeks,
+    //           thin lips, prominent chin.
+    //   Eve9  — oval head, high cheekbones with full apples, narrow
+    //           jaw, small recessed chin, closer-set larger eyes,
+    //           short narrow upturned nose, full lips, taller forehead.
+    // Neither leans on the "beautified average" axes (symmetry is kept
+    // imperfect via the own-noise asymmetry field in both).
+
+    public static CharSpec Adam9() => new()
+    {
+        Name = "adam9-ours", Sex = 1.0, Eye = "brown",
+        Named = new()
+        {
+            ["HeadShape"] = -0.55, ["JawWidth"] = 0.55, ["ChinBones"] = 0.40,
+            ["ChinProminent"] = 0.35, ["ChinForward"] = 0.30, ["JawDrop"] = 0.15,
+            ["BrowRidgeOwn"] = 0.70, ["BrowShift"] = -0.08,
+            ["EyeSize"] = 0.25, ["EyeDist"] = 0.18, ["EyeBag"] = 0.05, ["EyeHeight"] = 0.30,
+            ["NoseLength"] = 0.30, ["NoseProjection"] = 0.30, ["NoseWidth"] = 0.10,
+            ["NoseHump"] = 0.22, ["BridgeOwn"] = 0.25, ["NoseVolume"] = 0.15,
+            ["CheekBones"] = 0.50, ["CheekVolume"] = -0.25, ["CheekApple"] = 0.05,
+            ["LipFullness"] = -0.30, ["MouthWidth"] = 0.10, ["MouthCorners"] = -0.10,
+            ["ForeheadVert"] = -0.10, ["Temple"] = -0.20, ["EarSize"] = 0.10,
+            ["Asymmetry"] = 0.8,
+        },
+        Detail = new DetailParams(0.7, 0.6, 0.12, 0.75, 0.2, 101),
+        Hair = HairParams.ShortDark(101),
+    };
+
+    public static CharSpec Eve9() => new()
+    {
+        Name = "eve9-ours", Sex = 0.0, Eye = "green",
+        Named = new()
+        {
+            ["HeadShape"] = 0.35, ["HeadOval"] = 0.40,
+            ["CheekBones"] = 0.60, ["CheekApple"] = 0.65, ["CheekVolume"] = 0.10,
+            ["JawWidth"] = -0.45, ["ChinHeight"] = -0.25, ["ChinProminent"] = -0.25,
+            ["ChinForward"] = -0.10,
+            ["EyeSize"] = 0.30, ["EyeDist"] = -0.12, ["EyeHeight"] = 0.15,
+            ["NoseWidth"] = -0.30, ["NoseBaseWidth"] = -0.25, ["NosePoint"] = 0.35,
+            ["NoseLength"] = -0.15, ["BridgeOwn"] = 0.15, ["NoseProjection"] = 0.05,
+            ["LipFullness"] = 0.40, ["CupidBow"] = 0.30, ["MouthWidth"] = -0.05,
+            ["MouthCorners"] = 0.08,
+            ["ForeheadVert"] = 0.15, ["Temple"] = 0.10, ["BrowShift"] = 0.15,
+            ["Asymmetry"] = 0.65,
         },
         Detail = new DetailParams(0.55, 0.55, 0.60, 0.0, 0.35, 202),
         Hair = HairParams.LongDark(202),

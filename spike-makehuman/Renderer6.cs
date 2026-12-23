@@ -61,7 +61,13 @@ public sealed record FragMat6(
     PngTexture? DetailRoughTex = null,
     PngTexture? DetailAlbedoTex = null,
     double DetailTile = 26.0,
-    double DetailStrength = 1.0);
+    double DetailStrength = 1.0,
+    // Round 9, task 4: mid-frequency detail band (0.5–3 mm), sampled on
+    // the same wrapped second UV set, weighted per anatomical region.
+    PngTexture? MidNormalTex = null,
+    PngTexture? MidRoughTex = null,
+    PngTexture? MidAlbedoTex = null,
+    double MidStrength = 0.0);
 
 /// <summary>Round-6 renderer: Renderer3's rasteriser (same camera model,
 /// same key/fill/back directions so rounds stay comparable) with the
@@ -108,22 +114,33 @@ public static class Renderer6
         foreach (var (mesh, matFor) in layers)
         {
             var pos = mesh.Positions;
-            var normals = new double[mesh.VertexCount * 3];
             var tris = new List<(int A, int B, int C, string G)>();
             for (int q = 0; q < mesh.QuadCount; q++)
             {
                 int a = mesh.Quads[q * 4], b = mesh.Quads[q * 4 + 1], c = mesh.Quads[q * 4 + 2], d = mesh.Quads[q * 4 + 3];
                 tris.Add((a, b, c, mesh.Groups[q])); tris.Add((a, c, d, mesh.Groups[q]));
             }
-            foreach (var (a, b, c, _) in tris)
+            // Round 9: a mesh may carry precomputed smooth normals
+            // (SeamSplit computes them on the unsplit topology so
+            // UV-seam duplicates shade identically); otherwise
+            // accumulate face normals per vertex as before.
+            var normals = new double[mesh.VertexCount * 3];
+            if (mesh.Normals is not null)
             {
-                var ab = Sub(P(pos, b), P(pos, a)); var ac = Sub(P(pos, c), P(pos, a)); var n = Cross(ab, ac);
-                foreach (int v in new[] { a, b, c }) { normals[v * 3] += n.X; normals[v * 3 + 1] += n.Y; normals[v * 3 + 2] += n.Z; }
+                for (int i = 0; i < normals.Length; i++) normals[i] = mesh.Normals[i];
             }
-            for (int v = 0; v < mesh.VertexCount; v++)
+            else
             {
-                double len = Math.Sqrt(normals[v * 3] * normals[v * 3] + normals[v * 3 + 1] * normals[v * 3 + 1] + normals[v * 3 + 2] * normals[v * 3 + 2]);
-                if (len > 1e-12) { normals[v * 3] /= len; normals[v * 3 + 1] /= len; normals[v * 3 + 2] /= len; }
+                foreach (var (a, b, c, _) in tris)
+                {
+                    var ab = Sub(P(pos, b), P(pos, a)); var ac = Sub(P(pos, c), P(pos, a)); var n = Cross(ab, ac);
+                    foreach (int v in new[] { a, b, c }) { normals[v * 3] += n.X; normals[v * 3 + 1] += n.Y; normals[v * 3 + 2] += n.Z; }
+                }
+                for (int v = 0; v < mesh.VertexCount; v++)
+                {
+                    double len = Math.Sqrt(normals[v * 3] * normals[v * 3] + normals[v * 3 + 1] * normals[v * 3 + 1] + normals[v * 3 + 2] * normals[v * 3 + 2]);
+                    if (len > 1e-12) { normals[v * 3] /= len; normals[v * 3 + 1] /= len; normals[v * 3 + 2] /= len; }
+                }
             }
 
             (double X, double Y, double Z) P2(int v) => P(pos, v);
@@ -147,7 +164,7 @@ public static class Renderer6
 
                 (double X, double Y, double Z) T = (0, 0, 0), B = (0, 0, 0);
                 bool hasFrame = false;
-                if ((mat.NormalTex is not null && mat.NormalStrength > 0) || mat.MicroNormalTex is not null || mat.DetailNormalTex is not null)
+                if ((mat.NormalTex is not null && mat.NormalStrength > 0) || mat.MicroNormalTex is not null || mat.DetailNormalTex is not null || mat.MidNormalTex is not null)
                 {
                     double detS = area;
                     var dPdx = Mul(Sub(Mul(Sub(vb, va), y2 - y0), Mul(Sub(vc, va), y1 - y0)), 1 / detS);
@@ -223,34 +240,66 @@ public static class Renderer6
                     (double X, double Y, double Z) detailNt = (0, 0, 1);
                     bool haveDetailN = false;
                     double dRoughMul = 1.0;
-                    if (mat.DetailNormalTex is not null || mat.DetailRoughTex is not null || mat.DetailAlbedoTex is not null)
+                    if (mat.DetailNormalTex is not null || mat.DetailRoughTex is not null || mat.DetailAlbedoTex is not null
+                        || mat.MidNormalTex is not null || mat.MidRoughTex is not null || mat.MidAlbedoTex is not null)
                     {
                         double dcx = wp.X - frame.Centre.X, dcy = wp.Y - frame.Centre.Y, dcz = wp.Z - frame.Centre.Z;
                         double dcen = Math.Sqrt(dcx * dcx + dcy * dcy + dcz * dcz);
                         double mHead = Math.Clamp((frame.Radius * 1.55 - dcen) / (frame.Radius * 0.45), 0, 1);
                         double mNeck = Math.Clamp((wp.Y - (frame.Chin.Y - 0.95)) / 0.85, 0, 1);
                         dMask = mHead * mNeck * mat.DetailStrength;
-                        if (dMask > 0.003)
+                        if (dMask > 0.003 || mat.MidStrength > 0)
                         {
                             double du = u * mat.DetailTile, dv = v * mat.DetailTile;
                             du -= Math.Floor(du); dv -= Math.Floor(dv);
-                            if (mat.DetailAlbedoTex is not null)
+                            if (dMask > 0.003)
                             {
-                                var da = mat.DetailAlbedoTex.SampleRaw(du, dv);
-                                double mul = 0.90 + 0.20 * da.R;
-                                mul = 1 + (mul - 1) * dMask;
-                                albedo = (albedo.R * mul, albedo.G * mul, albedo.B * mul);
+                                if (mat.DetailAlbedoTex is not null)
+                                {
+                                    var da = mat.DetailAlbedoTex.SampleRaw(du, dv);
+                                    double mul = 0.90 + 0.20 * da.R;
+                                    mul = 1 + (mul - 1) * dMask;
+                                    albedo = (albedo.R * mul, albedo.G * mul, albedo.B * mul);
+                                }
+                                if (mat.DetailRoughTex is not null)
+                                {
+                                    var dr = mat.DetailRoughTex.SampleRaw(du, dv);
+                                    dRoughMul = 1 + ((0.82 + 0.36 * dr.R) - 1) * dMask;
+                                }
+                                if (mat.DetailNormalTex is not null)
+                                {
+                                    var dn = mat.DetailNormalTex.SampleRaw(du, dv);
+                                    detailNt = ((dn.R * 2 - 1) * dMask, (dn.G * 2 - 1) * dMask, Math.Max(0.05, dn.B * 2 - 1));
+                                    haveDetailN = true;
+                                }
                             }
-                            if (mat.DetailRoughTex is not null)
+                            // Round 9 mid band: same wrapped UV set, but
+                            // the weight is anatomical (nose wings >
+                            // cheeks > forehead > chin), not global.
+                            double wMid = mHead * mNeck * mat.MidStrength * MidRegionWeight(wp, frame);
+                            if (wMid > 0.003)
                             {
-                                var dr = mat.DetailRoughTex.SampleRaw(du, dv);
-                                dRoughMul = 1 + ((0.82 + 0.36 * dr.R) - 1) * dMask;
-                            }
-                            if (mat.DetailNormalTex is not null)
-                            {
-                                var dn = mat.DetailNormalTex.SampleRaw(du, dv);
-                                detailNt = ((dn.R * 2 - 1) * dMask, (dn.G * 2 - 1) * dMask, Math.Max(0.05, dn.B * 2 - 1));
-                                haveDetailN = true;
+                                if (mat.MidAlbedoTex is not null)
+                                {
+                                    var ma = mat.MidAlbedoTex.SampleRaw(du, dv);
+                                    double mul = 1 + (ma.R - 0.5) * 0.55 * wMid;
+                                    albedo = (albedo.R * mul, albedo.G * mul, albedo.B * mul);
+                                }
+                                if (mat.MidRoughTex is not null)
+                                {
+                                    var mr = mat.MidRoughTex.SampleRaw(du, dv);
+                                    dRoughMul *= 1 + (mr.R - 0.5) * 0.55 * wMid;
+                                }
+                                if (mat.MidNormalTex is not null)
+                                {
+                                    var mn = mat.MidNormalTex.SampleRaw(du, dv);
+                                    (double X, double Y, double Z) mnt =
+                                        ((mn.R * 2 - 1) * wMid, (mn.G * 2 - 1) * wMid, Math.Max(0.05, mn.B * 2 - 1));
+                                    detailNt = haveDetailN
+                                        ? (detailNt.X + mnt.X, detailNt.Y + mnt.Y, detailNt.Z * mnt.Z)
+                                        : mnt;
+                                    haveDetailN = true;
+                                }
                             }
                         }
                     }
@@ -557,6 +606,39 @@ public static class Renderer6
         double spec = Math.Pow(SinBetween(T, H), 110) * 0.32 * (0.25 + 0.75 * diffK) * specTint;
         double shade = 0.30 + 0.85 * diffK + 0.30 * diffF;
         return (albedo.R * shade + spec, albedo.G * shade + spec, albedo.B * shade + spec);
+    }
+
+    /// <summary>Round 9: anatomical weight for the mid-frequency detail
+    /// band. Nose wings carry the strongest mid structure (pore size
+    /// and sebaceous variation peak there), cheeks medium, forehead
+    /// lighter and smoother, chin/jaw weakest. Smooth falloffs only —
+    /// no hard region borders. Returns 0..1 before the caller's
+    /// strength and head/neck masks are applied.</summary>
+    private static double MidRegionWeight((double X, double Y, double Z) wp, HeadFrame f)
+    {
+        double D((double X, double Y, double Z) a) =>
+            Math.Sqrt((wp.X - a.X) * (wp.X - a.X) + (wp.Y - a.Y) * (wp.Y - a.Y) + (wp.Z - a.Z) * (wp.Z - a.Z));
+        double Fall(double d, double r)
+        {
+            double t = Math.Clamp(1 - d / r, 0, 1);
+            return t * t * (3 - 2 * t);
+        }
+        double w = 0.30;
+        // Forehead band: above the brows, front of the head.
+        double fhBand = Math.Clamp((wp.Y - (f.EyeY + 0.18)) / 0.30, 0, 1)
+                      * Math.Clamp(((f.EyeY + 1.10) - wp.Y) / 0.30, 0, 1)
+                      * Math.Clamp((wp.Z - (f.Centre.Z - 0.15)) / 0.30, 0, 1);
+        w = Math.Max(w, 0.55 * fhBand);
+        // Cheek apples.
+        double cheek = Math.Min(
+            D((f.Centre.X - 0.46, f.EyeY - 0.27, f.Centre.Z + 0.44)),
+            D((f.Centre.X + 0.46, f.EyeY - 0.27, f.Centre.Z + 0.44)));
+        w = Math.Max(w, 0.85 * Fall(cheek, 0.58));
+        // Nose + wings: the strongest mid band on the face.
+        w = Math.Max(w, 0.80 * Fall(D(f.NoseTip), 0.50));
+        // Chin/jaw: weakest.
+        if (wp.Y < f.Mouth.Y - 0.05) w = Math.Min(w, 0.35);
+        return w;
     }
 
     private static byte Gamma(double linear) => (byte)Math.Clamp(Math.Pow(Math.Max(0, linear), 1 / 2.2) * 255, 0, 255);

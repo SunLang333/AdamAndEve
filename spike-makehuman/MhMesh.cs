@@ -15,6 +15,11 @@ public sealed class MhMesh
     public required float[] Uvs;                // uv per vertex (first vt wins; base.obj is 1:1 enough for a spike)
     public required int[] QuadIndices;          // 4 vertex indices per face
     public required string[] QuadGroups;        // group name per face
+    // Per-corner UVs exactly as the OBJ declares them (4 uv pairs
+    // per quad, aligned with QuadIndices). 2,262 base-mesh vertices
+    // carry more than one vt (UV seams); the collapsed Uvs above
+    // lose that, which is what SeamSplit repairs at render time.
+    public required float[] QuadCornerUvs;
     public int VertexCount => Positions.Length / 3;
     public int QuadCount => QuadIndices.Length / 4;
 
@@ -24,6 +29,7 @@ public sealed class MhMesh
         var uv = new List<float>();
         var vertUv = new Dictionary<int, int>();
         var quads = new List<int>();
+        var cornerTi = new List<int>();
         var groups = new List<string>();
         string group = "";
         foreach (var raw in File.ReadLines(path))
@@ -49,7 +55,12 @@ public sealed class MhMesh
                         int vi = int.Parse(parts[0], CultureInfo.InvariantCulture) - 1;
                         quads.Add(vi);
                         if (parts.Length > 1 && parts[1].Length > 0)
-                            vertUv.TryAdd(vi, int.Parse(parts[1], CultureInfo.InvariantCulture) - 1);
+                        {
+                            int ti = int.Parse(parts[1], CultureInfo.InvariantCulture) - 1;
+                            vertUv.TryAdd(vi, ti);
+                            cornerTi.Add(ti);
+                        }
+                        else cornerTi.Add(-1);
                     }
                     groups.Add(group);
                     break;
@@ -61,7 +72,18 @@ public sealed class MhMesh
             uvArr[vi * 2] = uv[ti * 2];
             uvArr[vi * 2 + 1] = uv[ti * 2 + 1];
         }
-        return new MhMesh { Positions = pos.ToArray(), Uvs = uvArr, QuadIndices = quads.ToArray(), QuadGroups = groups.ToArray() };
+        var cornerUvArr = new float[cornerTi.Count * 2];
+        for (int i = 0; i < cornerTi.Count; i++)
+        {
+            if (cornerTi[i] < 0) continue;
+            cornerUvArr[i * 2] = uv[cornerTi[i] * 2];
+            cornerUvArr[i * 2 + 1] = uv[cornerTi[i] * 2 + 1];
+        }
+        return new MhMesh
+        {
+            Positions = pos.ToArray(), Uvs = uvArr, QuadIndices = quads.ToArray(),
+            QuadGroups = groups.ToArray(), QuadCornerUvs = cornerUvArr,
+        };
     }
 
     /// <summary>

@@ -14,6 +14,7 @@ public sealed class RenderMesh
     public float[]? VertexScalar;      // round 3: per-vertex scalar (skin thickness for SSS transmission)
     public float[]? VertexScalar2;     // round 5: per-vertex scalar 2 (radius of curvature, mm, for the pre-integrated SSS LUT)
     public float[]? VertexDir;         // round 3: per-vertex direction (hair strand tangent for Kajiya-Kay)
+    public float[]? Normals;           // round 9: precomputed smooth normals (SeamSplit carries them across UV-seam splits); renderer accumulates its own when null
     public int VertexCount => Positions.Length / 3;
     public int QuadCount => Quads.Length / 4;
 
@@ -31,7 +32,7 @@ public sealed class RenderMesh
 
     /// <summary>Same geometry, different positions (a morph result). UVs/groups shared.</summary>
     public RenderMesh WithPositions(float[] pos) =>
-        new() { Positions = pos, Uvs = Uvs, Quads = Quads, Groups = Groups, VertexTint = VertexTint, VertexAlpha = VertexAlpha, VertexScalar = VertexScalar, VertexScalar2 = VertexScalar2, VertexDir = VertexDir };
+        new() { Positions = pos, Uvs = Uvs, Quads = Quads, Groups = Groups, VertexTint = VertexTint, VertexAlpha = VertexAlpha, VertexScalar = VertexScalar, VertexScalar2 = VertexScalar2, VertexDir = VertexDir, Normals = Normals };
 }
 
 /// <summary>Fragment material: texture or flat colour, specular, whether our skin detail layer applies.
